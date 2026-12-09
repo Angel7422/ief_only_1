@@ -1,0 +1,12 @@
+<h1><%= @curriculum_version.name %></h1>
+
+<p>Référence officielle : <%= @curriculum_version.official_reference %></p>
+<p>Publié le : <%= @curriculum_version.published_at %></p>
+<p>Début d'application : <%= @curriculum_version.effective_from %></p>
+<p>Fin d'application : <%= @curriculum_version.effective_until %></p>
+
+<div class="back-link">
+    <%= link_to "Modifier", edit_curriculum_version_path(@curriculum_version) %>
+
+    <%= link_to "← Retour aux programmes", curriculum_versions_path %>
+</div>

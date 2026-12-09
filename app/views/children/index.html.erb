@@ -1,7 +1,28 @@
-<h1>Children </h1>
+<div class="children-page">
 
+  <div class="section-heading">
+    <h1>Mes enfants</h1>
+
+    <%= link_to "＋ Ajouter un enfant",
+                new_child_path,
+                class: "btn-add-child" %>
+  </div>
+
+  <div class="children-list">
     <% @children.each do |child| %>
-        <%= link_to child.full_name, child_path(child) %>
-        <p> <%= child.birth_date %></p>
-        <p> <%= child.cycle %></p>
+      <%= link_to child_path(child), class: "child-list-card" do %>
+
+        <div>
+          <h3><%= child.full_name %></h3>
+          <p>Cycle : <%= child.cycle.presence || "Non renseigné" %></p>
+        </div>
+
+        <span class="child-birth-date">
+          <%= child.birth_date&.strftime("%d/%m/%Y") || "Date non renseignée" %>
+        </span>
+
+      <% end %>
     <% end %>
+  </div>
+
+</div>

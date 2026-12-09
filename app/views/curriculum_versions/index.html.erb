@@ -1,1 +1,65 @@
-<h1>Coucou depuis Curriculum Versions</h1>
+<div class="page-container curriculum-page">
+
+  <div class="section-heading">
+    <div>
+      <h1>Programmes officiels</h1>
+      <p>Retrouve les programmes scolaires et leurs références officielles.</p>
+    </div>
+
+    <%= link_to "＋ Ajouter un programme",
+        new_curriculum_version_path,
+        class: "btn-add-child", 
+        data: { turbo_frame: "curriculum_version_modal" } %>
+  </div>
+
+  <div class="curriculum-list">
+    <% @curriculum_versions.each do |version| %>
+      <div class="curriculum-card">
+
+        <div class="curriculum-card-header">
+          <h2>
+            <%= link_to version.name, curriculum_version_path(version) %>
+          </h2>
+          <span class="curriculum-reference">
+            <%= version.official_reference %>
+          </span>
+        </div>
+
+        <div class="curriculum-dates">
+          <p>
+            <strong>Publié le :</strong>
+            <%= l(version.published_at, format: :long) if version.published_at %>
+          </p>
+
+          <p>
+            <strong>Applicable depuis :</strong>
+            <%= l(version.effective_from, format: :long) if version.effective_from %>
+          </p>
+        </div>
+
+        <div class="curriculum-actions">
+          <%= link_to "Modifier",
+              edit_curriculum_version_path(version),
+              class: "btn-edit", 
+              data: { turbo_frame: "curriculum_version_modal" } %>
+
+          <%= button_to "Supprimer",
+              curriculum_version_path(version),
+              method: :delete,
+              class: "btn-delete",
+              data: { turbo_confirm: "Supprimer cette version ?" } %>
+        </div>
+
+      </div>
+    <% end %>
+  </div>
+
+  <% if @curriculum_versions.empty? %>
+    <p class="curriculum-empty">
+      Aucun programme enregistré pour le moment.
+    </p>
+  <% end %>
+
+</div>
+
+<%= turbo_frame_tag "curriculum_version_modal" %>

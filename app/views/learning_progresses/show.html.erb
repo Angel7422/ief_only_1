@@ -1,0 +1,55 @@
+
+<div class="mb-4">
+  <%= link_to "← Retour aux suivis",
+      child_learning_progresses_path(@child) %>
+</div>
+
+<h1>Suivi pédagogique</h1>
+
+<div class="card mt-3">
+  <div class="card-body">
+
+    <h4><%= @learning_progress.learning_objective.title %></h4>
+
+    <p>
+      <strong>Domaine :</strong>
+      <%= @learning_progress.learning_objective.domain.name %>
+    </p>
+
+    <p>
+      <strong>Année scolaire :</strong>
+      <%= @learning_progress.school_year.name %>
+    </p>
+
+    <p>
+      <strong>Statut :</strong>
+      <%= @learning_progress.status %>
+    </p>
+
+    <p>
+      <strong>Date d'observation :</strong>
+      <%= l(@learning_progress.observed_on) if @learning_progress.observed_on.present? %>
+    </p>
+
+    <hr>
+
+    <h5>Commentaire</h5>
+
+    <p>
+      <%= simple_format(@learning_progress.comment.presence || "Aucun commentaire.") %>
+    </p>
+
+  </div>
+</div>
+
+<div class="mt-3">
+  <%= link_to "Modifier",
+      edit_child_learning_progress_path(@child, @learning_progress),
+      class: "btn btn-warning" %>
+
+  <%= button_to "Supprimer",
+      child_learning_progress_path(@child, @learning_progress),
+      method: :delete,
+      class: "btn btn-danger",
+      form: { data: { turbo_confirm: "Supprimer ce suivi ?" } } %>
+</div>

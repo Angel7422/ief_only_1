@@ -1,0 +1,49 @@
+    <%= simple_form_for [child, observation],
+        html: {
+        data: {
+            controller: "observation-form",
+            observation_form_url_value: learning_objectives_child_observations_path(child)
+        }
+        } do |f| %>
+
+    <%= f.error_notification %>
+
+    <%= f.association :activity,
+        collection: activities,
+        label_method: :title,
+        value_method: :id,
+        label: "Activité",
+        prompt: "Choisir une activité",
+        input_html: {
+            data: {
+            observation_form_target: "activity",
+            action: "change->observation-form#loadObjectives"
+            }
+        } %>
+
+    <%= f.association :learning_objective,
+        collection: learning_objectives,
+        label_method: :title,
+        value_method: :id,
+        label: "Objectif pédagogique",
+        prompt: "Choisir un objectif",
+        input_html: {
+            data: {
+            observation_form_target: "objective"
+            }
+        } %>
+
+    <%= f.input :observed_at,
+        as: :date,
+        label: "Date de l'observation" %>
+
+    <%= f.input :content,
+        as: :text,
+        label: "Contenu de l'observation",
+        input_html: { rows: 5 } %>
+
+    <%= f.button :submit,
+        "Enregistrer l'observation",
+        class: "btn btn-primary" %>
+
+    <% end %>

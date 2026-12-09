@@ -1,4 +1,6 @@
 class Child < ApplicationRecord
+  belongs_to :user
+
   has_many :child_school_years, dependent: :destroy
   has_many :school_years, through: :child_school_years
 

@@ -1,0 +1,22 @@
+@import "bootstrap";
+@import "font-awesome";
+@import "base/variables";
+@import "base/global"; 
+
+@import "layouts/main";
+
+@import "components/navbar";
+@import "components/cards";
+@import "components/buttons";
+@import "components/forms";
+@import "components/back_link";
+
+@import "pages/dashboard";
+@import "pages/index_children";
+@import "pages/show_children";
+@import "pages/edit_children";
+@import "pages/activities";
+@import "pages/calendar_activities";
+@import "pages/curriculum_versions";
+@import "pages/observations";
+@import "pages/learning_progresses";

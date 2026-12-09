@@ -1,0 +1,155 @@
+/* Grand calendrier des activités */
+[data-controller="calendar"] [role="cell"] {
+  cursor: pointer !important;
+}
+
+[data-controller="calendar"] [role="cell"] * {
+  cursor: pointer !important;
+}
+/* =================================
+   FORMULAIRE ACTIVITÉ - MODAL
+================================= */
+
+.activity-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 2rem;
+  align-items: start;
+
+  /* Champs */
+  .input {
+    margin-bottom: 1.2rem;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.6rem;
+    color: $color-text;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .form-control,
+  .form-select {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid #e8e5df;
+    border-radius: 0.75rem;
+    background-color: #fff;
+    color: $color-text;
+    font-size: 0.95rem;
+    box-shadow: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:focus {
+      border-color: $color-primary;
+      box-shadow: 0 0 0 3px rgba(120, 155, 135, 0.13);
+    }
+  }
+
+  textarea.form-control {
+    min-height: 130px;
+    resize: vertical;
+  }
+
+  /* Zone calendrier */
+  .activity-date-picker {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin: 0;
+    padding: 1rem;
+    background: #f9faf6;
+    border-radius: 1rem;
+    cursor: pointer;
+  }
+
+  .calendar-hint {
+    margin: 0.5rem 0 1rem;
+    color: #999188;
+    font-size: 0.85rem;
+    
+  }
+
+  /* Boutons */
+  .activity-form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid #eeeae4;
+
+    .btn {
+      padding: 0.7rem 1.4rem;
+      border-radius: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: $color-primary;
+      border-color: $color-primary;
+      color: white;
+
+      &:hover {
+        background-color: #668875;
+        border-color: #668875;
+      }
+    }
+
+    .btn-outline-secondary {
+      color: $color-text;
+      border-color: #ddd8d0;
+
+      &:hover {
+        background-color: #f5f2ec;
+      }
+    }
+  }
+}
+
+/* Modal */
+.activity-modal {
+  border: none;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: $color-background;
+
+  .modal-header {
+    background: $color-sage;
+    border-bottom: none;
+    padding: 1.2rem 1.5rem;
+  }
+
+  .modal-title {
+    color: $color-text;
+    font-weight: 600;
+  }
+
+  .modal-body {
+    padding: 1.75rem;
+    
+  }
+}
+
+
+/* Petit écran */
+@media (max-width: 650px) {
+  .activity-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    .input,
+    .activity-date-picker {
+      width: 100%;
+    }
+
+    .activity-form-actions {
+      width: 100%;
+      flex-wrap: wrap;
+    }
+  }
+}

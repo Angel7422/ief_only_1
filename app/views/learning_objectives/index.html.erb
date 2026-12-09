@@ -1,1 +1,100 @@
 <h1>Learning Objectives ! </h1>
+
+
+<div class="container py-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1>Objectifs d'apprentissage</h1>
+      <p class="text-muted">
+        Programme : <%= @curriculum_version.name %>
+      </p>
+    </div>
+
+    <%= link_to "Nouvel objectif",
+        new_curriculum_version_learning_objective_path(@curriculum_version),
+        class: "btn btn-primary" %>
+  </div>
+
+  <% @learning_objectives.group_by(&:domain).each do |domain, objectives| %>
+
+    <div class="card mb-4">
+      <div class="card-header">
+        <h2 class="h5 mb-0">
+          <%= domain.name %>
+        </h2>
+        <small class="text-muted">
+          <%= domain.subject.name %>
+        </small>
+      </div>
+
+      <div class="card-body">
+
+        <% objectives.each do |objective| %>
+
+          <div class="mb-4">
+            <h3 class="h6">
+              <%= objective.code %> -
+              <%= link_to objective.title,
+                  curriculum_version_learning_objective_path(
+                    @curriculum_version,
+                    objective
+                  ) %>
+            </h3>
+
+            <p><%= objective.description %></p>
+
+            <% if objective.grade_levels.any? %>
+              <div class="mb-2">
+                <% objective.grade_levels.each do |level| %>
+                  <span class="badge bg-info text-dark">
+                    <%= level.code %>
+                  </span>
+                <% end %>
+              </div>
+            <% end %>
+
+            <% if objective.children.any? %>
+              <ul>
+                <% objective.children.each do |child| %>
+                  <li>
+                    <%= child.code %> -
+                    <%= link_to child.title,
+                        curriculum_version_learning_objective_path(
+                          @curriculum_version,
+                          child
+                        ) %>
+                  </li>
+                <% end %>
+              </ul>
+            <% end %>
+
+            <div class="mt-2">
+              <%= link_to "Modifier",
+                  edit_curriculum_version_learning_objective_path(
+                    @curriculum_version,
+                    objective
+                  ),
+                  class: "btn btn-sm btn-outline-secondary" %>
+
+              <%= button_to "Supprimer",
+                  curriculum_version_learning_objective_path(
+                    @curriculum_version,
+                    objective
+                  ),
+                  method: :delete,
+                  class: "btn btn-sm btn-outline-danger",
+                  form: { data: { turbo_confirm: "Supprimer cet objectif ?" } } %>
+            </div>
+          </div>
+
+          <hr>
+
+        <% end %>
+
+      </div>
+    </div>
+
+  <% end %>
+
+</div>

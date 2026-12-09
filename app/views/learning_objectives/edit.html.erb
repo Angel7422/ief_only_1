@@ -1,0 +1,20 @@
+<div class="container py-4">
+
+  <h1 class="mb-4">Modifier un objectif</h1>
+
+  <%= render "form",
+      learning_objective: @learning_objective,
+      curriculum_version: @curriculum_version,
+      domains: @domains,
+      parents: @parents %>
+
+  <div class="mt-3">
+    <%= link_to "Annuler",
+        curriculum_version_learning_objective_path(
+          @curriculum_version,
+          @learning_objective
+        ),
+        class: "btn btn-secondary" %>
+  </div>
+
+</div>

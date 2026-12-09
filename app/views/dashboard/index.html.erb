@@ -1,1 +1,61 @@
-<h1>Coucou depuis le dashboard</h1>
+
+<div class="dashboard-container">
+
+  <section class="dashboard-welcome">
+    <div>
+      <h1>Bienvenue dans ton espace pédagogique 🌱</h1>
+      <p>
+        Organise les apprentissages, découvre les progrès
+        et accompagne ton enfant à son rythme.
+      </p>
+    </div>
+  </section>
+
+  <section class="dashboard-section">
+
+   <div class="section-heading">
+      <div>
+        <h2>Mes enfants</h2>
+        <p>Retrouve leurs espaces personnels.</p>
+      </div>
+
+        <%= link_to new_child_path, class: "btn-add-child" do %>
+          <span>＋</span> Ajouter un enfant
+        <% end %>
+    </div>
+
+    <% if @children.any? %>
+
+      <div class="children-grid">
+        <% @children.each do |child| %>
+          <%= link_to child_path(child), class: "child-card" do %>
+
+            <div class="child-card-icon">🌱</div>
+
+            <h3><%= child.full_name %></h3>
+
+            <p>
+              <%= child.cycle.presence || "Cycle non renseigné" %>
+            </p>
+
+          <% end %>
+        <% end %>
+      </div>
+
+    <% else %>
+
+      <div class="dashboard-empty">
+        <div class="empty-icon">🌱</div>
+        <h3>Ton aventure commence ici !</h3>
+        <p>Ajoute ton premier enfant pour commencer à suivre ses apprentissages.</p>
+
+        <%= link_to "Ajouter mon premier enfant",
+                    new_child_path,
+                    class: "btn btn-primary" %>
+      </div>
+
+    <% end %>
+
+  </section>
+
+</div>

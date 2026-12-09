@@ -1,11 +1,11 @@
 class ChildrenController < ApplicationController
   before_action :set_child, only: %i[show edit update destroy]
   def index
-    @children = Child.all
+    @children = current_user.children
   end
 
   def create
-    @child = Child.new(child_params)
+    @child = current_user.children.new(child_params)
 
     if @child.save
       redirect_to child_path(@child), notice: "Enfant créé avec succès !"
@@ -15,7 +15,7 @@ class ChildrenController < ApplicationController
   end
 
   def new
-    @child = Child.new
+    @child = current_user.children.new
   end
 
   def edit
@@ -40,7 +40,7 @@ class ChildrenController < ApplicationController
   private
 
   def set_child
-    @child = Child.find(params[:id])
+    @child = current_user.children.find(params[:id])
   end
 
   def child_params

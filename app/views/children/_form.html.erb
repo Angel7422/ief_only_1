@@ -1,31 +1,28 @@
-<%= form_with model: child do |f| %>
-  <% if child.errors.any? %>
-    <div>
-      <h3><%= pluralize(child.errors.count, "erreur") %></h3>
-      <ul>
-        <% child.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+<%= simple_form_for child do |f| %>
 
-  <div>
-    <%= f.label :full_name, "Nom complet" %>
-    <%= f.text_field :full_name %>
+  <%= f.error_notification %>
+
+  <div class="form-group">
+    <%= f.input :full_name,
+        label: "Nom complet",
+        placeholder: "Nom et prénom",
+        input_html: { class: "form-control" } %>
   </div>
 
-  <div>
-    <%= f.label :birth_date, "Date de naissance" %>
-    <%= f.date_field :birth_date %>
+  <div class="form-group">
+    <%= f.input :birth_date,
+        label: "Date de naissance",
+        as: :date,
+        input_html: { class: "form-control" } %>
   </div>
 
-  <div>
-    <%= f.label :cycle, "Cycle" %>
-    <%= f.text_field :cycle %>
+  <div class="form-group">
+    <%= f.input :cycle,
+        label: "Cycle",
+        placeholder: "Ex : Cycle 1, Cycle 2...",
+        input_html: { class: "form-control" } %>
   </div>
 
-  <div>
-    <%= f.submit %>
-  </div>
+  <%= f.button :submit, "Enregistrer", class: "btn-save" %>
+
 <% end %>

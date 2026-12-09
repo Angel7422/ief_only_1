@@ -1,0 +1,38 @@
+<%= simple_form_for [curriculum_version, learning_objective] do |f| %>
+
+  <%= f.error_notification %>
+
+  <%= f.input :code,
+      label: "Code de l'objectif",
+      placeholder: "Ex : LEC-01" %>
+
+  <%= f.input :title,
+      label: "Titre de l'objectif" %>
+
+  <%= f.input :description,
+      label: "Description",
+      input_html: { rows: 4 } %>
+
+  <%= f.input :objective_type,
+      label: "Type d'objectif" %>
+
+  <%= f.input :position,
+      label: "Ordre d'affichage" %>
+
+  <%= f.association :domain,
+      collection: domains,
+      label: "Domaine pédagogique",
+      prompt: "Choisir un domaine" %>
+
+  <%= f.association :parent,
+      collection: parents,
+      label_method: :title,
+      value_method: :id,
+      label: "Objectif parent",
+      include_blank: "Aucun (objectif principal)" %>
+
+  <div class="mt-4">
+    <%= f.button :submit, class: "btn btn-primary" %>
+  </div>
+
+<% end %>

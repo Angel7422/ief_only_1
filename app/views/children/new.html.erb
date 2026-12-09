@@ -1,3 +1,18 @@
-<h1>Ajouter un enfant</h1>
+<div class="child-form-page">
+
+  <div class="child-form-card">
+
+    <h1>Ajouter un enfant</h1>
+    <p class="form-subtitle">
+      Crée un nouvel espace pour suivre son parcours d'apprentissage.
+    </p>
 
     <%= render "form", child: @child %>
+
+  </div>
+
+  <div class="form-back-links">
+    <%= link_to "← Retour à mes enfants", children_path %>
+  </div>
+
+</div>

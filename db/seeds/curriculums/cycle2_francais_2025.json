@@ -1,0 +1,563 @@
+
+{
+  "official_reference": "A_REMPLACER_PAR_LA_REFERENCE_DE_TA_VERSION",
+  "source": {
+    "title": "Programme de français du cycle 2",
+    "bulletin_officiel": "BO n° 41 du 31 octobre 2024",
+    "application": "Rentrée scolaire 2025-2026",
+    "url": "https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2041%20du%2031%20octobre%202024-403824.pdf"
+  },
+  "subjects": [
+    {
+      "name": "Français",
+      "position": 1,
+      "domains": [
+        {
+          "name": "Lecture",
+          "description": "Apprentissage du décodage, de la lecture à voix haute, de la compréhension et construction d'une culture de lecteur.",
+          "position": 1,
+          "objectives": [
+            {
+              "code": "FR-C2-LECT-01",
+              "title": "Identifier les mots de manière de plus en plus aisée",
+              "description": "Développer et automatiser les procédures d'identification des mots écrits.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "FR-C2-LECT-01-CP",
+                  "title": "Décoder des syllabes et des mots",
+                  "description": "Connaître les correspondances entre graphèmes et phonèmes, assembler les sons et lire des syllabes puis des mots.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CP", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-LECT-01-CE1",
+                  "title": "Automatiser l'identification des mots",
+                  "description": "Lire rapidement les mots fréquents et mobiliser les correspondances graphèmes-phonèmes pour identifier les mots moins familiers.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE1", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-LECT-01-CE2",
+                  "title": "Lire les mots avec aisance",
+                  "description": "Identifier rapidement les mots, y compris les mots moins fréquents et plus complexes, en mobilisant les régularités orthographiques.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE2", "expectation_type": "attendu" }]
+                }
+              ]
+            },
+            {
+              "code": "FR-C2-LECT-02",
+              "title": "Lire à voix haute",
+              "description": "Développer une lecture orale précise, fluide et expressive.",
+              "objective_type": "competence",
+              "position": 2,
+              "children": [
+                {
+                  "code": "FR-C2-LECT-02-CP",
+                  "title": "Lire à voix haute des syllabes, des mots et des phrases",
+                  "description": "Lire à voix haute des unités de plus en plus longues en respectant progressivement les groupes de sens.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CP", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-LECT-02-CE1",
+                  "title": "Améliorer la fluidité de la lecture orale",
+                  "description": "Lire des textes adaptés avec exactitude, fluidité et respect de la ponctuation.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE1", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-LECT-02-CE2",
+                  "title": "Lire un texte avec fluidité et expression",
+                  "description": "Adapter le rythme, l'intonation et les pauses pour rendre compte du sens du texte.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE2", "expectation_type": "attendu" }]
+                }
+              ]
+            },
+            {
+              "code": "FR-C2-LECT-03",
+              "title": "Comprendre un texte",
+              "description": "Construire le sens de textes entendus ou lus de façon autonome.",
+              "objective_type": "competence",
+              "position": 3,
+              "children": [
+                {
+                  "code": "FR-C2-LECT-03-CP",
+                  "title": "Comprendre des textes lus par l'adulte et décodés par soi-même",
+                  "description": "Identifier les personnages, les informations importantes et les événements d'un texte adapté.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CP", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-LECT-03-CE1",
+                  "title": "Repérer les informations explicites et comprendre l'enchaînement d'un texte",
+                  "description": "Mobiliser le vocabulaire, la syntaxe et les informations du texte pour construire une compréhension cohérente.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE1", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-LECT-03-CE2",
+                  "title": "Construire une compréhension autonome d'un texte",
+                  "description": "Mettre en relation les informations, effectuer des inférences simples et justifier sa compréhension à partir du texte.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE2", "expectation_type": "attendu" }]
+                }
+              ]
+            },
+            {
+              "code": "FR-C2-LECT-04",
+              "title": "Devenir lecteur",
+              "description": "Développer le goût de lire et construire une culture littéraire.",
+              "objective_type": "competence",
+              "position": 4,
+              "children": [
+                {
+                  "code": "FR-C2-LECT-04-CP",
+                  "title": "Découvrir des œuvres et prendre plaisir à lire",
+                  "description": "Écouter et lire des textes variés, découvrir des personnages, des récits et des univers littéraires.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CP", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-LECT-04-CE1",
+                  "title": "Lire des œuvres variées et partager ses lectures",
+                  "description": "Identifier quelques caractéristiques des textes lus et exprimer une réaction personnelle.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE1", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-LECT-04-CE2",
+                  "title": "Construire des repères culturels de lecteur",
+                  "description": "Mettre en relation des œuvres, des personnages, des genres et des expériences de lecture.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE2", "expectation_type": "attendu" }]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Écriture",
+          "description": "Apprentissage du geste graphique, encodage, dictée, copie et production de textes.",
+          "position": 2,
+          "objectives": [
+            {
+              "code": "FR-C2-ECR-01",
+              "title": "Apprendre à écrire en écriture cursive",
+              "description": "Acquérir progressivement un geste graphique régulier, lisible et fluide.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "FR-C2-ECR-01-CP",
+                  "title": "Former les lettres cursives et les enchaîner",
+                  "description": "Tracer les lettres en écriture cursive et les enchaîner pour écrire des syllabes, des mots et des phrases.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CP", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-ECR-01-CE1",
+                  "title": "Consolider la maîtrise de l'écriture cursive",
+                  "description": "Écrire de manière lisible et régulière en améliorant la fluidité du geste.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE1", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-ECR-01-CE2",
+                  "title": "Écrire avec aisance et régularité",
+                  "description": "Mobiliser une écriture cursive suffisamment automatisée pour se concentrer sur le contenu écrit.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE2", "expectation_type": "attendu" }]
+                }
+              ]
+            },
+            {
+              "code": "FR-C2-ECR-02",
+              "title": "Encoder puis écrire sous dictée",
+              "description": "Mobiliser les connaissances du code alphabétique et de l'orthographe pour écrire.",
+              "objective_type": "competence",
+              "position": 2,
+              "children": [
+                {
+                  "code": "FR-C2-ECR-02-CP",
+                  "title": "Encoder des syllabes et des mots",
+                  "description": "Écrire des syllabes et des mots en mobilisant les correspondances entre les sons et les lettres.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CP", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-ECR-02-CE1",
+                  "title": "Écrire des mots et des phrases sous dictée",
+                  "description": "Mobiliser les correspondances graphèmes-phonèmes et les premières régularités orthographiques.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE1", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-ECR-02-CE2",
+                  "title": "Écrire sous dictée en mobilisant l'orthographe étudiée",
+                  "description": "Orthographier des mots, des groupes de mots et des phrases en appliquant les régularités lexicales et grammaticales travaillées.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE2", "expectation_type": "attendu" }]
+                }
+              ]
+            },
+            {
+              "code": "FR-C2-ECR-03",
+              "title": "Copier et acquérir des stratégies de copie",
+              "description": "Apprendre à copier efficacement en contrôlant l'exactitude de la transcription.",
+              "objective_type": "competence",
+              "position": 3,
+              "children": [
+                {
+                  "code": "FR-C2-ECR-03-CP",
+                  "title": "Copier des mots et des phrases courtes",
+                  "description": "Copier des unités écrites en respectant le modèle, la forme des lettres et l'ordre des mots.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CP", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-ECR-03-CE1",
+                  "title": "Utiliser des stratégies de copie",
+                  "description": "Mémoriser des groupes de mots, limiter les allers-retours vers le modèle et vérifier sa copie.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE1", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-ECR-03-CE2",
+                  "title": "Copier un texte avec efficacité et exactitude",
+                  "description": "Adapter sa stratégie de copie à la longueur du texte et contrôler l'orthographe et la ponctuation.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE2", "expectation_type": "attendu" }]
+                }
+              ]
+            },
+            {
+              "code": "FR-C2-ECR-04",
+              "title": "Produire des écrits",
+              "description": "Écrire des textes adaptés à une intention et à une situation de communication.",
+              "objective_type": "competence",
+              "position": 4,
+              "children": [
+                {
+                  "code": "FR-C2-ECR-04-CP",
+                  "title": "Produire des phrases et de courts écrits",
+                  "description": "Formuler oralement puis écrire des phrases simples et de courts textes avec l'aide de l'enseignant.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CP", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-ECR-04-CE1",
+                  "title": "Rédiger un texte court organisé",
+                  "description": "Écrire plusieurs phrases liées entre elles en respectant une consigne et en mobilisant les outils disponibles.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE1", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-ECR-04-CE2",
+                  "title": "Produire un texte cohérent et adapté",
+                  "description": "Rédiger un texte de plusieurs phrases, organiser les idées et améliorer sa production avec un guidage progressivement réduit.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE2", "expectation_type": "attendu" }]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Oral",
+          "description": "Compréhension de l'oral, expression orale et participation aux échanges.",
+          "position": 3,
+          "objectives": [
+            {
+              "code": "FR-C2-ORA-01",
+              "title": "Écouter pour comprendre",
+              "description": "Comprendre des messages oraux et des textes entendus.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "FR-C2-ORA-01-CP",
+                  "title": "Comprendre une consigne et un message oral",
+                  "description": "Écouter attentivement et identifier les informations essentielles d'un message ou d'un texte lu.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CP", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-ORA-01-CE1",
+                  "title": "Repérer les informations importantes d'un discours oral",
+                  "description": "Identifier le sujet, les informations principales et leur enchaînement dans un message oral.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE1", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-ORA-01-CE2",
+                  "title": "Comprendre un propos oral plus élaboré",
+                  "description": "Mobiliser son attention et ses connaissances pour comprendre et restituer les informations d'un discours oral.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE2", "expectation_type": "attendu" }]
+                }
+              ]
+            },
+            {
+              "code": "FR-C2-ORA-02",
+              "title": "Dire pour être compris",
+              "description": "S'exprimer de façon audible, intelligible et organisée.",
+              "objective_type": "competence",
+              "position": 2,
+              "children": [
+                {
+                  "code": "FR-C2-ORA-02-CP",
+                  "title": "Formuler un propos compréhensible",
+                  "description": "Prononcer distinctement et produire des phrases simples pour raconter, décrire ou expliquer.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CP", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-ORA-02-CE1",
+                  "title": "Organiser une prise de parole courte",
+                  "description": "Présenter une expérience, raconter ou expliquer en utilisant des phrases organisées.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE1", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-ORA-02-CE2",
+                  "title": "Présenter un propos organisé et adapté",
+                  "description": "Exposer des informations dans un ordre compréhensible et adapter sa parole à la situation.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE2", "expectation_type": "attendu" }]
+                }
+              ]
+            },
+            {
+              "code": "FR-C2-ORA-03",
+              "title": "Participer à des échanges",
+              "description": "Prendre part à des interactions orales en respectant les règles de communication.",
+              "objective_type": "competence",
+              "position": 3,
+              "children": [
+                {
+                  "code": "FR-C2-ORA-03-CP",
+                  "title": "Prendre la parole dans un échange",
+                  "description": "Écouter les autres, attendre son tour et répondre en lien avec le sujet.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CP", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-ORA-03-CE1",
+                  "title": "Échanger et formuler un point de vue",
+                  "description": "Participer à une discussion, répondre à une intervention et exprimer simplement son avis.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE1", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-ORA-03-CE2",
+                  "title": "Participer à un échange en justifiant ses propos",
+                  "description": "Écouter les interventions, prendre en compte les propos d'autrui et expliquer son point de vue.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE2", "expectation_type": "attendu" }]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Vocabulaire",
+          "description": "Enrichissement, structuration, réemploi et mémorisation du vocabulaire.",
+          "position": 4,
+          "objectives": [
+            {
+              "code": "FR-C2-VOC-01",
+              "title": "Enrichir son vocabulaire dans tous les enseignements",
+              "description": "Acquérir et comprendre de nouveaux mots dans les différentes situations scolaires.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "FR-C2-VOC-01-CP",
+                  "title": "Découvrir et comprendre de nouveaux mots",
+                  "description": "Comprendre et utiliser le vocabulaire rencontré dans les activités et les lectures.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CP", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-VOC-01-CE1",
+                  "title": "Enrichir son répertoire lexical",
+                  "description": "Apprendre des mots nouveaux, en préciser le sens et les organiser dans des collections lexicales.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE1", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-VOC-01-CE2",
+                  "title": "Utiliser un vocabulaire précis et varié",
+                  "description": "Choisir des mots adaptés au contexte et mobiliser un répertoire lexical enrichi dans les différentes disciplines.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE2", "expectation_type": "attendu" }]
+                }
+              ]
+            },
+            {
+              "code": "FR-C2-VOC-02",
+              "title": "Établir des relations entre les mots",
+              "description": "Structurer le lexique en repérant les relations de sens et de formation entre les mots.",
+              "objective_type": "competence",
+              "position": 2,
+              "children": [
+                {
+                  "code": "FR-C2-VOC-02-CP",
+                  "title": "Regrouper des mots selon leur sens",
+                  "description": "Classer des mots dans des catégories simples et repérer des mots de sens proche ou opposé.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CP", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-VOC-02-CE1",
+                  "title": "Identifier des relations de sens entre les mots",
+                  "description": "Travailler sur les synonymes, les antonymes, les familles de mots et les catégories lexicales.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE1", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-VOC-02-CE2",
+                  "title": "Comprendre la formation et les relations entre les mots",
+                  "description": "Repérer les familles de mots, les préfixes, les suffixes et les relations de sens pour comprendre des mots nouveaux.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE2", "expectation_type": "attendu" }]
+                }
+              ]
+            },
+            {
+              "code": "FR-C2-VOC-03",
+              "title": "Réemployer le vocabulaire étudié",
+              "description": "Réutiliser les mots appris à bon escient à l'oral et à l'écrit.",
+              "objective_type": "competence",
+              "position": 3,
+              "children": [
+                {
+                  "code": "FR-C2-VOC-03-CP",
+                  "title": "Réutiliser les mots appris dans des phrases",
+                  "description": "Employer les mots étudiés dans des phrases orales et écrites simples.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CP", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-VOC-03-CE1",
+                  "title": "Réemployer le vocabulaire dans différents contextes",
+                  "description": "Utiliser les mots appris dans des activités variées et des productions orales ou écrites.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE1", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-VOC-03-CE2",
+                  "title": "Mobiliser le vocabulaire appris de façon autonome",
+                  "description": "Réinvestir les mots étudiés avec précision dans des situations nouvelles.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE2", "expectation_type": "attendu" }]
+                }
+              ]
+            },
+            {
+              "code": "FR-C2-VOC-04",
+              "title": "Mémoriser l'orthographe lexicale",
+              "description": "Mémoriser la forme écrite des mots étudiés et fréquents.",
+              "objective_type": "competence",
+              "position": 4,
+              "children": [
+                {
+                  "code": "FR-C2-VOC-04-CP",
+                  "title": "Mémoriser l'orthographe des mots étudiés",
+                  "description": "Fixer progressivement l'orthographe des mots fréquents et du vocabulaire travaillé.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CP", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-VOC-04-CE1",
+                  "title": "Mémoriser l'orthographe des mots fréquents",
+                  "description": "S'appuyer sur les régularités et les particularités orthographiques pour mémoriser les mots.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE1", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-VOC-04-CE2",
+                  "title": "Orthographier correctement les mots appris",
+                  "description": "Consolider la mémorisation orthographique et réutiliser correctement les mots dans les écrits.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE2", "expectation_type": "attendu" }]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Grammaire et orthographe",
+          "description": "Observation et manipulation de la phrase simple, compréhension du fonctionnement de la langue et acquisition de l'orthographe grammaticale.",
+          "position": 5,
+          "objectives": [
+            {
+              "code": "FR-C2-GRA-01",
+              "title": "Se repérer dans la phrase simple",
+              "description": "Identifier les principaux constituants de la phrase simple et comprendre leur rôle.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "FR-C2-GRA-01-CP",
+                  "title": "Repérer les premiers éléments de la phrase",
+                  "description": "Identifier une phrase, ses limites et quelques éléments constitutifs à partir de manipulations simples.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CP", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-GRA-01-CE1",
+                  "title": "Identifier le sujet et le verbe dans une phrase simple",
+                  "description": "Repérer le groupe sujet et le verbe et observer les relations entre les mots de la phrase.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE1", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-GRA-01-CE2",
+                  "title": "Analyser les principaux groupes de la phrase simple",
+                  "description": "Identifier le groupe sujet et le groupe verbal et manipuler les constituants de la phrase simple.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE2", "expectation_type": "attendu" }]
+                }
+              ]
+            },
+            {
+              "code": "FR-C2-GRA-02",
+              "title": "Découvrir, comprendre et mettre en œuvre l'orthographe grammaticale",
+              "description": "Observer les régularités grammaticales et orthographier correctement les formes étudiées.",
+              "objective_type": "competence",
+              "position": 2,
+              "children": [
+                {
+                  "code": "FR-C2-GRA-02-CP",
+                  "title": "Découvrir les premières régularités grammaticales",
+                  "description": "Observer les marques écrites et les régularités simples dans les mots et les phrases.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CP", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-GRA-02-CE1",
+                  "title": "Appliquer les premières règles d'accord étudiées",
+                  "description": "Repérer les relations entre les mots et mettre en œuvre les accords travaillés dans les phrases.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE1", "expectation_type": "attendu" }]
+                },
+                {
+                  "code": "FR-C2-GRA-02-CE2",
+                  "title": "Maîtriser les accords et les formes verbales étudiés",
+                  "description": "Raisonner sur les marques grammaticales et orthographier les formes étudiées en fonction du contexte de la phrase.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [{ "code": "CE2", "expectation_type": "attendu" }]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

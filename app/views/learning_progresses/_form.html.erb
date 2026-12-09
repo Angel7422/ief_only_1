@@ -1,0 +1,41 @@
+
+<%= simple_form_for [child, learning_progress] do |f| %>
+
+  <%= f.error_notification %>
+
+  <%= f.association :learning_objective,
+      collection: learning_objectives,
+      label_method: :title,
+      value_method: :id,
+      label: "Objectif pédagogique",
+      prompt: "Choisir un objectif" %>
+
+  <%= f.association :school_year,
+      collection: school_years,
+      label: :name,
+      value_method: :id,
+      label: "Année scolaire",
+      prompt: "Choisir une année scolaire" %>
+
+  <%= f.input :status,
+      label: "Statut de progression",
+      collection: [
+        ["Non commencé", "not_started"],
+        ["En cours d'acquisition", "in_progress"],
+        ["Acquis", "acquired"],
+        ["À consolider", "to_reinforce"]
+      ],
+      prompt: "Choisir un statut" %>
+
+  <%= f.input :observed_on,
+      as: :date,
+      label: "Date d'observation" %>
+
+  <%= f.input :comment,
+      as: :text,
+      label: "Commentaire",
+      input_html: { rows: 4 } %>
+
+  <%= f.button :submit, "Enregistrer le suivi", class: "btn btn-primary" %>
+
+<% end %>

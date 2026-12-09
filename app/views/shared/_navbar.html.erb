@@ -1,0 +1,68 @@
+<nav class="navbar navbar-expand-lg navbar-petits-pas">
+  <div class="container">
+
+    <%= link_to root_path, class: "navbar-brand" do %>
+      <span class="brand-icon">✿</span>
+      <span>Instruction En Famille</span>
+    <% end %>
+
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Ouvrir le menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav mx-auto">
+
+        <li class="nav-item">
+          <%= link_to "Accueil", root_path, class: "nav-link" %>
+        </li>
+
+        <li class="nav-item">
+          <%= link_to "Mes enfants", children_path, class: "nav-link" %>
+        </li>
+
+        <li class="nav-item">
+          <%= link_to "Référentiel", curriculum_versions_path, class: "nav-link" %>
+        </li>
+
+        <li class="nav-item">
+          <%= link_to "Années scolaires", school_years_path, class: "nav-link" %>
+        </li>
+
+      </ul>
+
+      <ul class="navbar-nav">
+        <% if user_signed_in? %>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href=""
+               role="button" data-bs-toggle="dropdown"
+               aria-expanded="false">
+              <i class="fa-solid fa-user"></i>
+              Mon compte
+            </a>
+
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <%= link_to "Déconnexion",
+                    destroy_user_session_path,
+                    data: { turbo_method: :delete },
+                    class: "dropdown-item" %>
+              </li>
+            </ul>
+          </li>
+        <% else %>
+          <li class="nav-item">
+            <%= link_to "Connexion", new_user_session_path,
+                class: "nav-link" %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+
+  </div>
+</nav>

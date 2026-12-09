@@ -1,1 +1,57 @@
 <h1>School Years ! </h1>
+
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Années scolaires</h1>
+
+  <%= link_to "Ajouter une année scolaire",
+      new_school_year_path,
+      class: "btn btn-primary" %>
+</div>
+
+<% if @school_years.any? %>
+
+  <div class="list-group">
+    <% @school_years.each do |school_year| %>
+
+      <div class="list-group-item d-flex justify-content-between align-items-center">
+
+        <div>
+          <h5 class="mb-1">
+            <%= link_to school_year.name,
+                school_year_path(school_year) %>
+          </h5>
+
+          <small class="text-muted">
+            <%= l(school_year.start_date) if school_year.start_date.present? %>
+            –
+            <%= l(school_year.end_date) if school_year.end_date.present? %>
+          </small>
+        </div>
+
+        <div class="d-flex gap-2">
+          <%= link_to "Modifier",
+              edit_school_year_path(school_year),
+              class: "btn btn-sm btn-warning" %>
+
+          <%= button_to "Supprimer",
+              school_year_path(school_year),
+              method: :delete,
+              class: "btn btn-sm btn-danger",
+              form: {
+                data: {
+                  turbo_confirm: "Supprimer cette année scolaire ?"
+                }
+              } %>
+        </div>
+
+      </div>
+
+    <% end %>
+  </div>
+
+<% else %>
+
+  <p>Aucune année scolaire enregistrée.</p>
+
+<% end %>

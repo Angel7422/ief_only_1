@@ -1,0 +1,66 @@
+
+.children-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem;
+
+  .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+
+    h1 {
+      font-size: 1.8rem;
+      color: $color-text;
+      font-weight: 700;
+    }
+  }
+}
+
+.children-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.child-list-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.3rem 1.5rem;
+  background: white;
+  border: 1px solid $color-sage;
+  border-radius: $radius-card;
+  color: $color-text;
+  text-decoration: none;
+  transition: 0.2s ease;
+
+  h3 {
+    font-size: 1.1rem;
+    margin: 0 0 0.3rem;
+  }
+
+  p {
+    margin: 0;
+    color: $color-primary;
+    font-size: 0.9rem;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(81, 75, 69, 0.08);
+  }
+}
+
+.child-birth-date {
+  color: lighten($color-text, 25%);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 576px) {
+  .child-list-card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}

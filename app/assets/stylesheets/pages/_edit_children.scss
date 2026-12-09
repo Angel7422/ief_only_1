@@ -1,0 +1,118 @@
+
+.child-form-page {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 1.5rem;
+
+  .child-form-card {
+    padding: 2rem;
+    background: white;
+    border: 1px solid $color-sage;
+    border-radius: $radius-card;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .form-subtitle {
+    color: lighten($color-text, 25%);
+    margin-bottom: 2rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.2rem;
+
+    label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+    }
+
+    .form-control {
+      border-radius: $radius-button;
+      border: 1px solid #e8e3dc;
+      padding: 0.7rem;
+
+      &:focus {
+        border-color: $color-primary;
+        box-shadow: 0 0 0 0.15rem rgba(120, 155, 135, 0.15);
+      }
+    }
+  }
+
+  .btn-save {
+    width: 100%;
+    padding: 0.8rem;
+    border: none;
+    border-radius: $radius-button;
+    background: $color-primary;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background: darken($color-primary, 8%);
+    }
+  }
+
+  .form-errors {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    background: $color-peach;
+    border-radius: $radius-button;
+
+    ul {
+      margin: 0.5rem 0 0;
+    }
+  }
+
+  .child-form-footer {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #f0ece6;
+    text-align: center;
+  }
+
+  .btn-delete {
+    border: none;
+    background: none;
+    color: #b66f62;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.form-back-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+
+  a {
+    color: $color-primary;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .child-form-page {
+    padding: 1rem;
+
+    .child-form-card {
+      padding: 1.3rem;
+    }
+  }
+
+  .form-back-links {
+    flex-direction: column;
+  }
+}

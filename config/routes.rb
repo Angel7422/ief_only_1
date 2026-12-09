@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  devise_for :users
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -10,9 +11,11 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  # root "posts#index"
-  get "dashboard", to: "dashboard#index"
-  resources :curriculum_versions
+  root "dashboard#index"
+ 
+  resources :curriculum_versions do 
+    resources :learning_objectives
+  end
 
   resources :cycles
 
@@ -22,14 +25,20 @@ Rails.application.routes.draw do
 
   resources :domains
 
-  resources :learning_objectives
-
   resources :school_years
 
   resources :children, id: /\d+/ do 
     resources :activities
     resources :learning_progresses
-    resources :observations
     resources :reports
   end
+
+  resources :children do
+    resources :observations do
+      collection do
+        get :learning_objectives
+      end
+    end
+  end
+  
 end

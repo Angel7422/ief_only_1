@@ -1,3 +1,34 @@
-<h1>Activities ! </h1>
+<div class="page-container">
+  <div class="section-heading">
+    <div>
+      <h1>Calendrier des activités</h1>
+      <p>Retrouve les activités de ton enfant.</p>
+    </div>
 
-<p> La route : children/:child_id/activities</p>
+    <%= link_to "＋ Ajouter une activité",
+        new_child_activity_path(@child),
+        class: "btn-add-child",
+        data: { turbo_frame: "activity_modal" } %>
+  </div>
+
+  <div class="calendar-card">
+    <div
+      data-controller="calendar"
+      data-calendar-events-value="<%= @activities.map { |activity|
+        {
+          id: activity.id,
+          title: activity.title,
+          start: activity.activity_date.iso8601,
+          url: edit_child_activity_path(@child, activity)
+        }
+      }.to_json %>"
+      data-calendar-new-url-value="<%= new_child_activity_path(@child) %>">
+
+      <div data-calendar-target="calendar"></div>
+    </div>
+  </div>
+
+  <%= turbo_frame_tag "activity_modal" %>
+
+  <%= link_to "← Retour à mes enfants", children_path, class: "back-link" %>
+</div>

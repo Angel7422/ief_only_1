@@ -1,0 +1,22 @@
+
+<%= simple_form_for school_year do |f| %>
+
+  <%= f.error_notification %>
+
+  <%= f.input :name,
+      label: "Nom de l'année scolaire",
+      placeholder: "2026-2027" %>
+
+  <%= f.input :start_date,
+      as: :date,
+      label: "Date de début" %>
+
+  <%= f.input :end_date,
+      as: :date,
+      label: "Date de fin" %>
+
+  <%= f.button :submit,
+      "Enregistrer",
+      class: "btn btn-primary" %>
+
+<% end %>

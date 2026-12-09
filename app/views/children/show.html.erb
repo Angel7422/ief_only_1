@@ -1,6 +1,33 @@
-<h1> <%= @child.full_name %></h1>
-    <p> Date de naissance : <%= @child.birth_date %></p>
-    <p> Cycle : <%= @child.cycle %></p>
+<div class="child-show">
 
-    <%= link_to "Retour à la liste", children_path %>
-    <%= link_to "Edit", edit_child_path(@child) %>
+  <div class="child-show-card">
+
+    <div class="child-show-icon">🌱</div>
+
+    <h1><%= @child.full_name %></h1>
+
+    <div class="child-info">
+      <p>
+        <span>Date de naissance</span>
+        <strong><%= @child.birth_date&.strftime("%d/%m/%Y") || "Non renseignée" %></strong>
+      </p>
+
+      <p>
+        <span>Cycle</span>
+        <strong><%= @child.cycle.presence || "Non renseigné" %></strong>
+      </p>
+    </div>
+
+    <div class="child-show-actions">
+      <%= link_to "Modifier", edit_child_path(@child), class: "btn-edit" %>
+
+      <%= link_to "Mes activités",
+                  child_activities_path(@child),
+                  class: "btn-add-child" %>
+    </div>
+
+  </div>
+
+  <%= link_to "← Retour à mes enfants", children_path, class: "back-link" %>
+
+</div>

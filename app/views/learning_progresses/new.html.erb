@@ -1,0 +1,10 @@
+
+<h1>Nouveau suivi pédagogique</h1>
+
+<%= render "form",
+    child: @child,
+    learning_progress: @learning_progress,
+    learning_objectives: @learning_objectives,
+    school_years: @school_years %>
+
+<%= link_to "Annuler", child_learning_progresses_path(@child) %>

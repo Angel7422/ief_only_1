@@ -1,52 +1,60 @@
-<h1>Modifier les informations d'un enfant </h1>
+<div class="child-form-page">
 
+  <div class="child-form-card">
+
+    <h1>Modifier les informations</h1>
+    <p class="form-subtitle">Mets à jour le profil de ton enfant.</p>
 
     <%= form_with model: @child do |f| %>
 
-    <% if @child.errors.any? %>
-        <div>
-        <h3><%= pluralize(child.errors.count, "erreur") %></h3>
-
-        <ul>
+      <% if @child.errors.any? %>
+        <div class="form-errors">
+          <strong><%= pluralize(@child.errors.count, "erreur") %></strong>
+          <ul>
             <% @child.errors.full_messages.each do |message| %>
-            <li><%= message %></li>
+              <li><%= message %></li>
             <% end %>
-        </ul>
+          </ul>
         </div>
-    <% end %>
+      <% end %>
 
-    <div>
+      <div class="form-group">
         <%= f.label :full_name, "Nom complet" %>
-        <%= f.text_field :full_name %>
-    </div>
+        <%= f.text_field :full_name, class: "form-control" %>
+      </div>
 
-    <div>
+      <div class="form-group">
         <%= f.label :birth_date, "Date de naissance" %>
-        <%= f.date_field :birth_date %>
-    </div>
+        <%= f.date_field :birth_date, class: "form-control" %>
+      </div>
 
-    <div>
+      <div class="form-group">
         <%= f.label :cycle, "Cycle" %>
-        <%= f.text_field :cycle %>
-    </div>
+        <%= f.text_field :cycle, class: "form-control" %>
+      </div>
 
-    <div>
+      <div class="form-group">
         <%= f.label :notes, "Notes" %>
-        <%= f.text_area :notes %>
-    </div>
+        <%= f.text_area :notes, rows: 4, class: "form-control" %>
+      </div>
 
-    <%= f.submit "Enregistrer les modifications" %>
+      <%= f.submit "Enregistrer les modifications", class: "btn-save" %>
 
     <% end %>
 
-    <div>
-    <%= button_to "Supprimer cet enfant",
-                child_path(@child),
-                method: :delete,
-                data: { turbo_confirm: "Es-tu sûr de vouloir supprimer cet enfant ?" } %>
+    <div class="child-form-footer">
+      <%= button_to "Supprimer cet enfant",
+                    child_path(@child),
+                    method: :delete,
+                    class: "btn-delete",
+                    data: { turbo_confirm: "Es-tu sûr de vouloir supprimer cet enfant ?" } %>
     </div>
 
+  </div>
 
-<%= link_to "Retour au profil", child_path(@child) %>
+  <div class="form-back-links">
+    <%= link_to "← Retour au profil", child_path(@child) %>
+    <%= link_to "Retour à mes enfants", children_path %>
+  </div>
 
-<%= link_to "Retour à la liste", children_path %>
+</div>
