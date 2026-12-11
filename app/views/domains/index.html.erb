@@ -1,1 +1,33 @@
-<h1>Domains ! </h1>
+<div class="container">
+  <h1><%= @subject.name %></h1>
+
+  <p>Découvre les domaines d'apprentissage de cette matière.</p>
+
+  <%= link_to "Retour aux matières", subjects_path %>
+
+  <hr>
+
+  <h2>Domaines d'apprentissage</h2>
+
+  <% if @domains.any? %>
+    <div class="domains-list">
+      <% @domains.each do |domain| %>
+        <div class="domain-card">
+          <h3>
+            <%= link_to domain.name,
+                        subject_domain_path(@subject, domain) %>
+          </h3>
+
+          <% if domain.description.present? %>
+            <p><%= domain.description %></p>
+          <% end %>
+
+          <%= link_to "Voir les compétences",
+                      subject_domain_path(@subject, domain) %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p>Aucun domaine n'est disponible pour cette matière.</p>
+  <% end %>
+</div>

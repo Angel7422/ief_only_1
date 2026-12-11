@@ -1,1 +1,37 @@
-<h1>Subjects ! </h1>
+<div class="container">
+  <h1>Les matières</h1>
+
+  <p>
+    Retrouvez les matières du référentiel pédagogique
+    de l'école élémentaire.
+  </p>
+
+  <% if @subjects.any? %>
+
+    <div class="subjects-list">
+      <% @subjects.each do |subject| %>
+
+        <div class="subject-card">
+          <h2>
+            <%= link_to subject.name, subject_path(subject) %>
+          </h2>
+
+          <% if subject.description.present? %>
+            <p><%= subject.description %></p>
+          <% end %>
+
+          <p>
+            <strong>Domaines :</strong>
+            <%= subject.domains.size %>
+          </p>
+        </div>
+
+      <% end %>
+    </div>
+
+  <% else %>
+
+    <p>Aucune matière n'a encore été enregistrée.</p>
+
+  <% end %>
+</div>

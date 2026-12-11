@@ -1,0 +1,64 @@
+
+<div class="container">
+  <h1><%= @domain.name %></h1>
+
+  <p>
+    Matière :
+    <%= link_to @subject.name, subject_path(@subject) %>
+  </p>
+
+  <%= link_to "Retour aux domaines",
+              subject_domains_path(@subject) %>
+
+  <hr>
+
+  <h2>Compétences à travailler</h2>
+
+  <% if @competencies.any? %>
+    <% @competencies.each do |competency| %>
+      <div class="competency-card">
+        <h3><%= competency.title %></h3>
+
+        <% if competency.description.present? %>
+          <p><%= competency.description %></p>
+        <% end %>
+
+        <% if competency.children.any? %>
+          <h4>Objectifs d'apprentissage</h4>
+
+          <ul>
+            <% competency.children.order(:position).each do |objective| %>
+              <li>
+                <strong><%= objective.title %></strong>
+
+                <% if objective.grade_levels.any? %>
+                  <div>
+                    Niveaux concernés :
+
+                    <% objective.objective_grade_levels
+                                .includes(:grade_level)
+                                .order(:grade_level_id)
+                                .each do |association| %>
+
+                      <span>
+                        <%= association.grade_level.code %>
+                        (<%= association.expectation_type.humanize %>)
+                      </span>
+
+                    <% end %>
+                  </div>
+                <% else %>
+                  <p>Aucun niveau scolaire associé.</p>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p>Aucun objectif détaillé pour cette compétence.</p>
+        <% end %>
+      </div>
+    <% end %>
+  <% else %>
+    <p>Aucune compétence n'est disponible dans ce domaine.</p>
+  <% end %>
+</div>

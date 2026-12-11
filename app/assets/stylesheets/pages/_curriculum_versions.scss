@@ -136,6 +136,7 @@
 
   .input {
     margin-bottom: 1.1rem;
+    margin-right: 3rem;
   }
 
   .form-actions {
@@ -202,6 +203,13 @@
 
   .modal-body {
     padding: 1.75rem;
+  }
+}
+
+#curriculum_version_modal {
+  .input > label {
+    display: inline-block;
+    margin-right: 1rem;
   }
 }
 

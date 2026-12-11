@@ -12,8 +12,8 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "dashboard#index"
- 
-  resources :curriculum_versions do 
+
+  resources :curriculum_versions do
     resources :learning_objectives
   end
 
@@ -21,13 +21,13 @@ Rails.application.routes.draw do
 
   resources :grade_levels
 
-  resources :subjects
-
-  resources :domains
+  resources :subjects, only: [ :index, :show ] do
+    resources :domains, only: [ :index, :show ]
+  end
 
   resources :school_years
 
-  resources :children, id: /\d+/ do 
+  resources :children, id: /\d+/ do
     resources :activities
     resources :learning_progresses
     resources :reports
@@ -40,5 +40,4 @@ Rails.application.routes.draw do
       end
     end
   end
-  
 end
