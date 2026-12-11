@@ -1,19 +1,47 @@
-
 <%= simple_form_for [child, learning_progress] do |f| %>
 
   <%= f.error_notification %>
 
-  <%= f.association :learning_objective,
-      collection: learning_objectives,
-      label_method: :title,
-      value_method: :id,
-      label: "Objectif pédagogique",
-      prompt: "Choisir un objectif" %>
+  <div data-controller="objective-filter">
+
+    <div class="mb-3">
+      <%= label_tag :subject_filter, "Matière" %>
+
+      <%= select_tag :subject_filter,
+          options_from_collection_for_select(
+            subjects,
+            :id,
+            :name,
+            learning_progress.learning_objective&.domain&.subject_id
+          ),
+          include_blank: "Choisir une matière",
+          class: "form-select",
+          data: {
+            objective_filter_target: "subject",
+            action: "change->objective-filter#filter"
+          } %>
+    </div>
+
+    <%= f.input :learning_objective_id,
+        collection: learning_objectives.map { |objective|
+          [
+            objective.title,
+            objective.id,
+            { "data-subject-id" => objective.domain.subject_id }
+          ]
+        },
+        label: "Objectif pédagogique",
+        prompt: "Choisir un objectif",
+        input_html: {
+          data: {
+            objective_filter_target: "objective"
+          }
+        } %>
+
+  </div>
 
   <%= f.association :school_year,
       collection: school_years,
-      label: :name,
-      value_method: :id,
       label: "Année scolaire",
       prompt: "Choisir une année scolaire" %>
 

@@ -74,4 +74,10 @@ export default class extends Controller {
   disconnect() {
     this.calendar?.destroy()
   }
+
+  refreshAfterDeletion() {
+    window.location.reload()
+  }
 }
+
+

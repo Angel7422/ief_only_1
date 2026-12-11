@@ -3,10 +3,11 @@
 
   <div class="mb-4">
     <%= link_to "← Retour aux objectifs",
-        curriculum_version_learning_objectives_path(@curriculum_version) %>
+        curriculum_version_learning_objectives_path(@curriculum_version),
+        class: "text-decoration-none" %>
   </div>
 
-  <div class="card">
+  <div class="card shadow-sm">
     <div class="card-header">
       <h1 class="h4 mb-0">
         <%= @learning_objective.title %>
@@ -16,13 +17,30 @@
     <div class="card-body">
 
       <p>
-        <strong>Code :</strong>
-        <%= @learning_objective.code %>
+        <strong>Matière :</strong>
+        <%= link_to @subject.name, subject_path(@subject) %>
       </p>
 
       <p>
         <strong>Domaine :</strong>
-        <%= @learning_objective.domain.name %>
+        <%= link_to @domain.name,
+            subject_domain_path(@subject, @domain) %>
+      </p>
+
+      <% if @learning_objective.parent.present? %>
+        <p>
+          <strong>Compétence parente :</strong>
+          <%= link_to @learning_objective.parent.title,
+              curriculum_version_learning_objective_path(
+                @curriculum_version,
+                @learning_objective.parent
+              ) %>
+        </p>
+      <% end %>
+
+      <p>
+        <strong>Code :</strong>
+        <%= @learning_objective.code %>
       </p>
 
       <p>
@@ -30,24 +48,39 @@
         <%= @learning_objective.objective_type %>
       </p>
 
-      <p>
-        <strong>Description :</strong>
-        <%= @learning_objective.description %>
-      </p>
+      <% if @learning_objective.description.present? %>
+        <p>
+          <strong>Description :</strong>
+          <%= @learning_objective.description %>
+        </p>
+      <% end %>
 
-      <p>
-        <strong>Position :</strong>
-        <%= @learning_objective.position %>
-      </p>
+      <% if @learning_objective.position.present? %>
+        <p>
+          <strong>Position :</strong>
+          <%= @learning_objective.position %>
+        </p>
+      <% end %>
 
       <hr>
 
       <h2 class="h5">Niveaux scolaires concernés</h2>
 
-      <% @learning_objective.grade_levels.each do |level| %>
-        <span class="badge bg-info text-dark">
-          <%= level.code %>
-        </span>
+      <% if @learning_objective.objective_grade_levels.any? %>
+        <% @learning_objective.objective_grade_levels
+            .includes(:grade_level)
+            .each do |association| %>
+
+          <span class="badge bg-info text-dark me-1 mb-1">
+            <%= association.grade_level.code %>
+            – <%= association.expectation_type.humanize %>
+          </span>
+
+        <% end %>
+      <% else %>
+        <p class="text-muted">
+          Aucun niveau scolaire associé.
+        </p>
       <% end %>
 
       <hr>
@@ -55,14 +88,22 @@
       <h2 class="h5">Sous-objectifs</h2>
 
       <% if @children.any? %>
-        <ul>
+        <ul class="list-group list-group-flush">
           <% @children.each do |child| %>
-            <li>
+            <li class="list-group-item">
               <%= link_to child.title,
                   curriculum_version_learning_objective_path(
                     @curriculum_version,
                     child
                   ) %>
+
+              <div class="mt-2">
+                <% child.objective_grade_levels.each do |association| %>
+                  <span class="badge bg-secondary me-1">
+                    <%= association.grade_level.code %>
+                  </span>
+                <% end %>
+              </div>
             </li>
           <% end %>
         </ul>
@@ -81,7 +122,7 @@
           ),
           class: "btn btn-primary" %>
 
-      <%= link_to "Retour",
+      <%= link_to "Retour aux compétences",
           curriculum_version_learning_objectives_path(@curriculum_version),
           class: "btn btn-secondary" %>
 

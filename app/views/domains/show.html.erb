@@ -17,7 +17,12 @@
   <% if @competencies.any? %>
     <% @competencies.each do |competency| %>
       <div class="competency-card">
-        <h3><%= competency.title %></h3>
+        <h3><%= link_to competency.title,
+            curriculum_version_learning_objective_path(
+            competency.curriculum_version,
+            competency
+          ) %>
+        </h3>
 
         <% if competency.description.present? %>
           <p><%= competency.description %></p>

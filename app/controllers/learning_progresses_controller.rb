@@ -59,8 +59,10 @@ class LearningProgressesController < ApplicationController
   end
 
   def set_form_collections
+    @subjects = Subject.order(:position)
+
     @learning_objectives = LearningObjective
-      .includes(:domain)
+      .includes(domain: :subject)
       .order(:title)
 
     @school_years = SchoolYear.order(start_date: :desc)
@@ -76,4 +78,3 @@ class LearningProgressesController < ApplicationController
     )
   end
 end
-

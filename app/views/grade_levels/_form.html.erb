@@ -1,0 +1,37 @@
+<%= simple_form_for grade_level do |f| %>
+
+  <%= f.error_notification %>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <%= f.association :cycle,
+          collection: cycles,
+          label: "Cycle scolaire",
+          prompt: "Choisir un cycle" %>
+
+      <%= f.input :name,
+          label: "Nom du niveau",
+          placeholder: "Ex : Cours préparatoire" %>
+
+      <%= f.input :code,
+          label: "Code",
+          placeholder: "Ex : CP" %>
+
+      <%= f.input :position,
+          label: "Ordre d'affichage",
+          hint: "Ex : 1 pour CP, 2 pour CE1, 3 pour CE2." %>
+
+      <div class="d-flex gap-2 mt-4">
+        <%= f.button :submit, "Enregistrer",
+            class: "btn btn-primary" %>
+
+        <%= link_to "Annuler",
+            grade_levels_path,
+            class: "btn btn-secondary" %>
+      </div>
+
+    </div>
+  </div>
+
+<% end %>

@@ -1,1 +1,60 @@
-<h1>Grade Levels ! </h1>
+<div class="container py-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="h2">Les niveaux scolaires</h1>
+      <p class="text-muted mb-0">
+        Retrouvez les niveaux scolaires organisés par cycle.
+      </p>
+    </div>
+
+    <%= link_to "Ajouter un niveau",
+        new_grade_level_path,
+        class: "btn btn-primary" %>
+  </div>
+
+  <% @cycles.each do |cycle| %>
+    <section class="mb-5">
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 mb-0"><%= cycle.name %></h2>
+
+        <%= link_to "Voir le cycle",
+            cycle_path(cycle),
+            class: "btn btn-outline-secondary btn-sm" %>
+      </div>
+
+      <% if cycle.grade_levels.any? %>
+        <div class="row g-3">
+
+          <% cycle.grade_levels.sort_by { |level| level.position || 0 }.each do |level| %>
+            <div class="col-md-4 col-lg-3">
+              <div class="card h-100 shadow-sm">
+                <div class="card-body">
+
+                  <h3 class="h5"><%= level.name %></h3>
+
+                  <p class="text-muted mb-3">
+                    Code : <%= level.code %>
+                  </p>
+
+                  <%= link_to "Consulter",
+                      grade_level_path(level),
+                      class: "btn btn-outline-primary btn-sm" %>
+
+                </div>
+              </div>
+            </div>
+          <% end %>
+
+        </div>
+      <% else %>
+        <p class="text-muted">
+          Aucun niveau associé à ce cycle.
+        </p>
+      <% end %>
+
+    </section>
+  <% end %>
+
+</div>

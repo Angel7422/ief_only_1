@@ -1,6 +1,9 @@
 
 <%= simple_form_for [child, activity],
-    html: { class: "activity-form", data: { turbo_frame: "_top" } } do |f| %>
+    html: {
+      class: "activity-form",
+      data: { turbo_frame: "_top" }
+    } do |f| %>
 
   <div class="activity-fields">
     <%= f.input :title, label: "Titre" %>
@@ -10,25 +13,47 @@
   <div class="activity-date-picker"
        data-controller="date-picker"
        data-calendar-events-value="<%= activities.map { |a|
-         { title: a.title, start: a.activity_date.iso8601, id: a.id }
+         {
+           title: a.title,
+           start: a.activity_date.iso8601,
+           id: a.id
+         }
        }.to_json %>">
 
-      <%= f.input :activity_date,
-          label: "Date de l'activité",
-          as: :string,
-          input_html: {
-            type: "date",
-            data: { date_picker_target: "date" }
-          } %>
+    <%= f.input :activity_date,
+        label: "Date de l'activité",
+        as: :string,
+        input_html: {
+          type: "date",
+          data: { date_picker_target: "date" }
+        } %>
 
-    <p class="calendar-hint">Clique sur une date pour la sélectionner.</p>
+    <p class="calendar-hint">
+      Clique sur une date pour la sélectionner.
+    </p>
+
     <div data-date-picker-target="calendar"></div>
   </div>
 
   <div class="activity-form-actions">
-    <%= f.button :submit, "Enregistrer", class: "btn btn-primary" %>
-    <%= link_to "Annuler", child_activities_path(child),
+    <%= f.button :submit,
+        "Enregistrer",
+        class: "btn btn-primary" %>
+
+    <%= link_to "Annuler",
+        child_activities_path(child),
         class: "btn btn-outline-secondary" %>
+
+    <% if activity.persisted? %>
+      <%= link_to "Supprimer",
+          child_activity_path(child, activity),
+          data: {
+            turbo_method: :delete,
+            turbo_confirm: "Voulez-vous vraiment supprimer cette activité ?",
+            turbo_frame: "_top"
+          },
+          class: "btn btn-danger btn-sm" %>
+    <% end %>
   </div>
 
 <% end %>

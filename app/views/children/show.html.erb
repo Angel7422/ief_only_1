@@ -28,6 +28,121 @@
 
   </div>
 
+<% total = @learning_progresses.size %>
+
+<% acquired = @learning_progresses.count do |progress|
+  progress.status == "acquired"
+end %>
+
+<% percentage = total.zero? ? 0 : (acquired.to_f / total * 100).round %>
+
+<div class="card mb-4">
+  <div class="card-body">
+
+    <h2 class="h5">Progression des apprentissages</h2>
+
+    <p>
+      <strong><%= acquired %></strong>
+      objectif(s) acquis sur
+      <strong><%= total %></strong>
+      objectif(s) suivi(s).
+    </p>
+
+    <div class="progress" style="height: 20px;">
+      <div
+        class="progress-bar bg-success"
+        role="progressbar"
+        style="width: <%= percentage %>%"
+        aria-valuenow="<%= percentage %>"
+        aria-valuemin="0"
+        aria-valuemax="100">
+        <%= percentage %> %
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<div class="child-progress mt-4">
+
+  <h2>Mes apprentissages</h2>
+
+  <div class="mb-3">
+    <%= link_to "Voir tous les suivis",
+        child_learning_progresses_path(@child),
+        class: "btn btn-outline-primary" %>
+
+    <%= link_to "Ajouter un suivi",
+        new_child_learning_progress_path(@child),
+        class: "btn btn-primary" %>
+  </div>
+
+  <% if @learning_progresses.any? %>
+
+    <% @learning_progresses.group_by { |progress|
+      progress.learning_objective.domain.subject
+    }.each do |subject, progresses| %>
+
+      <div class="card mb-3">
+        <div class="card-header">
+          <h3 class="h5 mb-0"><%= subject.name %></h3>
+        </div>
+
+        <div class="card-body">
+
+          <% progresses.group_by { |progress|
+            progress.learning_objective.domain
+          }.each do |domain, domain_progresses| %>
+
+            <h4 class="h6 mt-3"><%= domain.name %></h4>
+
+            <% domain_progresses.each do |progress| %>
+
+              <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+
+                <span>
+                  <%= progress.learning_objective.title %>
+                </span>
+
+                <% status_labels = {
+                  "not_started" => ["Non commencé", "secondary"],
+                  "in_progress" => ["En cours d'acquisition", "warning"],
+                  "acquired" => ["Acquis", "success"],
+                  "to_reinforce" => ["À consolider", "info"]
+                } %>
+
+                <% label, color = status_labels.fetch(
+                  progress.status,
+                  ["Statut inconnu", "secondary"]
+                ) %>
+
+                <span class="badge bg-<%= color %>">
+                  <%= label %>
+                </span>
+
+              </div>
+
+            <% end %>
+
+          <% end %>
+
+        </div>
+      </div>
+
+    <% end %>
+
+  <% else %>
+
+    <p class="text-muted">
+      Aucun apprentissage n'a encore été enregistré.
+    </p>
+
+  <% end %>
+
+</div>
+
+
   <%= link_to "← Retour à mes enfants", children_path, class: "back-link" %>
 
 </div>

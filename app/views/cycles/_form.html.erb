@@ -1,0 +1,28 @@
+<%= simple_form_for cycle do |f| %>
+
+  <%= f.error_notification %>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <%= f.input :name,
+          label: "Nom du cycle",
+          placeholder: "Ex : Cycle 2" %>
+
+      <%= f.input :code,
+          label: "Code du cycle",
+          placeholder: "Ex : C2" %>
+
+      <div class="d-flex gap-2 mt-4">
+        <%= f.button :submit, "Enregistrer",
+            class: "btn btn-primary" %>
+
+        <%= link_to "Annuler",
+            cycles_path,
+            class: "btn btn-secondary" %>
+      </div>
+
+    </div>
+  </div>
+
+<% end %>

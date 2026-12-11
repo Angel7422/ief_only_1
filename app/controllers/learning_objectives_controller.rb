@@ -5,13 +5,26 @@ class LearningObjectivesController < ApplicationController
 
   def index
     @learning_objectives = @curriculum_version.learning_objectives
-      .where(parent_id: nil)
-      .includes(:domain, :children, :grade_levels)
-      .order(:position)
+    .where(parent_id: nil)
+    .includes(
+      :domain,
+      children: {
+        objective_grade_levels: :grade_level
+      },
+      objective_grade_levels: :grade_level
+    )
+    .order(:position)
   end
 
   def show
-    @children = @learning_objective.children.order(:position)
+    @children = @learning_objective.children
+      .includes(objective_grade_levels: :grade_level)
+      .order(:position)
+
+    @domain = @learning_objective.domain
+    @subject = @domain.subject
+
+    @grade_levels = @learning_objective.grade_levels
   end
 
   def new

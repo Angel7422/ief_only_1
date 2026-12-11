@@ -1,0 +1,13 @@
+<div class="container py-4">
+
+  <div class="mb-4">
+    <%= link_to "← Retour au niveau",
+        grade_level_path(@grade_level),
+        class: "text-decoration-none" %>
+  </div>
+
+  <h1 class="h2 mb-4">Modifier un niveau scolaire</h1>
+
+  <%= render "form", grade_level: @grade_level, cycles: @cycle %>
+
+</div>

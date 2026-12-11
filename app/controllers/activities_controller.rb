@@ -37,8 +37,11 @@ class ActivitiesController < ApplicationController
   end
 
   def destroy
-    @activity.destroy
-    redirect_to child_activity_path(@child), notice: "L'activité a été supprimée"
+    @activity.destroy!
+
+    redirect_to child_activities_path(@child),
+                status: :see_other,
+                notice: "L'activité a été supprimée."
   end
 
   private
@@ -55,6 +58,7 @@ class ActivitiesController < ApplicationController
   def set_activities
     @activities = @child.activities.where.not(activity_date: nil)
   end
+
 
   def activity_params
     params.require(:activity).permit(:title, :description, :activity_date)

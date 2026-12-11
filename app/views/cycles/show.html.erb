@@ -1,0 +1,60 @@
+<div class="container py-4">
+
+  <div class="mb-4">
+    <%= link_to "← Retour aux cycles", cycles_path,
+        class: "text-decoration-none" %>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-header">
+      <h1 class="h4 mb-0"><%= @cycle.name %></h1>
+    </div>
+
+    <div class="card-body">
+
+      <p>
+        <strong>Code :</strong>
+        <%= @cycle.code %>
+      </p>
+
+      <hr>
+
+      <h2 class="h5 mb-3">Niveaux scolaires du cycle</h2>
+
+      <% if @grade_levels.any? %>
+        <div class="list-group mb-4">
+          <% @grade_levels.each do |level| %>
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <strong><%= level.name %></strong>
+                <span class="text-muted ms-2">
+                  (<%= level.code %>)
+                </span>
+              </div>
+
+              <%= link_to "Voir",
+                  grade_level_path(level),
+                  class: "btn btn-outline-primary btn-sm" %>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="text-muted">
+          Aucun niveau scolaire associé à ce cycle.
+        </p>
+      <% end %>
+
+      <div class="d-flex gap-2">
+        <%= link_to "Modifier",
+            edit_cycle_path(@cycle),
+            class: "btn btn-primary" %>
+
+        <%= link_to "Retour",
+            cycles_path,
+            class: "btn btn-secondary" %>
+      </div>
+
+    </div>
+  </div>
+
+</div>

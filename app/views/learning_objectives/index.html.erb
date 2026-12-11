@@ -1,98 +1,118 @@
-<h1>Learning Objectives ! </h1>
-
 
 <div class="container py-4">
 
   <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
-      <h1>Objectifs d'apprentissage</h1>
+      <h1>Référentiel pédagogique</h1>
       <p class="text-muted">
         Programme : <%= @curriculum_version.name %>
       </p>
     </div>
-
-    <%= link_to "Nouvel objectif",
-        new_curriculum_version_learning_objective_path(@curriculum_version),
-        class: "btn btn-primary" %>
   </div>
 
-  <% @learning_objectives.group_by(&:domain).each do |domain, objectives| %>
+  <% if @learning_objectives.any? %>
 
-    <div class="card mb-4">
-      <div class="card-header">
-        <h2 class="h5 mb-0">
-          <%= domain.name %>
-        </h2>
-        <small class="text-muted">
-          <%= domain.subject.name %>
-        </small>
-      </div>
+    <% @learning_objectives.group_by(&:domain).each do |domain, objectives| %>
 
-      <div class="card-body">
+      <div class="card shadow-sm mb-4">
 
-        <% objectives.each do |objective| %>
+        <div class="card-header">
+          <h2 class="h5 mb-0">
+            <%= domain.name %>
+          </h2>
 
-          <div class="mb-4">
-            <h3 class="h6">
-              <%= objective.code %> -
-              <%= link_to objective.title,
-                  curriculum_version_learning_objective_path(
-                    @curriculum_version,
-                    objective
-                  ) %>
-            </h3>
+          <small class="text-muted">
+            <%= domain.subject.name %>
+          </small>
+        </div>
 
-            <p><%= objective.description %></p>
+        <div class="card-body">
 
-            <% if objective.grade_levels.any? %>
-              <div class="mb-2">
-                <% objective.grade_levels.each do |level| %>
-                  <span class="badge bg-info text-dark">
-                    <%= level.code %>
-                  </span>
-                <% end %>
-              </div>
-            <% end %>
+          <% objectives.each do |objective| %>
 
-            <% if objective.children.any? %>
-              <ul>
-                <% objective.children.each do |child| %>
-                  <li>
-                    <%= child.code %> -
-                    <%= link_to child.title,
-                        curriculum_version_learning_objective_path(
-                          @curriculum_version,
-                          child
-                        ) %>
-                  </li>
-                <% end %>
-              </ul>
-            <% end %>
+            <div class="mb-4">
 
-            <div class="mt-2">
-              <%= link_to "Modifier",
-                  edit_curriculum_version_learning_objective_path(
-                    @curriculum_version,
-                    objective
-                  ),
-                  class: "btn btn-sm btn-outline-secondary" %>
+              <h3 class="h6">
+                <%= objective.code %> -
+                <%= link_to objective.title,
+                    curriculum_version_learning_objective_path(
+                      @curriculum_version,
+                      objective
+                    ) %>
+              </h3>
 
-              <%= button_to "Supprimer",
-                  curriculum_version_learning_objective_path(
-                    @curriculum_version,
-                    objective
-                  ),
-                  method: :delete,
-                  class: "btn btn-sm btn-outline-danger",
-                  form: { data: { turbo_confirm: "Supprimer cet objectif ?" } } %>
+              <% if objective.description.present? %>
+                <p><%= objective.description %></p>
+              <% end %>
+
+              <% if objective.objective_grade_levels.any? %>
+                <div class="mb-2">
+                  <strong class="small">Niveaux concernés :</strong>
+
+                  <% objective.objective_grade_levels.each do |association| %>
+                    <span class="badge bg-info text-dark">
+                      <%= association.grade_level.code %>
+                      - <%= association.expectation_type.humanize %>
+                    </span>
+                  <% end %>
+                </div>
+              <% end %>
+
+              <% if objective.children.any? %>
+
+                <div class="ms-3 mt-3">
+                  <h4 class="small fw-bold">Objectifs d'apprentissage</h4>
+
+                  <ul class="list-group list-group-flush">
+
+                    <% objective.children.each do |child| %>
+
+                      <li class="list-group-item">
+
+                        <%= child.code %> -
+                        <%= link_to child.title,
+                            curriculum_version_learning_objective_path(
+                              @curriculum_version,
+                              child
+                            ) %>
+
+                        <% if child.objective_grade_levels.any? %>
+                          <div class="mt-2">
+
+                            <% child.objective_grade_levels.each do |association| %>
+                              <span class="badge bg-secondary">
+                                <%= association.grade_level.code %>
+                                - <%= association.expectation_type.humanize %>
+                              </span>
+                            <% end %>
+
+                          </div>
+                        <% end %>
+
+                      </li>
+
+                    <% end %>
+
+                  </ul>
+                </div>
+
+              <% end %>
+
             </div>
-          </div>
 
-          <hr>
+            <hr>
 
-        <% end %>
+          <% end %>
 
+        </div>
       </div>
+
+    <% end %>
+
+  <% else %>
+
+    <div class="alert alert-info">
+      Aucun objectif pédagogique n'est disponible pour cette version du programme.
     </div>
 
   <% end %>

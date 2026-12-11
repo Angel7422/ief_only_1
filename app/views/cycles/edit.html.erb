@@ -1,0 +1,12 @@
+<div class="container py-4">
+
+  <div class="mb-4">
+    <%= link_to "← Retour au cycle", cycle_path(@cycle),
+        class: "text-decoration-none" %>
+  </div>
+
+  <h1 class="h2 mb-4">Modifier le cycle</h1>
+
+  <%= render "form", cycle: @cycle %>
+
+</div>
