@@ -2,7 +2,8 @@
 
   <%= f.error_notification %>
 
-  <div data-controller="objective-filter">
+  <div data-controller="objective-filter"
+     data-objective-filter-child-id-value="<%= child.id %>">
 
     <div class="mb-3">
       <%= label_tag :subject_filter, "Matière" %>
@@ -38,32 +39,39 @@
           }
         } %>
 
+        <%= f.association :school_year,
+              collection: school_years,
+              label: "Année scolaire",
+              prompt: "Choisir une année scolaire",
+              input_html: {
+                data: {
+                  objective_filter_target: "schoolYear",
+                  action: "change->objective-filter#changeSchoolYear"
+                }
+               } %>
+
+        <%= f.input :status,
+            label: "Statut de progression",
+            collection: [
+              ["Non commencé", "not_started"],
+              ["En cours d'acquisition", "in_progress"],
+              ["Acquis", "acquired"],
+              ["À consolider", "to_reinforce"]
+            ],
+            prompt: "Choisir un statut" %>
+
+        <%= f.input :observed_on,
+            as: :date,
+            label: "Date d'observation" %>
+
+        <%= f.input :comment,
+            as: :text,
+            label: "Commentaire",
+            input_html: { rows: 4 } %>
+
+        <%= f.button :submit, "Enregistrer le suivi", class: "btn btn-primary" %>
+
   </div>
 
-  <%= f.association :school_year,
-      collection: school_years,
-      label: "Année scolaire",
-      prompt: "Choisir une année scolaire" %>
-
-  <%= f.input :status,
-      label: "Statut de progression",
-      collection: [
-        ["Non commencé", "not_started"],
-        ["En cours d'acquisition", "in_progress"],
-        ["Acquis", "acquired"],
-        ["À consolider", "to_reinforce"]
-      ],
-      prompt: "Choisir un statut" %>
-
-  <%= f.input :observed_on,
-      as: :date,
-      label: "Date d'observation" %>
-
-  <%= f.input :comment,
-      as: :text,
-      label: "Commentaire",
-      input_html: { rows: 4 } %>
-
-  <%= f.button :submit, "Enregistrer le suivi", class: "btn btn-primary" %>
 
 <% end %>

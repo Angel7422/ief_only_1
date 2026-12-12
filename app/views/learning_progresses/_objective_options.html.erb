@@ -1,0 +1,7 @@
+<% learning_objectives.each do |objective| %>
+  <option
+    value="<%= objective.id %>"
+    data-subject-id="<%= objective.domain.subject_id %>">
+    <%= objective.title %>
+  </option>
+<% end %>

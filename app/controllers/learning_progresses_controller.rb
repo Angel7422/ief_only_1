@@ -10,6 +10,38 @@ class LearningProgressesController < ApplicationController
       .order(observed_on: :desc)
   end
 
+  def objectives
+    selected_year = @child.school_years.find(params[:school_year_id])
+
+    enrollment = @child.child_school_years
+      .includes(:grade_level)
+      .find_by!(school_year: selected_year)
+
+    current_level = enrollment.grade_level
+
+    previous_objective_ids = @child.learning_progresses
+      .joins(:school_year)
+      .where("school_years.start_date < ?", selected_year.start_date)
+      .where.not(status: "acquired")
+      .select(:learning_objective_id)
+      .distinct
+
+    current_objective_ids = LearningObjective
+      .joins(:grade_levels)
+      .where(grade_levels: { id: current_level.id })
+      .select(:id)
+
+    @learning_objectives = LearningObjective
+      .where(id: current_objective_ids)
+      .or(LearningObjective.where(id: previous_objective_ids))
+      .includes(domain: :subject)
+      .distinct
+      .order(:title)
+
+    render partial: "objective_options",
+       locals: { learning_objectives: @learning_objectives }
+  end
+
   def show
   end
 
@@ -58,15 +90,39 @@ class LearningProgressesController < ApplicationController
     @learning_progress = @child.learning_progresses.find(params[:id])
   end
 
-  def set_form_collections
-    @subjects = Subject.order(:position)
+def set_form_collections
+  @subjects = Subject.order(:position)
+  @school_years = SchoolYear.order(start_date: :desc)
 
-    @learning_objectives = LearningObjective
-      .includes(domain: :subject)
-      .order(:title)
+  selected_year = @learning_progress&.school_year || SchoolYear.current
 
-    @school_years = SchoolYear.order(start_date: :desc)
-  end
+  enrollment = @child.child_school_years
+    .includes(:grade_level)
+    .find_by(school_year: selected_year)
+
+  return @learning_objectives = LearningObjective.none unless enrollment
+
+  current_level = enrollment.grade_level
+
+  previous_objective_ids = @child.learning_progresses
+    .joins(:school_year)
+    .where("school_years.start_date < ?", selected_year.start_date)
+    .where.not(status: "acquired")
+    .select(:learning_objective_id)
+    .distinct
+
+  current_objective_ids = LearningObjective
+    .joins(:grade_levels)
+    .where(grade_levels: { id: current_level.id })
+    .select(:id)
+
+  @learning_objectives = LearningObjective
+    .where(id: current_objective_ids)
+    .or(LearningObjective.where(id: previous_objective_ids))
+    .includes(domain: :subject)
+    .distinct
+    .order(:title)
+end
 
   def learning_progress_params
     params.require(:learning_progress).permit(

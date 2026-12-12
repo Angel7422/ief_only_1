@@ -4,15 +4,21 @@ class ChildrenController < ApplicationController
     @children = current_user.children
   end
 
-  def create
-    @child = current_user.children.new(child_params)
+def create
+  @child = current_user.children.new(child_params)
 
-    if @child.save
-      redirect_to child_path(@child), notice: "Enfant créé avec succès !"
-    else
-      render :new, status: :unprocessable_entity
-    end
+  if @child.save
+    ChildSchoolYear.create!(
+      child: @child,
+      school_year_id: params[:school_year_id],
+      grade_level_id: params[:grade_level_id]
+    )
+
+    redirect_to child_path(@child), notice: "Enfant créé avec succès !"
+  else
+    render :new, status: :unprocessable_entity
   end
+end
 
   def new
     @child = current_user.children.new
@@ -21,13 +27,14 @@ class ChildrenController < ApplicationController
   def edit
   end
 
-  def show
-    @child = current_user.children.find(params[:id])
+def show
+  @learning_progresses = @child.learning_progresses
+    .includes(:school_year, learning_objective: { domain: :subject })
+    .order("school_years.start_date DESC, learning_objectives.title ASC")
+    .references(:school_years, :learning_objectives)
 
-    @learning_progresses = @child.learning_progresses
-      .includes(learning_objective: { domain: :subject }, school_year: [])
-      .order(observed_on: :desc)
-  end
+  @progresses_by_year = @learning_progresses.group_by(&:school_year)
+end
 
   def update
     if @child.update(child_params)

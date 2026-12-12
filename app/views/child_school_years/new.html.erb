@@ -1,0 +1,33 @@
+<div class="container mt-4">
+
+  <h1>Ajouter une année scolaire</h1>
+
+  <p>
+    Enfant : <strong><%= @child.full_name %></strong>
+  </p>
+
+  <%= simple_form_for [@child, @child_school_year] do |f| %>
+
+    <%= f.error_notification %>
+
+    <%= f.association :school_year,
+        collection: @school_years,
+        label: "Année scolaire",
+        prompt: "Choisir une année scolaire" %>
+
+    <%= f.association :grade_level,
+        collection: @grade_levels,
+        label: "Niveau scolaire",
+        prompt: "Choisir un niveau" %>
+
+    <%= f.button :submit,
+        "Ajouter cette année",
+        class: "btn btn-primary" %>
+
+  <% end %>
+
+  <%= link_to "Retour à la fiche de l'enfant",
+      child_path(@child),
+      class: "btn btn-outline-secondary mt-3" %>
+
+</div>

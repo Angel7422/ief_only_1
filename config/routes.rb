@@ -29,8 +29,13 @@ Rails.application.routes.draw do
 
   resources :children, id: /\d+/ do
     resources :activities
-    resources :learning_progresses
+    resources :learning_progresses do
+      collection do
+        get :objectives
+      end
+    end
     resources :reports
+    resources :child_school_years, only: [ :new, :create ]
   end
 
   resources :children do

@@ -2,9 +2,35 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["subject", "objective"]
-
+  static targets = ["subject", "objective", "schoolYear"]
+  static values = { childId: Number }
   connect() {
+    this.filter()
+  }
+
+  async changeSchoolYear() {
+    const schoolYearId = this.schoolYearTarget.value
+
+    if (!schoolYearId) return
+
+    const url = `/children/${this.childIdValue}/learning_progresses/objectives?school_year_id=${schoolYearId}`
+
+    const response = await fetch(url, {
+      headers: {
+        "Accept": "text/html"
+      }
+    })
+
+    if (!response.ok) {
+      console.error("Erreur lors du chargement des objectifs")
+      return
+    }
+
+    const html = await response.text()
+
+    this.objectiveTarget.innerHTML =
+      '<option value="">Choisir un objectif</option>' + html
+
     this.filter()
   }
 
@@ -12,7 +38,6 @@ export default class extends Controller {
     const selectedSubject = this.subjectTarget.value
 
     Array.from(this.objectiveTarget.options).forEach((option) => {
-      // On conserve toujours l'option vide "Choisir un objectif"
       if (!option.value) return
 
       const objectiveSubject = option.dataset.subjectId
@@ -24,8 +49,6 @@ export default class extends Controller {
       option.disabled = !matches
     })
 
-    // Si l'objectif sélectionné ne correspond plus à la matière,
-    // on réinitialise la sélection.
     const selectedOption = this.objectiveTarget.selectedOptions[0]
 
     if (selectedOption && selectedOption.disabled) {

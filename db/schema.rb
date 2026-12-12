@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_26_125755) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_12_145637) do
   create_table "activities", force: :cascade do |t|
     t.integer "child_id", null: false
     t.string "title"
@@ -119,6 +119,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_26_125755) do
     t.text "comment"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "carried_over_from_id"
+    t.datetime "acquired_at"
+    t.index ["carried_over_from_id"], name: "index_learning_progresses_on_carried_over_from_id"
+    t.index ["child_id", "learning_objective_id", "school_year_id"], name: "index_learning_progresses_unique", unique: true
     t.index ["child_id"], name: "index_learning_progresses_on_child_id"
     t.index ["learning_objective_id"], name: "index_learning_progresses_on_learning_objective_id"
     t.index ["school_year_id"], name: "index_learning_progresses_on_school_year_id"
@@ -204,6 +208,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_26_125755) do
   add_foreign_key "learning_objectives", "learning_objectives", column: "parent_id"
   add_foreign_key "learning_progresses", "children"
   add_foreign_key "learning_progresses", "learning_objectives"
+  add_foreign_key "learning_progresses", "learning_progresses", column: "carried_over_from_id"
   add_foreign_key "learning_progresses", "school_years"
   add_foreign_key "objective_grade_levels", "grade_levels"
   add_foreign_key "objective_grade_levels", "learning_objectives"

@@ -76,6 +76,10 @@ end %>
     <%= link_to "Ajouter un suivi",
         new_child_learning_progress_path(@child),
         class: "btn btn-primary" %>
+
+    <%= link_to "Ajouter une année scolaire",
+    new_child_child_school_year_path(@child),
+    class: "btn btn-outline-success" %>
   </div>
 
   <% if @learning_progresses.any? %>
