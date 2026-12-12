@@ -1,0 +1,159 @@
+
+/* ========================================
+   PAGE INDEX DES DOMAINES
+======================================== */
+
+.domains-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.domain-card {
+  @extend .card;
+
+  background-color: $color-sky;
+  box-shadow: none;
+
+  &:hover {
+    box-shadow: 0 5px 14px rgba($color-text, 0.08);
+  }
+
+  h3 {
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+
+    a {
+      color: $color-text;
+      text-decoration: none;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: $color-primary;
+      }
+    }
+  }
+
+  p {
+    line-height: 1.6;
+  }
+
+  > a {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: $color-primary;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+/* ========================================
+   PAGE SHOW D'UN DOMAINE
+======================================== */
+
+.competency-card {
+  @extend .card;
+
+  margin-top: 1.5rem;
+  background-color: #ffffff;
+  border-left: 5px solid $color-lavender;
+  margin-top: 8px;
+  padding: 16px;
+
+  h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    font-weight: bold;
+
+    a {
+      color: $color-text;
+      text-decoration: none;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: $color-primary;
+      }
+    }
+  }
+
+  > p {
+    line-height: 1.6;
+    color: $color-text;
+  }
+
+  h4 {
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    color: $color-primary;
+    font-size: 1.05rem;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    padding: 1rem;
+    margin-top: 0.75rem;
+    background-color: $color-background;
+    border-radius: 0.75rem;
+    line-height: 1.6;
+
+    strong {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: $color-text;
+    }
+
+    div {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    span {
+      display: inline-block;
+      margin: 0.25rem 0.35rem 0.25rem 0;
+      padding: 0.3rem 0.7rem;
+      background-color: $color-sage;
+      border-radius: 2rem;
+      color: $color-text;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    p {
+      margin-bottom: 0;
+      color: $color-text;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+  .domains-list {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .domain-card,
+  .competency-card {
+    padding: 1.25rem;
+  }
+
+  .competency-card li {
+    padding: 0.85rem;
+  }
+}

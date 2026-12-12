@@ -1,0 +1,227 @@
+
+/* ========================================
+   BASE COMMUNE DES BOUTONS
+======================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  padding: 0.7rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: $radius-button;
+
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba($color-primary, 0.3);
+    outline-offset: 3px;
+  }
+
+  &:disabled,
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+    transform: none;
+  }
+}
+
+/* ========================================
+   BOUTON PRINCIPAL
+   Enregistrer, Valider, Confirmer
+======================================== */
+
+.btn-primary {
+  background-color: $color-primary;
+  color: white;
+  border-color: $color-primary;
+
+  &:hover {
+    background-color: darken($color-primary, 10%);
+    border-color: darken($color-primary, 10%);
+    color: white;
+  }
+}
+
+/* ========================================
+   BOUTON SECONDAIRE
+   Annuler, Retour, Fermer
+======================================== */
+
+.btn-secondary {
+  background-color: $color-sky;
+  color: $color-text;
+  border-color: $color-sky;
+
+  &:hover {
+    background-color: darken($color-sky, 5%);
+    color: $color-text;
+  }
+}
+
+/* ========================================
+   BOUTON AJOUTER
+======================================== */
+
+.btn-add,
+.btn-add-child {
+  background-color: $color-sage;
+  color: $color-text;
+  border-color: $color-sage;
+
+  &:hover {
+    background-color: darken($color-sage, 7%);
+    color: $color-text;
+  }
+}
+
+/* ========================================
+   BOUTON MODIFIER
+======================================== */
+
+.btn-edit {
+  background-color: $color-yellow;
+  color: $color-text;
+  border-color: $color-yellow;
+
+  &:hover {
+    background-color: darken($color-yellow, 7%);
+    color: $color-text;
+  }
+}
+
+/* ========================================
+   BOUTON SUPPRIMER
+======================================== */
+
+.btn-danger {
+  background-color: $color-peach;
+  color: $color-text;
+  border-color: $color-peach;
+
+  &:hover {
+    background-color: darken($color-peach, 7%);
+    color: $color-text;
+  }
+}
+
+/* ========================================
+   BOUTON LAVANDE
+   Actions complémentaires
+======================================== */
+
+.btn-lavender {
+  background-color: $color-lavender;
+  color: $color-text;
+  border-color: $color-lavender;
+
+  &:hover {
+    background-color: darken($color-lavender, 6%);
+    color: $color-text;
+  }
+}
+
+/* ========================================
+   BOUTONS OUTLINE
+======================================== */
+
+.btn-outline-primary {
+  background-color: transparent;
+  color: $color-primary;
+  border-color: $color-primary;
+
+  &:hover {
+    background-color: $color-sage;
+    color: $color-text;
+  }
+}
+
+.btn-outline-secondary {
+  background-color: transparent;
+  color: $color-text;
+  border-color: #d8d4cd;
+
+  &:hover {
+    background-color: $color-sky;
+    border-color: $color-sky;
+    color: $color-text;
+  }
+}
+
+/* ========================================
+   PETITS BOUTONS
+======================================== */
+
+.btn-sm {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.85rem;
+  border-radius: 0.6rem;
+}
+
+/* ========================================
+   GRANDS BOUTONS
+======================================== */
+
+.btn-lg {
+  padding: 0.9rem 1.6rem;
+  font-size: 1.05rem;
+}
+
+/* ========================================
+   BOUTON PLEINE LARGEUR
+======================================== */
+
+.btn-block {
+  display: flex;
+  width: 100%;
+}
+
+/* ========================================
+   GROUPE DE BOUTONS
+======================================== */
+
+.button-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+  .button-group {
+    flex-direction: column;
+    align-items: stretch;
+
+    .btn {
+      width: 100%;
+    }
+  }
+}

@@ -1,0 +1,136 @@
+
+/* ========================================
+   PAGE MATIÈRES
+======================================== */
+
+.subjects-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.subject-card {
+  @extend .card;
+
+  border-top: 5px solid $color-sage;
+  margin-top: 8px;
+  padding: 16px;
+
+  h2 {
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    font-size: 1.4rem;
+
+    a {
+      color: $color-text;
+      text-decoration: none;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: $color-primary;
+      }
+    }
+  }
+
+  p {
+    line-height: 1.6;
+  }
+
+  strong {
+    color: $color-primary;
+  }
+}
+
+/* ========================================
+   PAGE DÉTAIL MATIÈRE
+======================================== */
+
+.domains-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.domain-card {
+  @extend .card;
+
+  background-color: #fffdf8;
+  margin-top: 8px;
+  padding: 16px;
+  box-shadow: none;
+
+  &:hover {
+    box-shadow: 0 5px 14px rgba($color-text, 0.08);
+  }
+
+  h3 {
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    font-size: 1.2rem;
+    font-weight: bolder;
+
+    a {
+      color: $color-text;
+      text-decoration: none;
+
+      &:hover {
+        color: $color-primary;
+      }
+    }
+  }
+
+  p {
+    line-height: 1.6;
+  }
+
+  > a {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: $color-primary;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+/* ========================================
+   TITRES ET ESPACEMENTS
+======================================== */
+
+.container {
+  > h1 {
+    color: $color-text;
+    margin-bottom: 1rem;
+  }
+
+  > h2 {
+    color: $color-text;
+    margin-bottom: 1rem;
+  }
+
+  > p {
+    line-height: 1.7;
+  }
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+  .subjects-list,
+  .domains-list {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .subject-card,
+  .domain-card {
+    padding: 1.25rem;
+  }
+}
