@@ -13,6 +13,8 @@
     <%= f.input :birth_date,
         label: "Date de naissance",
         as: :date,
+        start_year: 2010,
+        end_year: Date.current.year,
         input_html: { class: "form-control" } %>
   </div>
 

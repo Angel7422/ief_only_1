@@ -1,7 +1,7 @@
 class LearningProgressesController < ApplicationController
   before_action :set_child
   before_action :set_learning_progress, only: %i[show edit update destroy]
-  before_action :set_form_collections, only: %i[new create edit update]
+  before_action :set_form_collections, only: %i[edit update]
 
 
   def index
@@ -47,16 +47,38 @@ class LearningProgressesController < ApplicationController
 
   def new
     @learning_progress = @child.learning_progresses.new
-    @learning_progress.school_year = SchoolYear.current
+    # @learning_progress.school_year = SchoolYear.current
+    enrollment = @child.child_school_years
+      .includes(:school_year)
+      .joins(:school_year)
+      .order("school_years.start_date DESC")
+      .first
+
+    @learning_progress.school_year = enrollment&.school_year
+
+    set_form_collections
   end
 
   def create
     @learning_progress = @child.learning_progresses.new(learning_progress_params)
 
+    unless @child.school_years.exists?(
+      id: @learning_progress.school_year_id
+    )
+      @learning_progress.errors.add(
+        :school_year,
+        "n'est pas associée à cet enfant"
+      )
+      set_form_collections
+      render :new, status: :unprocessable_entity
+      return
+    end
+
     if @learning_progress.save
       redirect_to child_learning_progress_path(@child, @learning_progress),
                   notice: "Suivi pédagogique créé avec succès."
     else
+      set_form_collections
       render :new, status: :unprocessable_entity
     end
   end
@@ -69,6 +91,7 @@ class LearningProgressesController < ApplicationController
       redirect_to child_learning_progress_path(@child, @learning_progress),
                   notice: "Suivi pédagogique modifié avec succès."
     else
+      set_form_collections
       render :edit, status: :unprocessable_entity
     end
   end
@@ -92,9 +115,17 @@ class LearningProgressesController < ApplicationController
 
 def set_form_collections
   @subjects = Subject.order(:position)
-  @school_years = SchoolYear.order(start_date: :desc)
+  @school_years = @child.school_years.order(start_date: :desc)
 
-  selected_year = @learning_progress&.school_year || SchoolYear.current
+  selected_year = @learning_progress&.school_year
+
+  selected_year ||= @child.child_school_years
+    .includes(:school_year)
+    .joins(:school_year)
+    .order("school_years.start_date DESC")
+    .first&.school_year
+
+    return @learning_objectives = LearningObjective.none unless selected_year
 
   enrollment = @child.child_school_years
     .includes(:grade_level)

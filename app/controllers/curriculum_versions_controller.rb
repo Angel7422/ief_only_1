@@ -5,6 +5,11 @@ class CurriculumVersionsController < ApplicationController
   end
 
   def show
+    @curriculum_version = CurriculumVersion.find(params[:id])
+
+    @subjects = @curriculum_version.subjects
+      .includes(:domains)
+      .order(:position)
   end
 
   def new

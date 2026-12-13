@@ -1,0 +1,81 @@
+<div class="child-progress mt-4">
+
+  <h2>Mes apprentissages</h2>
+
+  <div class="mb-3">
+    <%= link_to "Voir tous les suivis",
+        child_learning_progresses_path(@child),
+        class: "btn btn-outline-primary" %>
+
+    <%= link_to "Ajouter un suivi",
+        new_child_learning_progress_path(@child),
+        class: "btn btn-primary" %>
+
+    <%= link_to "Ajouter une année scolaire",
+    new_child_child_school_year_path(@child),
+    class: "btn btn-outline-success" %>
+  </div>
+
+  <% if @learning_progresses.any? %>
+
+    <% @learning_progresses.group_by { |progress|
+      progress.learning_objective.domain.subject
+    }.each do |subject, progresses| %>
+
+      <div class="card mb-3">
+        <div class="card-header">
+          <h3 class="h5 mb-0"><%= subject.name %></h3>
+        </div>
+
+        <div class="card-body">
+
+          <% progresses.group_by { |progress|
+            progress.learning_objective.domain
+          }.each do |domain, domain_progresses| %>
+
+            <h4 class="h6 mt-3"><%= domain.name %></h4>
+
+            <% domain_progresses.each do |progress| %>
+
+              <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+
+                <span>
+                  <%= progress.learning_objective.title %>
+                </span>
+
+                <% status_labels = {
+                  "not_started" => ["Non commencé", "secondary"],
+                  "in_progress" => ["En cours d'acquisition", "warning"],
+                  "acquired" => ["Acquis", "success"],
+                  "to_reinforce" => ["À consolider", "info"]
+                } %>
+
+                <% label, color = status_labels.fetch(
+                  progress.status,
+                  ["Statut inconnu", "secondary"]
+                ) %>
+
+                <span class="badge bg- <%= color %>">
+                  <%= label %>
+                </span>
+
+              </div>
+
+            <% end %>
+
+          <% end %>
+
+        </div>
+      </div>
+
+    <% end %>
+
+  <% else %>
+
+    <p class="text-muted">
+      Aucun apprentissage n'a encore été enregistré.
+    </p>
+
+  <% end %>
+
+</div>

@@ -1,12 +1,50 @@
 <h1><%= @curriculum_version.name %></h1>
 
-<p>Référence officielle : <%= @curriculum_version.official_reference %></p>
-<p>Publié le : <%= @curriculum_version.published_at %></p>
-<p>Début d'application : <%= @curriculum_version.effective_from %></p>
-<p>Fin d'application : <%= @curriculum_version.effective_until %></p>
+<!-- <p>Référence officielle : <%#= @curriculum_version.official_reference %></p> -->
+<!-- <p>Publié le : <%#= @curriculum_version.published_at %></p> -->
+<!-- <p>Début d'application : <%#= @curriculum_version.effective_from %></p> -->
+<!-- <p>Fin d'application : <%#= @curriculum_version.effective_until %></p> -->
 
 <div class="back-link">
     <%= link_to "Modifier", edit_curriculum_version_path(@curriculum_version) %>
 
     <%= link_to "← Retour aux programmes", curriculum_versions_path %>
+</div>
+
+<div class="container">
+  <h1>Les matières</h1>
+
+  <p>
+    Retrouvez les matières du référentiel pédagogique
+    de l'école élémentaire.
+  </p>
+
+  <% if @subjects.any? %>
+
+    <div class="subjects-list">
+      <% @subjects.each do |subject| %>
+
+        <div class="subject-card">
+          <h2>
+            <%= link_to subject.name, subject_path(subject) %>
+          </h2>
+
+          <% if subject.description.present? %>
+            <p><%= subject.description %></p>
+          <% end %>
+
+          <p>
+            <strong>Domaines :</strong>
+            <%= subject.domains.size %>
+          </p>
+        </div>
+
+      <% end %>
+    </div>
+
+  <% else %>
+
+    <p>Aucune matière n'a encore été enregistrée.</p>
+
+  <% end %>
 </div>

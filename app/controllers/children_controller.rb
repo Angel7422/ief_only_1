@@ -4,6 +4,10 @@ class ChildrenController < ApplicationController
     @children = current_user.children
   end
 
+  def new
+    @child = current_user.children.new
+  end
+
 def create
   @child = current_user.children.new(child_params)
 
@@ -20,14 +24,14 @@ def create
   end
 end
 
-  def new
-    @child = current_user.children.new
-  end
+
 
   def edit
   end
 
 def show
+  @subjects = Subject.order(:position)
+
   @learning_progresses = @child.learning_progresses
     .includes(:school_year, learning_objective: { domain: :subject })
     .order("school_years.start_date DESC, learning_objectives.title ASC")
