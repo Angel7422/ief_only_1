@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_184445) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_194321) do
   create_table "activities", force: :cascade do |t|
     t.integer "child_id", null: false
     t.string "title"
@@ -54,6 +54,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_184445) do
     t.string "cycle"
     t.integer "user_id", null: false
     t.index ["user_id"], name: "index_children_on_user_id"
+  end
+
+  create_table "curriculum_imports", force: :cascade do |t|
+    t.integer "curriculum_version_id", null: false
+    t.string "filename", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["curriculum_version_id", "filename"], name: "index_curriculum_imports_on_version_and_filename", unique: true
+    t.index ["curriculum_version_id"], name: "index_curriculum_imports_on_curriculum_version_id"
   end
 
   create_table "curriculum_versions", force: :cascade do |t|
@@ -203,6 +212,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_184445) do
   add_foreign_key "child_school_years", "grade_levels"
   add_foreign_key "child_school_years", "school_years"
   add_foreign_key "children", "users"
+  add_foreign_key "curriculum_imports", "curriculum_versions"
   add_foreign_key "domains", "subjects"
   add_foreign_key "grade_levels", "cycles"
   add_foreign_key "learning_objectives", "curriculum_versions"

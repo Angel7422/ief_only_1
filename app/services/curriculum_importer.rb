@@ -6,6 +6,21 @@ class CurriculumImporter
     cycle = Cycle.find_by!(code: cycle_code)
 
     CurriculumVersion.transaction do
+      filenames = file_paths.map { |path| File.basename(path) }
+
+      if filenames.uniq.size != filenames.size
+        raise ArgumentError, "Un même fichier a été sélectionné plusieurs fois."
+      end
+
+      already_imported = curriculum_version.curriculum_imports
+        .where(filename: filenames)
+        .pluck(:filename)
+
+      if already_imported.any?
+        raise ArgumentError,
+              "Fichier(s) déjà importé(s) : #{already_imported.join(', ')}"
+      end
+
       file_paths.each do |file_path|
         data = JSON.parse(File.read(file_path))
 
@@ -39,6 +54,10 @@ class CurriculumImporter
             end
           end
         end
+
+        curriculum_version.curriculum_imports.create!(
+          filename: File.basename(file_path)
+        )
       end
     end
 
