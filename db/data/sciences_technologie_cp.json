@@ -1,0 +1,164 @@
+{
+  "official_reference": "Programme de sciences et technologie du cycle 2",
+  "source": {
+    "title": "Programme de sciences et technologie du cycle 2",
+    "bulletin_officiel": "BO n° 24 du 11 juin 2026",
+    "application": "Rentrée 2026-2027 au CP",
+    "url": "https://eduscol.education.gouv.fr/4347/enseigner-au-cycle-2"
+  },
+  "subjects": [
+    {
+      "name": "Sciences et technologie",
+      "position": 4,
+      "domains": [
+        {
+          "name": "Le vivant",
+          "description": "Observer le vivant, ses besoins, son développement et les relations avec l'environnement.",
+          "position": 1,
+          "objectives": [
+            {
+              "code": "SC-C2-VIV-01",
+              "title": "Observer et caractériser le vivant",
+              "description": "Identifier des besoins et des manifestations de la vie.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "SC-C2-VIV-01-CP",
+                  "title": "Reconnaître des êtres vivants et identifier quelques besoins",
+                  "description": "Observer animaux et végétaux et comparer leurs besoins.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "SC-C2-VIV-02",
+              "title": "Prendre soin de sa santé et du vivant",
+              "description": "Adopter des gestes simples de prévention et de protection.",
+              "objective_type": "competence",
+              "position": 2,
+              "children": [
+                {
+                  "code": "SC-C2-VIV-02-CP",
+                  "title": "Identifier des habitudes favorables à la santé et respecter le vivant",
+                  "description": "Relier hygiène, alimentation, activité et protection de l'environnement.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La matière",
+          "description": "Explorer des matériaux, leurs propriétés et quelques transformations.",
+          "position": 2,
+          "objectives": [
+            {
+              "code": "SC-C2-MAT-01",
+              "title": "Explorer les propriétés de la matière",
+              "description": "Observer, comparer et classer des matériaux.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "SC-C2-MAT-01-CP",
+                  "title": "Décrire et comparer des matériaux du quotidien",
+                  "description": "Utiliser des critères observables et rendre compte d'une manipulation.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "SC-C2-MAT-02",
+              "title": "Observer des phénomènes liés à la matière",
+              "description": "Décrire des changements simples à partir d'expériences.",
+              "objective_type": "competence",
+              "position": 2,
+              "children": [
+                {
+                  "code": "SC-C2-MAT-02-CP",
+                  "title": "Observer des transformations simples de la matière",
+                  "description": "Formuler une question, observer et décrire un résultat.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Les objets techniques et les systèmes",
+          "description": "Comprendre l'usage d'objets et réaliser des solutions techniques simples.",
+          "position": 3,
+          "objectives": [
+            {
+              "code": "SC-C2-TEC-01",
+              "title": "Identifier la fonction d'un objet technique",
+              "description": "Relier un objet à un besoin et identifier ses éléments.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "SC-C2-TEC-01-CP",
+                  "title": "Décrire l'usage d'un objet technique familier",
+                  "description": "Identifier à quoi il sert et comment on l'utilise.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "SC-C2-TEC-02",
+              "title": "Concevoir et réaliser une solution simple",
+              "description": "Suivre une démarche de conception et tester une réalisation.",
+              "objective_type": "competence",
+              "position": 2,
+              "children": [
+                {
+                  "code": "SC-C2-TEC-02-CP",
+                  "title": "Réaliser un objet simple à partir d'une consigne",
+                  "description": "Choisir et assembler des matériaux en respectant des étapes.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

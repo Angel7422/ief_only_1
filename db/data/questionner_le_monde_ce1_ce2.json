@@ -1,0 +1,236 @@
+{
+  "official_reference": "Questionner le monde : vivant, matière, objets, espace et temps",
+  "source": {
+    "title": "Questionner le monde : vivant, matière, objets, espace et temps",
+    "bulletin_officiel": "BO n° 31 du 30 juillet 2020",
+    "application": "En vigueur en CE1-CE2 en 2026-2027",
+    "url": "https://eduscol.education.gouv.fr/4347/enseigner-au-cycle-2"
+  },
+  "subjects": [
+    {
+      "name": "Questionner le monde",
+      "position": 3,
+      "domains": [
+        {
+          "name": "Le monde du vivant",
+          "description": "Observer les êtres vivants, leurs besoins, leur développement et les relations avec leur environnement.",
+          "position": 1,
+          "objectives": [
+            {
+              "code": "QLM-C2-VIV-01",
+              "title": "Connaître les caractéristiques du monde vivant",
+              "description": "Observer et décrire les êtres vivants et leurs besoins.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "QLM-C2-VIV-01-CE1",
+                  "title": "Identifier les besoins essentiels de quelques êtres vivants",
+                  "description": "Observer les besoins des animaux et des végétaux et les relier à leur milieu.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "QLM-C2-VIV-01-CE2",
+                  "title": "Décrire des étapes du développement et des relations entre êtres vivants",
+                  "description": "Comparer des cycles de vie et identifier quelques interactions.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "QLM-C2-VIV-02",
+              "title": "Adopter des comportements favorables à la santé et à l'environnement",
+              "description": "Relier des habitudes quotidiennes à la santé et au respect du vivant.",
+              "objective_type": "competence",
+              "position": 2,
+              "children": [
+                {
+                  "code": "QLM-C2-VIV-02-CE1",
+                  "title": "Identifier des règles d'hygiène et de sécurité favorables à la santé",
+                  "description": "Relier alimentation, activité, sommeil et hygiène à des besoins.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "QLM-C2-VIV-02-CE2",
+                  "title": "Expliquer des comportements favorables à la santé et à l'environnement",
+                  "description": "Justifier des gestes de prévention et de protection.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La matière et les objets",
+          "description": "Explorer les propriétés de la matière, les objets techniques et leurs usages.",
+          "position": 2,
+          "objectives": [
+            {
+              "code": "QLM-C2-MAT-01",
+              "title": "Observer les états et les propriétés de la matière",
+              "description": "Réaliser des observations et des expériences simples.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "QLM-C2-MAT-01-CE1",
+                  "title": "Identifier quelques propriétés de matériaux et de matières",
+                  "description": "Comparer, trier et décrire des matériaux selon des critères.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "QLM-C2-MAT-01-CE2",
+                  "title": "Observer des changements d'état et des mélanges simples",
+                  "description": "Décrire les résultats d'expériences et distinguer observation et interprétation.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "QLM-C2-OBJ-01",
+              "title": "Comprendre le fonctionnement d'objets techniques",
+              "description": "Identifier les fonctions et les éléments d'objets du quotidien.",
+              "objective_type": "competence",
+              "position": 2,
+              "children": [
+                {
+                  "code": "QLM-C2-OBJ-01-CE1",
+                  "title": "Décrire un objet technique et son usage",
+                  "description": "Identifier ses composants visibles et sa fonction.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "QLM-C2-OBJ-01-CE2",
+                  "title": "Comparer des objets techniques et comprendre un mécanisme simple",
+                  "description": "Réaliser ou modifier un objet en suivant une démarche guidée.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Se repérer dans l'espace et le temps",
+          "description": "Construire des repères spatiaux et temporels à partir de l'environnement proche.",
+          "position": 3,
+          "objectives": [
+            {
+              "code": "QLM-C2-ESP-01",
+              "title": "Se repérer dans l'espace proche",
+              "description": "Décrire des lieux et utiliser des représentations simples.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "QLM-C2-ESP-01-CE1",
+                  "title": "Décrire un environnement proche et lire un plan simple",
+                  "description": "Utiliser des repères et des représentations.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "QLM-C2-ESP-01-CE2",
+                  "title": "Produire et lire des représentations de l'espace familier",
+                  "description": "Utiliser une légende simple et situer des lieux.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "QLM-C2-TEM-01",
+              "title": "Se repérer dans le temps",
+              "description": "Ordonner des événements et construire des repères chronologiques.",
+              "objective_type": "competence",
+              "position": 2,
+              "children": [
+                {
+                  "code": "QLM-C2-TEM-01-CE1",
+                  "title": "Ordonner des événements de la vie quotidienne et utiliser des outils temporels",
+                  "description": "Utiliser calendrier, frise et vocabulaire du temps.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "QLM-C2-TEM-01-CE2",
+                  "title": "Comparer des modes de vie et situer quelques événements dans le temps",
+                  "description": "Construire des repères chronologiques simples et identifier des évolutions.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

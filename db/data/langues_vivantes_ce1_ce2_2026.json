@@ -1,0 +1,177 @@
+{
+  "official_reference": "Programme de langues vivantes étrangères ou régionales – cycle 2 (CE1-CE2)",
+  "source": {
+    "title": "Programme de langues vivantes étrangères et régionales",
+    "bulletin_officiel": "BO n° 31 du 30 juillet 2020",
+    "application": "CE1 et CE2 en 2026-2027 ; nouveau programme à partir de 2027-2028",
+    "url": "https://eduscol.education.gouv.fr/4347/enseigner-au-cycle-2"
+  },
+  "subjects": [
+    {
+      "name": "Langues vivantes étrangères et régionales",
+      "position": 9,
+      "domains": [
+        {
+          "name": "Comprendre l'oral",
+          "description": "Écouter et comprendre des mots, expressions et messages courts dans une langue étudiée.",
+          "position": 1,
+          "objectives": [
+            {
+              "code": "LV-C2-CO-01",
+              "title": "Comprendre des messages oraux simples",
+              "description": "Identifier le sujet, des mots familiers et des consignes.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "LV-C2-CO-01-CE1",
+                  "title": "Comprendre des expressions et messages courts familiers",
+                  "description": "Repérer des informations simples dans un énoncé oral.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "LV-C2-CO-01-CE2",
+                  "title": "Comprendre l'essentiel d'un message oral bref",
+                  "description": "Identifier le thème et des informations explicites.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "S'exprimer oralement en continu",
+          "description": "Reproduire et produire des énoncés courts pour parler de soi et de son environnement.",
+          "position": 2,
+          "objectives": [
+            {
+              "code": "LV-C2-EO-01",
+              "title": "Prendre la parole avec des expressions mémorisées",
+              "description": "Utiliser des mots et phrases simples dans des situations familières.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "LV-C2-EO-01-CE1",
+                  "title": "Produire des énoncés courts sur des sujets familiers",
+                  "description": "Mobiliser des expressions mémorisées.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "LV-C2-EO-01-CE2",
+                  "title": "Décrire brièvement une personne, un objet ou une activité familière",
+                  "description": "Enchaîner quelques phrases simples.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Prendre part à une conversation",
+          "description": "Interagir dans des échanges courts en mobilisant des formules usuelles.",
+          "position": 3,
+          "objectives": [
+            {
+              "code": "LV-C2-INT-01",
+              "title": "Échanger dans des situations familières",
+              "description": "Saluer, remercier, demander et répondre de façon simple.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "LV-C2-INT-01-CE1",
+                  "title": "Poser et comprendre des questions simples",
+                  "description": "Participer à de courts dialogues guidés.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "LV-C2-INT-01-CE2",
+                  "title": "Interagir dans un échange bref sur un sujet familier",
+                  "description": "Répondre et relancer avec des expressions connues.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Découvrir des aspects culturels",
+          "description": "Découvrir des pratiques, des récits et des éléments culturels liés aux langues étudiées.",
+          "position": 4,
+          "objectives": [
+            {
+              "code": "LV-C2-CUL-01",
+              "title": "Découvrir la diversité linguistique et culturelle",
+              "description": "Établir des liens simples entre langue, culture et situations de communication.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "LV-C2-CUL-01-CE1",
+                  "title": "Identifier quelques éléments culturels associés à la langue étudiée",
+                  "description": "Comparer des habitudes et supports culturels simples.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "LV-C2-CUL-01-CE2",
+                  "title": "Décrire quelques aspects culturels de pays ou régions concernés",
+                  "description": "Comparer avec son environnement sans hiérarchiser les cultures.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

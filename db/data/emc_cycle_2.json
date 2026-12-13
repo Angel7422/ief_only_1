@@ -1,0 +1,173 @@
+{
+  "official_reference": "Programme d’enseignement moral et civique",
+  "source": {
+    "title": "Programme d’enseignement moral et civique",
+    "bulletin_officiel": "BO n° 24 du 13 juin 2024",
+    "application": "Nouveau programme au CE2 à la rentrée 2026-2027",
+    "url": "https://eduscol.education.gouv.fr/4446/enseignement-moral-et-civique"
+  },
+  "subjects": [
+    {
+      "name": "Enseignement moral et civique",
+      "position": 8,
+      "domains": [
+        {
+          "name": "Respecter autrui",
+          "description": "Reconnaître la dignité de chacun, comprendre les émotions et adopter un comportement respectueux.",
+          "position": 1,
+          "objectives": [
+            {
+              "code": "EMC-C2-RES-01",
+              "title": "Respecter les personnes et accueillir les différences",
+              "description": "Construire des relations respectueuses et prévenir les atteintes à autrui.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "EMC-C2-RES-01-CP",
+                  "title": "Identifier des comportements respectueux envers les autres",
+                  "description": "Écouter, respecter les différences et exprimer un désaccord sans violence.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "EMC-C2-RES-01-CE1",
+                  "title": "Comprendre l'importance du respect et de l'empathie",
+                  "description": "Identifier les effets de ses paroles et de ses actes.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "EMC-C2-RES-01-CE2",
+                  "title": "Reconnaître les atteintes à la personne et agir de façon responsable",
+                  "description": "Mobiliser respect, empathie et solidarité dans des situations concrètes.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Comprendre les règles et la vie collective",
+          "description": "Comprendre le rôle des règles, des droits et des responsabilités dans un groupe.",
+          "position": 2,
+          "objectives": [
+            {
+              "code": "EMC-C2-REG-01",
+              "title": "Comprendre et respecter les règles communes",
+              "description": "Participer à l'élaboration et à l'application de règles collectives.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "EMC-C2-REG-01-CP",
+                  "title": "Identifier les règles de la classe et de l'école",
+                  "description": "Comprendre leur utilité pour vivre et apprendre ensemble.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "EMC-C2-REG-01-CE1",
+                  "title": "Expliquer le rôle des règles et participer à la vie collective",
+                  "description": "Distinguer droits, devoirs et responsabilités simples.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "EMC-C2-REG-01-CE2",
+                  "title": "Comprendre les principes qui organisent la vie démocratique à l'école",
+                  "description": "Participer à des décisions collectives et respecter les règles communes.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Construire une culture civique",
+          "description": "Découvrir les valeurs et symboles de la République et exercer son jugement.",
+          "position": 3,
+          "objectives": [
+            {
+              "code": "EMC-C2-CIV-01",
+              "title": "Découvrir les valeurs et symboles de la République",
+              "description": "Identifier des symboles et comprendre les principes républicains à hauteur d'élève.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "EMC-C2-CIV-01-CP",
+                  "title": "Reconnaître quelques symboles de la République",
+                  "description": "Associer des symboles à la vie collective.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "EMC-C2-CIV-01-CE1",
+                  "title": "Identifier liberté, égalité, fraternité et la laïcité dans des situations simples",
+                  "description": "Relier les valeurs à des exemples de vie quotidienne.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "EMC-C2-CIV-01-CE2",
+                  "title": "Expliquer les valeurs et principes de la République dans des situations concrètes",
+                  "description": "Argumenter simplement et distinguer faits, opinions et règles.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

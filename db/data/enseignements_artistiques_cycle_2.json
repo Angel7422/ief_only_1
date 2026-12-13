@@ -1,0 +1,256 @@
+{
+  "official_reference": "Enseignements artistiques : arts plastiques et éducation musicale",
+  "source": {
+    "title": "Enseignements artistiques : arts plastiques et éducation musicale",
+    "bulletin_officiel": "BO n° 31 du 30 juillet 2020",
+    "application": "En vigueur en 2026-2027",
+    "url": "https://eduscol.education.gouv.fr/4347/enseigner-au-cycle-2"
+  },
+  "subjects": [
+    {
+      "name": "Enseignements artistiques",
+      "position": 7,
+      "domains": [
+        {
+          "name": "Arts plastiques",
+          "description": "Expérimenter, produire, créer, mettre en œuvre un projet et s'exprimer sur sa production.",
+          "position": 1,
+          "objectives": [
+            {
+              "code": "ART-C2-AP-01",
+              "title": "Expérimenter et produire des créations plastiques",
+              "description": "Explorer des outils, matériaux, gestes et procédés.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "ART-C2-AP-01-CP",
+                  "title": "Utiliser différents outils et matériaux pour créer",
+                  "description": "Expérimenter des gestes, couleurs, formes et matières.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "ART-C2-AP-01-CE1",
+                  "title": "Combiner des moyens plastiques pour réaliser une production",
+                  "description": "Faire des choix simples et les mettre en œuvre.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "ART-C2-AP-01-CE2",
+                  "title": "Concevoir une production plastique avec une intention",
+                  "description": "Organiser formes, couleurs, matières et procédés pour exprimer une idée.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "ART-C2-AP-02",
+              "title": "Exprimer et présenter une démarche artistique",
+              "description": "Décrire une production et écouter les propositions des autres.",
+              "objective_type": "competence",
+              "position": 2,
+              "children": [
+                {
+                  "code": "ART-C2-AP-02-CP",
+                  "title": "Dire quelques mots sur sa production et observer celle des autres",
+                  "description": "Nommer des choix visibles et écouter.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "ART-C2-AP-02-CE1",
+                  "title": "Présenter une réalisation et exprimer un avis argumenté simplement",
+                  "description": "Employer un vocabulaire adapté.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "ART-C2-AP-02-CE2",
+                  "title": "Expliquer ses choix et comparer des démarches artistiques",
+                  "description": "Justifier des choix et établir des liens avec des œuvres.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Éducation musicale",
+          "description": "Chanter, écouter, explorer et organiser des éléments sonores.",
+          "position": 2,
+          "objectives": [
+            {
+              "code": "ART-C2-EM-01",
+              "title": "Chanter et interpréter",
+              "description": "Développer la justesse, la mémoire et l'expression vocales.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "ART-C2-EM-01-CP",
+                  "title": "Mémoriser et interpréter un chant court",
+                  "description": "Chanter ensemble en respectant progressivement rythme et mélodie.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "ART-C2-EM-01-CE1",
+                  "title": "Interpréter un chant en maîtrisant sa voix",
+                  "description": "Respecter pulsation, hauteur et départ collectif.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "ART-C2-EM-01-CE2",
+                  "title": "Interpréter un répertoire varié avec expressivité",
+                  "description": "Adapter sa voix et participer à une interprétation collective.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "ART-C2-EM-02",
+              "title": "Écouter, comparer et décrire des œuvres sonores",
+              "description": "Identifier des paramètres du son et exprimer une écoute sensible.",
+              "objective_type": "competence",
+              "position": 2,
+              "children": [
+                {
+                  "code": "ART-C2-EM-02-CP",
+                  "title": "Écouter et reconnaître des contrastes sonores simples",
+                  "description": "Distinguer intensité, durée, hauteur ou timbre.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "ART-C2-EM-02-CE1",
+                  "title": "Comparer des extraits musicaux et décrire ce qui est entendu",
+                  "description": "Repérer des éléments récurrents et des contrastes.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "ART-C2-EM-02-CE2",
+                  "title": "Décrire et comparer des organisations musicales simples",
+                  "description": "Mobiliser un vocabulaire musical adapté.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "ART-C2-EM-03",
+              "title": "Explorer et organiser des sons",
+              "description": "Produire des séquences sonores avec la voix, le corps ou des instruments.",
+              "objective_type": "competence",
+              "position": 3,
+              "children": [
+                {
+                  "code": "ART-C2-EM-03-CP",
+                  "title": "Produire et reproduire des rythmes simples",
+                  "description": "Utiliser voix, corps et objets sonores.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "ART-C2-EM-03-CE1",
+                  "title": "Inventer et organiser une courte séquence sonore",
+                  "description": "Combiner des sons et respecter une consigne.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "ART-C2-EM-03-CE2",
+                  "title": "Créer et interpréter une production sonore collective",
+                  "description": "Organiser des éléments rythmiques et sonores.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

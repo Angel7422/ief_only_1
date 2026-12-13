@@ -1,0 +1,353 @@
+{
+  "official_reference": "Programme de mathématiques du cycle 2",
+  "source": {
+    "title": "Programme de mathématiques du cycle 2",
+    "bulletin_officiel": "BO n° 41 du 31 octobre 2024",
+    "application": "Rentrée 2025-2026",
+    "url": "https://eduscol.education.gouv.fr/4347/enseigner-au-cycle-2"
+  },
+  "subjects": [
+    {
+      "name": "Mathématiques",
+      "position": 2,
+      "domains": [
+        {
+          "name": "Nombres et calculs",
+          "description": "Comprendre, représenter et utiliser les nombres ; calculer et mémoriser des faits numériques.",
+          "position": 1,
+          "objectives": [
+            {
+              "code": "MA-C2-NC-01",
+              "title": "Comprendre et représenter les nombres entiers",
+              "description": "Construire le sens des nombres et passer entre différentes représentations.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "MA-C2-NC-01-CP",
+                  "title": "Lire, écrire, représenter et comparer les nombres étudiés",
+                  "description": "Utiliser des collections, écritures chiffrées, mots-nombres et décompositions.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "MA-C2-NC-01-CE1",
+                  "title": "Lire, écrire, décomposer et comparer les nombres jusqu'aux attendus du niveau",
+                  "description": "Mobiliser la numération décimale et les différentes représentations.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "MA-C2-NC-01-CE2",
+                  "title": "Comprendre la valeur positionnelle des chiffres et comparer les nombres",
+                  "description": "Utiliser les unités, dizaines, centaines et milliers selon les attendus.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "MA-C2-NC-02",
+              "title": "Calculer avec les nombres entiers",
+              "description": "Développer des procédures de calcul mental, en ligne et posé.",
+              "objective_type": "competence",
+              "position": 2,
+              "children": [
+                {
+                  "code": "MA-C2-NC-02-CP",
+                  "title": "Ajouter et soustraire en s'appuyant sur des stratégies adaptées",
+                  "description": "Mobiliser décompositions, compléments et faits numériques.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "MA-C2-NC-02-CE1",
+                  "title": "Maîtriser progressivement les faits numériques et les techniques opératoires étudiées",
+                  "description": "Choisir une procédure de calcul mental, en ligne ou posé.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "MA-C2-NC-02-CE2",
+                  "title": "Utiliser les opérations et leurs propriétés pour calculer efficacement",
+                  "description": "Résoudre des calculs additifs, soustractifs et multiplicatifs adaptés.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "MA-C2-NC-03",
+              "title": "Résoudre des problèmes",
+              "description": "Modéliser une situation, choisir une opération et vérifier la cohérence du résultat.",
+              "objective_type": "competence",
+              "position": 3,
+              "children": [
+                {
+                  "code": "MA-C2-NC-03-CP",
+                  "title": "Résoudre des problèmes additifs simples",
+                  "description": "Représenter une situation et expliquer sa procédure.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "MA-C2-NC-03-CE1",
+                  "title": "Résoudre des problèmes relevant de plusieurs structures additives et multiplicatives simples",
+                  "description": "Choisir une opération et présenter une démarche.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "MA-C2-NC-03-CE2",
+                  "title": "Résoudre des problèmes à plusieurs étapes ou impliquant différentes opérations",
+                  "description": "Organiser les informations et contrôler le résultat.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Grandeurs et mesures",
+          "description": "Comparer, mesurer et exprimer des grandeurs dans des situations concrètes.",
+          "position": 2,
+          "objectives": [
+            {
+              "code": "MA-C2-GM-01",
+              "title": "Comparer et mesurer des grandeurs",
+              "description": "Utiliser des unités et des instruments adaptés.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "MA-C2-GM-01-CP",
+                  "title": "Comparer des longueurs, masses et contenances",
+                  "description": "Utiliser des comparaisons directes ou des unités non conventionnelles puis usuelles abordées.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "MA-C2-GM-01-CE1",
+                  "title": "Mesurer et exprimer des longueurs, masses et contenances",
+                  "description": "Choisir un instrument et une unité adaptés.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "MA-C2-GM-01-CE2",
+                  "title": "Résoudre des situations de mesure et effectuer des conversions simples étudiées",
+                  "description": "Mobiliser les relations entre unités usuelles.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "MA-C2-GM-02",
+              "title": "Se repérer dans le temps et utiliser la monnaie",
+              "description": "Lire des informations temporelles et résoudre des situations monétaires.",
+              "objective_type": "competence",
+              "position": 2,
+              "children": [
+                {
+                  "code": "MA-C2-GM-02-CP",
+                  "title": "Lire des repères simples du calendrier et utiliser des pièces et billets en situation",
+                  "description": "Comparer des durées simples et composer une somme.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "MA-C2-GM-02-CE1",
+                  "title": "Lire l'heure et résoudre des problèmes simples de durée et de monnaie",
+                  "description": "Utiliser les unités de temps et la valeur des pièces et billets.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "MA-C2-GM-02-CE2",
+                  "title": "Calculer des durées et résoudre des problèmes utilisant la monnaie",
+                  "description": "Choisir les opérations adaptées et présenter les étapes.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Espace et géométrie",
+          "description": "Se repérer, décrire, reconnaître et construire des figures et des solides.",
+          "position": 3,
+          "objectives": [
+            {
+              "code": "MA-C2-EG-01",
+              "title": "Se repérer et se déplacer dans l'espace",
+              "description": "Utiliser le vocabulaire spatial et suivre ou produire un parcours.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "MA-C2-EG-01-CP",
+                  "title": "Décrire une position et suivre un déplacement simple",
+                  "description": "Employer le vocabulaire spatial dans des situations concrètes.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "MA-C2-EG-01-CE1",
+                  "title": "Décrire et coder un déplacement dans un espace familier",
+                  "description": "Utiliser des repères et des instructions ordonnées.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "MA-C2-EG-01-CE2",
+                  "title": "Représenter et programmer des déplacements sur un plan ou un quadrillage",
+                  "description": "Décrire un trajet avec précision.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "MA-C2-EG-02",
+              "title": "Reconnaître et construire des figures géométriques",
+              "description": "Identifier les propriétés perceptibles des figures et utiliser des instruments.",
+              "objective_type": "competence",
+              "position": 2,
+              "children": [
+                {
+                  "code": "MA-C2-EG-02-CP",
+                  "title": "Reconnaître et nommer des figures planes et des solides usuels",
+                  "description": "Repérer des formes dans l'environnement et les reproduire.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "MA-C2-EG-02-CE1",
+                  "title": "Décrire et reproduire des figures simples avec des instruments",
+                  "description": "Identifier côtés, sommets et propriétés observables.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "MA-C2-EG-02-CE2",
+                  "title": "Construire et décrire des figures en mobilisant leurs propriétés",
+                  "description": "Utiliser règle, équerre et vocabulaire géométrique adapté.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

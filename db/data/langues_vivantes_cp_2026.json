@@ -1,0 +1,129 @@
+{
+  "official_reference": "Programme de langues vivantes étrangères et régionales – cycle 2 (CP)",
+  "source": {
+    "title": "Programme de langues vivantes étrangères et régionales",
+    "bulletin_officiel": "BO n° 12 du 19 mars 2026",
+    "application": "Nouveau programme applicable au CP à la rentrée 2026-2027",
+    "url": "https://eduscol.education.gouv.fr/7058/ressources-d-accompagnement-pour-les-langues-vivantes-etrangeres-et-regionales-l-ecole-elementaire"
+  },
+  "subjects": [
+    {
+      "name": "Langues vivantes étrangères et régionales",
+      "position": 9,
+      "domains": [
+        {
+          "name": "Comprendre l'oral",
+          "description": "Écouter et comprendre des mots, expressions et messages courts dans une langue étudiée.",
+          "position": 1,
+          "objectives": [
+            {
+              "code": "LV-C2-CO-01",
+              "title": "Comprendre des messages oraux simples",
+              "description": "Identifier le sujet, des mots familiers et des consignes.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "LV-C2-CO-01-CP",
+                  "title": "Comprendre des mots et consignes familiers",
+                  "description": "S'appuyer sur le contexte, les gestes et les répétitions.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "S'exprimer oralement en continu",
+          "description": "Reproduire et produire des énoncés courts pour parler de soi et de son environnement.",
+          "position": 2,
+          "objectives": [
+            {
+              "code": "LV-C2-EO-01",
+              "title": "Prendre la parole avec des expressions mémorisées",
+              "description": "Utiliser des mots et phrases simples dans des situations familières.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "LV-C2-EO-01-CP",
+                  "title": "Répéter et utiliser des mots ou expressions très simples",
+                  "description": "Se présenter ou nommer des éléments familiers avec aide.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Prendre part à une conversation",
+          "description": "Interagir dans des échanges courts en mobilisant des formules usuelles.",
+          "position": 3,
+          "objectives": [
+            {
+              "code": "LV-C2-INT-01",
+              "title": "Échanger dans des situations familières",
+              "description": "Saluer, remercier, demander et répondre de façon simple.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "LV-C2-INT-01-CP",
+                  "title": "Participer à un échange ritualisé très simple",
+                  "description": "Utiliser des salutations et réponses courtes.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Découvrir des aspects culturels",
+          "description": "Découvrir des pratiques, des récits et des éléments culturels liés aux langues étudiées.",
+          "position": 4,
+          "objectives": [
+            {
+              "code": "LV-C2-CUL-01",
+              "title": "Découvrir la diversité linguistique et culturelle",
+              "description": "Établir des liens simples entre langue, culture et situations de communication.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "LV-C2-CUL-01-CP",
+                  "title": "Découvrir des mots, comptines et fêtes d'autres cultures",
+                  "description": "Manifester de la curiosité pour une autre langue.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

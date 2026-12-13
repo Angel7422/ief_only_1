@@ -1,0 +1,129 @@
+{
+  "official_reference": "Programme d’éducation physique et sportive du cycle 2",
+  "source": {
+    "title": "Programme d’éducation physique et sportive du cycle 2",
+    "bulletin_officiel": "BO n° 22 du 28 mai 2026",
+    "application": "Nouveau programme au CP en 2026-2027 uniquement",
+    "url": "https://eduscol.education.gouv.fr/4725/ressources-d-accompagnement-pour-l-education-physique-et-sportive-au-cycle-2"
+  },
+  "subjects": [
+    {
+      "name": "Éducation physique et sportive",
+      "position": 6,
+      "domains": [
+        {
+          "name": "Se déplacer pour agir dans l'espace et sur une durée",
+          "description": "Développer la motricité dans des activités de déplacement et de performance.",
+          "position": 1,
+          "objectives": [
+            {
+              "code": "EPS-C2-DEP-01",
+              "title": "Adapter ses déplacements à des environnements et des contraintes",
+              "description": "Courir, sauter, lancer, nager ou se déplacer selon les situations d'apprentissage.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "EPS-C2-DEP-01-CP",
+                  "title": "Réaliser des actions motrices variées en adaptant son déplacement",
+                  "description": "S'engager dans des parcours et jeux moteurs en respectant les consignes.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Construire des équilibres et s'adapter à des environnements inhabituels",
+          "description": "Explorer des situations motrices variées en maîtrisant progressivement son équilibre.",
+          "position": 2,
+          "objectives": [
+            {
+              "code": "EPS-C2-EQU-01",
+              "title": "S'équilibrer et maîtriser ses déplacements",
+              "description": "Prendre des informations et ajuster ses actions.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "EPS-C2-EQU-01-CP",
+                  "title": "Maintenir son équilibre dans des situations simples",
+                  "description": "Explorer des appuis et des déplacements variés en sécurité.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "S'exprimer avec son corps",
+          "description": "Créer, reproduire et présenter des actions expressives ou artistiques.",
+          "position": 3,
+          "objectives": [
+            {
+              "code": "EPS-C2-EXP-01",
+              "title": "S'exprimer corporellement devant les autres",
+              "description": "Utiliser le corps, l'espace et le rythme pour communiquer.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "EPS-C2-EXP-01-CP",
+                  "title": "Explorer des gestes et déplacements expressifs",
+                  "description": "Reproduire et inventer des actions simples.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Coopérer et s'opposer",
+          "description": "Apprendre à jouer ensemble, respecter des règles et élaborer des stratégies simples.",
+          "position": 4,
+          "objectives": [
+            {
+              "code": "EPS-C2-JEU-01",
+              "title": "Coopérer et s'opposer dans un jeu collectif",
+              "description": "Agir avec et contre les autres en respectant les règles.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "EPS-C2-JEU-01-CP",
+                  "title": "Participer à des jeux collectifs en respectant des règles simples",
+                  "description": "Identifier son rôle et agir avec ses partenaires.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

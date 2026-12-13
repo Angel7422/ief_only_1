@@ -1,0 +1,177 @@
+{
+  "official_reference": "Programme d’éducation physique et sportive du cycle 2 – programme en vigueur en CE1-CE2 en 2026-2027",
+  "source": {
+    "title": "Programme d’éducation physique et sportive du cycle 2",
+    "bulletin_officiel": "BO n° 31 du 30 juillet 2020",
+    "application": "CE1 et CE2 en 2026-2027 ; nouveau programme à partir de 2027-2028",
+    "url": "https://eduscol.education.gouv.fr/4347/enseigner-au-cycle-2"
+  },
+  "subjects": [
+    {
+      "name": "Éducation physique et sportive",
+      "position": 6,
+      "domains": [
+        {
+          "name": "Produire une performance optimale, mesurable à une échéance donnée",
+          "description": "Réaliser des actions motrices et mesurer ses performances.",
+          "position": 1,
+          "objectives": [
+            {
+              "code": "EPS-C2-OLD-PERF-01",
+              "title": "Réaliser une performance motrice",
+              "description": "Adapter son effort pour courir, sauter ou lancer.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "EPS-C2-OLD-PERF-01-CE1",
+                  "title": "Réaliser une performance mesurée adaptée à ses possibilités",
+                  "description": "Courir, sauter ou lancer en respectant des consignes et en essayant de progresser.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "EPS-C2-OLD-PERF-01-CE2",
+                  "title": "Améliorer une performance motrice mesurée",
+                  "description": "Répéter une action, gérer son effort et comparer des résultats.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Adapter ses déplacements à des environnements variés",
+          "description": "Se déplacer en sécurité dans des environnements aménagés ou naturels.",
+          "position": 2,
+          "objectives": [
+            {
+              "code": "EPS-C2-OLD-ENV-01",
+              "title": "Adapter ses déplacements à un environnement",
+              "description": "Choisir et maîtriser ses actions selon les contraintes du milieu.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "EPS-C2-OLD-ENV-01-CE1",
+                  "title": "Se déplacer dans un environnement aménagé en sécurité",
+                  "description": "Franchir des obstacles et suivre un parcours.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "EPS-C2-OLD-ENV-01-CE2",
+                  "title": "Adapter ses déplacements à des environnements variés",
+                  "description": "Anticiper les difficultés et ajuster ses actions.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "S'exprimer devant les autres par une prestation artistique et/ou acrobatique",
+          "description": "Mobiliser le corps pour produire une prestation destinée à être vue et appréciée.",
+          "position": 3,
+          "objectives": [
+            {
+              "code": "EPS-C2-OLD-EXP-01",
+              "title": "Construire et présenter une prestation corporelle",
+              "description": "Enchaîner des actions expressives ou acrobatiques.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "EPS-C2-OLD-EXP-01-CE1",
+                  "title": "Composer une prestation courte à plusieurs",
+                  "description": "Mémoriser et présenter un enchaînement simple.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "EPS-C2-OLD-EXP-01-CE2",
+                  "title": "Enrichir et présenter une prestation organisée",
+                  "description": "Varier les actions et tenir compte des spectateurs.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Conduire et maîtriser un affrontement collectif ou interindividuel",
+          "description": "Coopérer, s'opposer et respecter les règles dans des jeux sportifs.",
+          "position": 4,
+          "objectives": [
+            {
+              "code": "EPS-C2-OLD-JEU-01",
+              "title": "Participer à un affrontement en respectant les règles",
+              "description": "Choisir des stratégies simples avec ou contre les autres.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "EPS-C2-OLD-JEU-01-CE1",
+                  "title": "Coopérer et s'opposer dans un jeu collectif",
+                  "description": "Respecter les règles et tenir différents rôles.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE1",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                },
+                {
+                  "code": "EPS-C2-OLD-JEU-01-CE2",
+                  "title": "Adapter ses stratégies dans un jeu collectif ou d'opposition",
+                  "description": "Prendre des décisions en fonction des partenaires et adversaires.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CE2",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

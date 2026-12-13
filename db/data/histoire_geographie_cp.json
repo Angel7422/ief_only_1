@@ -1,0 +1,115 @@
+{
+  "official_reference": "Programme d’histoire-géographie du cycle 2",
+  "source": {
+    "title": "Programme d’histoire-géographie du cycle 2",
+    "bulletin_officiel": "BO n° 22 du 28 mai 2026",
+    "application": "Rentrée 2026-2027 au CP",
+    "url": "https://www.education.gouv.fr/bo/2026/Hebdo22/MENE2608631A"
+  },
+  "subjects": [
+    {
+      "name": "Histoire-géographie",
+      "position": 5,
+      "domains": [
+        {
+          "name": "Histoire : se repérer dans le temps",
+          "description": "Construire des repères temporels et découvrir les traces du passé.",
+          "position": 1,
+          "objectives": [
+            {
+              "code": "HG-C2-HIS-01",
+              "title": "Construire des repères temporels",
+              "description": "Ordonner, mesurer et représenter le temps.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "HG-C2-HIS-01-CP",
+                  "title": "Se repérer dans le temps de la journée, de la semaine et de l'année",
+                  "description": "Utiliser des outils et des représentations du temps.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "HG-C2-HIS-02",
+              "title": "Découvrir les traces et les représentations du passé",
+              "description": "Comprendre que le passé est connu à partir de traces et de récits.",
+              "objective_type": "competence",
+              "position": 2,
+              "children": [
+                {
+                  "code": "HG-C2-HIS-02-CP",
+                  "title": "Identifier des traces du passé et distinguer passé et présent",
+                  "description": "Observer des objets, images ou témoignages et les situer.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Géographie : se repérer dans l'espace",
+          "description": "Décrire des lieux, utiliser des représentations et construire des repères spatiaux.",
+          "position": 2,
+          "objectives": [
+            {
+              "code": "HG-C2-GEO-01",
+              "title": "Se repérer dans l'environnement proche",
+              "description": "Identifier des lieux et des parcours autour de l'école.",
+              "objective_type": "competence",
+              "position": 1,
+              "children": [
+                {
+                  "code": "HG-C2-GEO-01-CP",
+                  "title": "Décrire et représenter des espaces proches",
+                  "description": "Utiliser des repères simples pour situer l'école et les lieux familiers.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "code": "HG-C2-GEO-02",
+              "title": "Découvrir des représentations du monde",
+              "description": "Observer des paysages et utiliser des représentations spatiales.",
+              "objective_type": "competence",
+              "position": 2,
+              "children": [
+                {
+                  "code": "HG-C2-GEO-02-CP",
+                  "title": "Reconnaître différentes représentations de la Terre et des lieux",
+                  "description": "Décrire des paysages et repérer quelques éléments caractéristiques.",
+                  "objective_type": "learning_objective",
+                  "grade_levels": [
+                    {
+                      "code": "CP",
+                      "expectation_type": "attendu"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
