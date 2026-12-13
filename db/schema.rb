@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_12_145637) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_184445) do
   create_table "activities", force: :cascade do |t|
     t.integer "child_id", null: false
     t.string "title"
@@ -65,6 +65,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_145637) do
     t.date "effective_until"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "bulletin_officiel"
+    t.string "data_file"
   end
 
   create_table "cycles", force: :cascade do |t|

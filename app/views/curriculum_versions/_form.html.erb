@@ -4,28 +4,42 @@
         html: { data: { turbo_frame: "_top" } }  do |f| %>
 
     <%= f.error_notification %>
-  <%= f.error_notification %>
+    <% if curriculum_version.errors[:base].any? %>
+        <div class="alert alert-danger">
+            <%= curriculum_version.errors[:base].join(", ") %>
+        </div>
+    <% end %>
 
-  <%= f.input :name,
-      label: "Nom du programme :",
-      placeholder: "Ex : Programme d'enseignement du cycle 1" %>
+    <%= f.input :name,
+        label: "Nom du programme :",
+        placeholder: "Ex : Programme d'enseignement du cycle 1" %>
 
-  <%= f.input :official_reference,
-      label: "Référence officielle :",
+    <%= f.input :official_reference,
+        label: "Référence officielle :",
+        placeholder: "Ex : Même titre qu'en haut" %>
+
+    <%= f.input :bulletin_officiel,
+      label: "Bulletin officiel :",
       placeholder: "Ex : BO du 31 octobre 2024" %>
 
-  <%= f.input :source_url,
-      label: "Lien vers le programme officiel :",
-      placeholder: "https://..." %>
+    <%= f.input :source_url,
+        label: "Lien vers le programme officiel :",
+        placeholder: "https://..." %>
 
-  <%= f.input :published_at,
-      label: "Date de publication :" %>
+    <%= f.input :data_files,
+        as: :check_boxes,
+        collection: available_json_files.map { |filename| [filename, filename] },
+        label: "Fichiers JSON à importer :",
+        hint: "Tu peux sélectionner plusieurs fichiers pour constituer un seul référentiel." %>
 
-  <%= f.input :effective_from,
-      label: "Date de début d'application :" %>
+    <%= f.input :published_at,
+        label: "Date de publication :" %>
 
-  <%= f.input :effective_until,
-      label: "Date de fin d'application :" %>
+    <%= f.input :effective_from,
+        label: "Date de début d'application :" %>
+
+    <%= f.input :effective_until,
+        label: "Date de fin d'application :" %>
 
   <div class="form-actions">
     <%= f.button :submit, "Enregistrer", class: "btn-save" %>

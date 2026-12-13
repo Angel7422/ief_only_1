@@ -5,7 +5,7 @@ class CurriculumVersionsController < ApplicationController
   end
 
   def show
-    @curriculum_version = CurriculumVersion.find(params[:id])
+    # @curriculum_version = CurriculumVersion.find(params[:id])
 
     @subjects = @curriculum_version.subjects
       .includes(:domains)
@@ -14,17 +14,35 @@ class CurriculumVersionsController < ApplicationController
 
   def new
     @curriculum_version = CurriculumVersion.new
+    @available_json_files = available_json_files
   end
 
   def create
     @curriculum_version = CurriculumVersion.new(curriculum_version_params)
 
-    if @curriculum_version.save
-      redirect_to curriculum_version_path(@curriculum_version),
-                  notice: "Version du curriculum créée avec succès ! "
-    else
-      render :new, status: :unprocessable_entity
+    selected_files = Array(@curriculum_version.data_files).reject(&:blank?)
+
+    CurriculumVersion.transaction do
+      @curriculum_version.save!
+
+      if selected_files.any?
+        import_curriculum_data!(selected_files)
+      end
     end
+
+    redirect_to curriculum_version_path(@curriculum_version),
+                notice: "Référentiel créé et programmes importés avec succès !"
+
+  rescue ActiveRecord::RecordInvalid,
+        ActiveRecord::RecordNotFound,
+        JSON::ParserError,
+        KeyError,
+        Errno::ENOENT,
+        ArgumentError => e
+
+    @curriculum_version.errors.add(:base, "Erreur lors de l'import : #{e.message}")
+    @available_json_files = available_json_files
+    render :new, status: :unprocessable_entity
   end
 
   def edit
@@ -51,6 +69,39 @@ class CurriculumVersionsController < ApplicationController
   end
 
   def curriculum_version_params
-    params.require(:curriculum_version).permit(:name, :official_reference, :source_url, :published_at, :effective_from, :effective_until)
+    params.require(:curriculum_version).permit(
+      :name,
+      :official_reference,
+      :bulletin_officiel,
+      :source_url,
+      :published_at,
+      :effective_from,
+      :effective_until,
+      data_files: []
+    )
+  end
+
+  def available_json_files
+    Dir.glob(Rails.root.join("db", "data", "*.json"))
+      .map { |path| File.basename(path) }
+      .sort
+  end
+
+  def import_curriculum_data!(filenames)
+    files = available_json_files
+
+    unless (filenames - files).empty?
+      raise ArgumentError, "Un ou plusieurs fichiers JSON sont introuvables."
+    end
+
+    file_paths = filenames.map do |filename|
+      Rails.root.join("db", "data", filename)
+    end
+
+    CurriculumImporter.call(
+      file_paths: file_paths,
+      curriculum_version: @curriculum_version,
+      cycle_code: "C2"
+    )
   end
 end

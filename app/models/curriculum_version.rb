@@ -1,4 +1,5 @@
 class CurriculumVersion < ApplicationRecord
+  attr_accessor :data_files
   has_many :learning_objectives, dependent: :destroy
 
   has_many :domains, -> { distinct },
