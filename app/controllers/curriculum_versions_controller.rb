@@ -40,13 +40,16 @@ class CurriculumVersionsController < ApplicationController
         Errno::ENOENT,
         ArgumentError => e
 
-    @curriculum_version.errors.add(:base, "Erreur lors de l'import : #{e.message}")
+    @curriculum_version.errors.add(:base, "Erreur : #{e.message}")
     @available_json_files = available_json_files
+
     render :new, status: :unprocessable_entity
   end
 
   def edit
+    @available_json_files = available_json_files
   end
+
 
   def update
     if @curriculum_version.update(curriculum_version_params)

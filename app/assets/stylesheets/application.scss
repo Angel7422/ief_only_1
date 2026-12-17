@@ -1,7 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap');
+
 @import "bootstrap";
 @import "font-awesome";
 @import "base/variables";
 @import "base/global"; 
+@import "base/fonts";
+
 
 @import "layouts/main";
 
@@ -15,10 +19,16 @@
 @import "pages/index_children";
 @import "pages/show_children";
 @import "pages/edit_children";
+@import "pages/child_progress_page";
 @import "pages/activities";
 @import "pages/calendar_activities";
 @import "pages/curriculum_versions";
+@import "pages/curriculum_versions_show";
 @import "pages/observations";
-@import "pages/learning_progresses";
+@import "pages/learning_progresses_new";
+@import "pages/learning_progresses_show";
+@import "pages/learning_progresses_index";
+@import "pages/learning_objectives_show";
 @import "pages/subject";
+@import "pages/subject_show";
 @import "pages/domains";

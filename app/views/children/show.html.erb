@@ -1,32 +1,34 @@
 <div class="child-show">
 
-  <div class="child-show-card">
+<div class="child-show-card">
 
-    <div class="child-show-icon">🌱</div>
+  <%= link_to edit_child_path(@child), class: "btn btn-sm child-edit-icon edit-icon", title: "Modifier le profil" do %>
+    <i class="fa-solid fa-pen-to-square"></i>
+  <% end %>
 
-    <h1><%= @child.full_name %></h1>
+  <div class="child-show-icon">🌱</div>
 
-    <div class="child-info">
-      <p>
-        <span>Date de naissance</span>
-        <strong><%= @child.birth_date&.strftime("%d/%m/%Y") || "Non renseignée" %></strong>
-      </p>
+  <h1><%= @child.full_name %></h1>
 
-      <p>
-        <span>Cycle</span>
-        <strong><%= @child.cycle.presence || "Non renseigné" %></strong>
-      </p>
-    </div>
+  <div class="child-info">
+    <p>
+      <span>Date de naissance</span>
+      <strong><%= @child.birth_date&.strftime("%d/%m/%Y") || "Non renseignée" %></strong>
+    </p>
 
-    <div class="child-show-actions">
-      <%= link_to "Modifier", edit_child_path(@child), class: "btn-edit" %>
-
-      <%= link_to "Mes activités",
-                  child_activities_path(@child),
-                  class: "btn-add-child" %>
-    </div>
-
+    <p>
+      <span>Cycle</span>
+      <strong><%= @child.cycle.presence || "Non renseigné" %></strong>
+    </p>
   </div>
+
+  <div class="child-show-actions">
+    <%= link_to "Mes activités",
+                child_activities_path(@child),
+                class: "btn btn-secondary" %>
+  </div>
+
+</div>
 
 <% total = @learning_progresses.size %>
 
@@ -83,7 +85,7 @@ end %>
 
     <% percentage = total.zero? ? 0 : (acquired.to_f / total * 100).round %>
 
-    <div class="subject-card">
+    <div class="subject-card child-card">
 
       <h3><%= subject.name %></h3>
 
@@ -102,7 +104,7 @@ end %>
 
       <%= link_to "Voir les apprentissages",
           child_child_subject_path(@child, subject),
-          class: "btn btn-primary mt-3" %>
+          class: "btn btn-secondary mt-3" %>
 
     </div>
 

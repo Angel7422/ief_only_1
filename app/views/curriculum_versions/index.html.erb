@@ -8,7 +8,7 @@
 
     <%= link_to "＋ Ajouter un programme",
         new_curriculum_version_path,
-        class: "btn-add-child", 
+        class: "btn btn-secondary", 
         data: { turbo_frame: "curriculum_version_modal" } %>
   </div>
 
@@ -20,35 +20,38 @@
           <h2>
             <%= link_to version.name, curriculum_version_path(version) %>
           </h2>
-          <span class="curriculum-reference">
-            <%= version.official_reference %>
-          </span>
+          <div class="curriculum-actions">
+            <%= link_to edit_curriculum_version_path(version), 
+                class: "curriculum-btn-edit edit-icon",
+                title: "Modifier",
+                data: { turbo_frame: "curriculum_version_modal" } do %>
+                <i class="fa-solid fa-pen-to-square"></i>
+                <% end %>
+
+            <%= link_to curriculum_version_path(version),
+              class: "btn-delete delete-icon",
+              title: "Supprimer",
+              data: {
+                turbo_method: :delete,
+                turbo_confirm: "Supprimer cette version ?"
+              } do %>
+              <i class="fa-solid fa-trash"></i>
+            <% end %>
         </div>
+      </div>
 
         <div class="curriculum-dates">
-          <p>
-            <strong>Publié le :</strong>
+          <p><i class="fa-solid fa-bullhorn"></i>
+            <strong class="curriculum-date-label">Publié le :</strong>
             <%= l(version.published_at, format: :long) if version.published_at %>
           </p>
 
-          <p>
-            <strong>Applicable depuis :</strong>
+          <p><i class="fa-regular fa-calendar"></i>
+            <strong class="curriculum-date-label">Applicable depuis :</strong>
             <%= l(version.effective_from, format: :long) if version.effective_from %>
           </p>
         </div>
 
-        <div class="curriculum-actions">
-          <%= link_to "Modifier",
-              edit_curriculum_version_path(version),
-              class: "btn-edit", 
-              data: { turbo_frame: "curriculum_version_modal" } %>
-
-          <%= button_to "Supprimer",
-              curriculum_version_path(version),
-              method: :delete,
-              class: "btn-delete",
-              data: { turbo_confirm: "Supprimer cette version ?" } %>
-        </div>
 
       </div>
     <% end %>

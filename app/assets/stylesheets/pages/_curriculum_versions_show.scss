@@ -1,0 +1,154 @@
+
+.curriculum-show-page {
+  padding: 2rem 0 3rem;
+  color: #1B2F50;
+}
+
+.curriculum-header {
+  margin-bottom: 3rem;
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1B2F50;
+  }
+
+  p {
+    color: #85827A;
+  }
+}
+
+.subjects-section {
+  h2 {
+    font-size: 1.7rem;
+    font-weight: 800;
+    margin-bottom: .5rem;
+  }
+}
+
+.subjects-intro {
+  color: #85827A;
+  margin-bottom: 2rem;
+}
+
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.subject-card {
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 260px;
+
+  color: #1B2F50;
+  text-decoration: none;
+
+  transition: transform .25s ease, box-shadow .25s ease;
+
+  &:hover {
+    color: #1B2F50;
+    text-decoration: none;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(27, 47, 80, .12);
+  }
+
+  h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+
+  .subject-description {
+    font-size: .9rem;
+    line-height: 1.5;
+  }
+}
+
+
+.subject-card-0 { background: #FFC928; }
+.subject-card-1 { background: #F7DCE5; }
+.subject-card-2 { background: #DCE5F8; }
+.subject-card-3 { background: #EAE6D8; }
+
+.subject-domains {
+  margin-top: 1rem;
+
+  h4 {
+    font-size: .95rem;
+    font-weight: 800;
+    margin-bottom: .75rem;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    margin-bottom: .5rem;
+    font-size: .9rem;
+
+    i {
+      margin-right: .4rem;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.subject-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(27, 47, 80, .2);
+  font-size: .85rem;
+  font-weight: 700;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+.curriculum-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 3rem;
+
+  a {
+    display: inline-flex;
+    padding: .65rem 1rem;
+    border-radius: .75rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #1B2F50;
+    transition: background .2s ease, color .2s ease;
+
+    &:hover {
+      background: #1B2F50;
+      color: #FFFCF5;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .subjects-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,11 +1,24 @@
 
-<h1>Nouveau suivi pédagogique</h1>
+<div class="learning-progress-page">
 
-<%= render "form",
-    child: @child,
-    learning_progress: @learning_progress,
-    subjects: @subjects,
-    learning_objectives: @learning_objectives,
-    school_years: @school_years %>
+  <div class="learning-progress-header">
+    <h1>Nouveau suivi pédagogique</h1>
+    <p>Enregistre et suis les apprentissages de ton enfant.</p>
+  </div>
 
-<%= link_to "Annuler", child_learning_progresses_path(@child) %>
+  <div class="learning-progress-form-card">
+    <%= render "form",
+        child: @child,
+        learning_progress: @learning_progress,
+        subjects: @subjects,
+        learning_objectives: @learning_objectives,
+        school_years: @school_years %>
+  </div>
+
+  <div class="learning-progress-actions">
+    <%= link_to "← Annuler",
+        child_learning_progresses_path(@child),
+        class: "learning-progress-cancel" %>
+  </div>
+
+</div>

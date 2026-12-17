@@ -1,47 +1,116 @@
-<div class="d-flex justify-content-between align-items-center mb-4">
-  <h1>Suivi des apprentissages de <%= @child.full_name %></h1>
 
-  <%= link_to "Ajouter un suivi",
-      new_child_learning_progress_path(@child),
-      class: "btn btn-primary" %>
-</div>
+<div class="learning-progress-index">
 
-<% if @learning_progresses.any? %>
-  <div class="list-group">
-    <% @learning_progresses.each do |progress| %>
-      <%= link_to child_learning_progress_path(@child, progress),
-          class: "list-group-item list-group-item-action" do %>
+  <div class="learning-progress-index-header">
+    <div>
+      <span class="learning-progress-index-eyebrow">
+        Progression pédagogique
+      </span>
 
-        <div class="d-flex justify-content-between align-items-start">
-          <div>
-            <h5 class="mb-1">
-              <%= progress.learning_objective.title %>
-            </h5>
+      <h1>Suivi des apprentissages</h1>
 
-            <p class="mb-1 text-muted">
+      <p>
+        Retrouvez les apprentissages suivis pour
+        <strong><%= @child.full_name %></strong>.
+      </p>
+    </div>
+
+    <%= link_to new_child_learning_progress_path(@child),
+        class: "learning-progress-add-button" do %>
+      <i class="fa-solid fa-plus"></i>
+      Ajouter un suivi
+    <% end %>
+
+        <%= link_to child_path(@child),
+            class: "learning-progress-back-button" do %>
+          <i class="fa-solid fa-arrow-left"></i>
+          Voir la fiche de l'enfant
+        <% end %>
+  </div>
+
+  <% if @learning_progresses.any? %>
+
+    <div class="learning-progress-list">
+
+      <% @learning_progresses.each_with_index do |progress, index| %>
+
+        <%= link_to child_learning_progress_path(@child, progress),
+            class: "learning-progress-list-card progress-card-#{index % 4}" do %>
+
+          <div class="learning-progress-list-card-top">
+
+            <div class="learning-progress-list-icon">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <span class="learning-progress-list-status">
+              <%= progress.status %>
+            </span>
+
+          </div>
+
+          <div class="learning-progress-list-content">
+
+            <h2><%= progress.learning_objective.title %></h2>
+
+            <p class="learning-progress-list-domain">
+              <i class="fa-solid fa-book-open"></i>
               <%= progress.learning_objective.domain.name %>
             </p>
 
-            <small>
-              Année scolaire : <%= progress.school_year.name %>
-            </small>
+            <div class="learning-progress-list-details">
+              <span>
+                <i class="fa-regular fa-calendar"></i>
+                <%= progress.school_year.name %>
+              </span>
+
+              <span>
+                <i class="fa-regular fa-clock"></i>
+                <% if progress.observed_on.present? %>
+                  Observation du <%= l(progress.observed_on) %>
+                <% else %>
+                  Date non renseignée
+                <% end %>
+              </span>
+            </div>
+
           </div>
 
-          <span class="badge bg-secondary">
-            <%= progress.status %>
-          </span>
-        </div>
+          <div class="learning-progress-list-arrow">
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
 
-        <small class="text-muted">
-          Observation du
-          <%= l(progress.observed_on) if progress.observed_on.present? %>
-        </small>
+        <% end %>
 
       <% end %>
+
+    </div>
+
+  <% else %>
+
+    <div class="learning-progress-empty">
+      <i class="fa-solid fa-seedling"></i>
+
+      <h2>Aucun suivi pédagogique</h2>
+
+      <p>
+        Commencez à suivre les apprentissages de
+        <%= @child.full_name %> en ajoutant un premier suivi.
+      </p>
+
+      <%= link_to "Ajouter un suivi",
+          new_child_learning_progress_path(@child),
+          class: "learning-progress-add-button" %>
+    </div>
+
+  <% end %>
+
+  <div class="learning-progress-index-footer">
+    <%= link_to child_path(@child),
+        class: "learning-progress-back-button" do %>
+      <i class="fa-solid fa-arrow-left"></i>
+      Voir la fiche de l'enfant
     <% end %>
   </div>
-<% else %>
-  <p>Aucun suivi pédagogique pour cet enfant.</p>
-<% end %>
 
-<%= link_to "Voir la fiche de l'enfant",  child_path(@child), class: "btn btn-primary" %>
+</div>

@@ -1,0 +1,117 @@
+
+.domains-page {
+  padding: 2rem 0 3rem;
+  color: #29231E;
+
+  .domains-header {
+    margin-bottom: 2rem;
+  }
+
+  .domains-intro {
+    color: #655C53;
+    margin-bottom: 1.25rem;
+  }
+
+  .domains-back-link {
+    color: #A34B31;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .domains-section-title {
+    color: #19231E;
+    font-weight: 800;
+    margin: 2rem 0 1rem;
+  }
+}
+
+.domains-carousel {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  padding: 1rem 0 1.5rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #A34B31 #F8F1E5;
+
+  .domain-slide {
+    flex: 0 0 280px;
+    min-height: 260px;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    scroll-snap-align: start;
+    transition: transform .25s ease, box-shadow .25s ease;
+
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 25px rgba(41, 35, 30, .15);
+    }
+  }
+
+  .domain-slide-0 {
+    background: #FFC928;
+    color: #1B2F50;
+  }
+
+  .domain-slide-1 {
+    background: #F7DCE5;
+    color: #1B2F50;
+  }
+
+  .domain-slide-2 {
+    background: #DCE5F8;
+    color: #1B2F50;
+  }
+
+  .domain-slide-3 {
+    background: #EAE6D8;
+    color: #1B2F50;
+  }
+
+  .domain-slide:hover {
+    color: #1B2F50;
+  }
+
+  .domain-number {
+    font-size: .85rem;
+    font-weight: 800;
+    opacity: .75;
+  }
+
+  .domain-slide-content h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: .75rem;
+  }
+
+  .domain-slide-content p {
+    font-size: .9rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .domain-slide-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid currentColor;
+    font-size: .85rem;
+    font-weight: 700;
+  }
+}
+
+@media (max-width: 576px) {
+  .domains-carousel .domain-slide {
+    flex-basis: 245px;
+    min-height: 230px;
+  }
+}

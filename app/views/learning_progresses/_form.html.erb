@@ -1,77 +1,99 @@
-<%= simple_form_for [child, learning_progress] do |f| %>
+
+<%= simple_form_for [child, learning_progress],
+    html: { class: "learning-progress-form" } do |f| %>
 
   <%= f.error_notification %>
 
   <div data-controller="objective-filter"
-     data-objective-filter-child-id-value="<%= child.id %>">
+       data-objective-filter-child-id-value="<%= child.id %>">
 
-    <div class="mb-3">
-      <%= label_tag :subject_filter, "Matière" %>
+    <div class="learning-progress-fields">
 
-      <%= select_tag :subject_filter,
-          options_from_collection_for_select(
-            subjects,
-            :id,
-            :name,
-            learning_progress.learning_objective&.domain&.subject_id
-          ),
-          include_blank: "Choisir une matière",
-          class: "form-select",
-          data: {
-            objective_filter_target: "subject",
-            action: "change->objective-filter#filter"
+      <div class="learning-progress-field">
+        <%= label_tag :subject_filter, "Matière" %>
+
+        <%= select_tag :subject_filter,
+            options_from_collection_for_select(
+              subjects,
+              :id,
+              :name,
+              learning_progress.learning_objective&.domain&.subject_id
+            ),
+            include_blank: "Choisir une matière",
+            class: "form-select",
+            data: {
+              objective_filter_target: "subject",
+              action: "change->objective-filter#filter"
+            } %>
+      </div>
+
+      <%= f.input :learning_objective_id,
+          collection: learning_objectives.map { |objective|
+            [
+              objective.title,
+              objective.id,
+              { "data-subject-id" => objective.domain.subject_id }
+            ]
+          },
+          label: "Objectif pédagogique",
+          prompt: "Choisir un objectif",
+          wrapper_html: { class: "learning-progress-field" },
+          input_html: {
+            data: { objective_filter_target: "objective" }
           } %>
+
+      <%= f.association :school_year,
+          collection: school_years,
+          label: "Année scolaire",
+          prompt: "Choisir une année scolaire",
+          wrapper_html: { class: "learning-progress-field" },
+          input_html: {
+            data: {
+              objective_filter_target: "schoolYear",
+              action: "change->objective-filter#changeSchoolYear"
+            }
+          } %>
+
+      <%= f.input :status,
+          label: "Statut de progression",
+          collection: [
+            ["Non commencé", "not_started"],
+            ["En cours d'acquisition", "in_progress"],
+            ["Acquis", "acquired"],
+            ["À consolider", "to_reinforce"]
+          ],
+          prompt: "Choisir un statut",
+          wrapper_html: { class: "learning-progress-field" } %>
+
+      <div class="learning-progress-field date-field">
+        <%= f.label :observed_on, "Date d'observation" %>
+
+        <div class="date-input-wrapper">
+          <%= f.date_field :observed_on,
+              class: "form-control",
+              id: "learning_progress_observed_on" %>
+
+          <label for="learning_progress_observed_on"
+                class="calendar-icon"
+                aria-label="Choisir une date">
+          </label>
+        </div>
+      </div>
+
+      <%= f.input :comment,
+          as: :text,
+          label: "Commentaire",
+          wrapper_html: { class: "learning-progress-field full-width" },
+          input_html: { rows: 4 } %>
+
     </div>
 
-    <%= f.input :learning_objective_id,
-        collection: learning_objectives.map { |objective|
-          [
-            objective.title,
-            objective.id,
-            { "data-subject-id" => objective.domain.subject_id }
-          ]
-        },
-        label: "Objectif pédagogique",
-        prompt: "Choisir un objectif",
-        input_html: {
-          data: {
-            objective_filter_target: "objective"
-          }
-        } %>
-
-        <%= f.association :school_year,
-              collection: school_years,
-              label: "Année scolaire",
-              prompt: "Choisir une année scolaire",
-              input_html: {
-                data: {
-                  objective_filter_target: "schoolYear",
-                  action: "change->objective-filter#changeSchoolYear"
-                }
-               } %>
-
-        <%= f.input :status,
-            label: "Statut de progression",
-            collection: [
-              ["Non commencé", "not_started"],
-              ["En cours d'acquisition", "in_progress"],
-              ["Acquis", "acquired"],
-              ["À consolider", "to_reinforce"]
-            ],
-            prompt: "Choisir un statut" %>
-
-        <%= f.input :observed_on,
-            as: :date,
-            label: "Date d'observation" %>
-
-        <%= f.input :comment,
-            as: :text,
-            label: "Commentaire",
-            input_html: { rows: 4 } %>
-
-        <%= f.button :submit, "Enregistrer le suivi", class: "btn btn-primary" %>
+    <div class="learning-progress-submit">
+      <%= f.button :submit,
+          "Enregistrer le suivi",
+          class: "btn btn-secondary" %>
+    </div>
 
   </div>
-
 
 <% end %>

@@ -1,14 +1,17 @@
+
 <%= turbo_frame_tag "activity_modal" do %>
-  <div class="modal fade"
+  <div class="modal fade activity-modal"
        tabindex="-1"
        aria-hidden="true"
        data-controller="modal">
 
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
+      <div class="modal-content activity-modal-content">
 
-        <div class="modal-header">
-          <h5 class="modal-title"><%= activity.title %></h5>
+        <div class="modal-header activity-modal-header">
+          <h5 class="modal-title">
+            <%= activity.title.presence || "Nouvelle activité" %>
+          </h5>
 
           <button type="button"
                   class="btn-close"
@@ -17,7 +20,7 @@
           </button>
         </div>
 
-        <div class="modal-body">
+        <div class="modal-body activity-modal-body">
           <%= render "form",
               child: child,
               activity: activity,

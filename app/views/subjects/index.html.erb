@@ -1,37 +1,39 @@
-<div class="container">
+
+<div class="container subjects-page">
   <h1>Les matières</h1>
 
-  <p>
+  <p class="subjects-intro">
     Retrouvez les matières du référentiel pédagogique
     de l'école élémentaire.
   </p>
 
   <% if @subjects.any? %>
+    <div class="subjects-carousel">
+      <% @subjects.each_with_index do |subject, index| %>
+        <%= link_to subject_path(subject),
+            class: "subject-slide subject-slide-#{index % 4}" do %>
 
-    <div class="subjects-list">
-      <% @subjects.each do |subject| %>
+          <span class="subject-number">
+            <%= (index + 1).to_s.rjust(2, "0") %>
+          </span>
 
-        <div class="subject-card">
-          <h2>
-            <%= link_to subject.name, subject_path(subject) %>
-          </h2>
+          <div class="subject-slide-content">
+            <h2><%= subject.name %></h2>
 
-          <% if subject.description.present? %>
-            <p><%= subject.description %></p>
-          <% end %>
+            <% if subject.description.present? %>
+              <p><%= subject.description %></p>
+            <% end %>
+          </div>
 
-          <p>
-            <strong>Domaines :</strong>
-            <%= subject.domains.size %>
-          </p>
-        </div>
+          <div class="subject-slide-footer">
+            <span><%= subject.domains.size %> domaines</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
 
+        <% end %>
       <% end %>
     </div>
-
   <% else %>
-
     <p>Aucune matière n'a encore été enregistrée.</p>
-
   <% end %>
 </div>

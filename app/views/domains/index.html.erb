@@ -1,33 +1,46 @@
-<div class="container">
-  <h1><%= @subject.name %></h1>
+<div class="domains-page">
+  <div class="container">
+    <h1><%= @subject.name %></h1>
 
-  <p>Découvre les domaines d'apprentissage de cette matière.</p>
 
-  <%= link_to "Retour aux matières", subjects_path %>
+    <p class="domains-intro">
+      Découvre les domaines d'apprentissage de cette matière.
+    </p>
 
-  <hr>
-
-  <h2>Domaines d'apprentissage</h2>
-
-  <% if @domains.any? %>
-    <div class="domains-list">
-      <% @domains.each do |domain| %>
-        <div class="domain-card">
-          <h3>
-            <%= link_to domain.name,
-                        subject_domain_path(@subject, domain) %>
-          </h3>
-
-          <% if domain.description.present? %>
-            <p><%= domain.description %></p>
-          <% end %>
-
-          <%= link_to "Voir les compétences",
-                      subject_domain_path(@subject, domain) %>
-        </div>
-      <% end %>
+    <div class="domains-back-link">
+      <%= link_to "← Retour aux matières", subjects_path %>
     </div>
-  <% else %>
-    <p>Aucun domaine n'est disponible pour cette matière.</p>
-  <% end %>
+
+    <h2 class="domains-section-title">Domaines d'apprentissage</h2>
+
+    <% if @domains.any? %>
+      <div class="domains-carousel">
+        <% @domains.each_with_index do |domain, index| %>
+          <%= link_to subject_domain_path(@subject, domain),
+                      class: "domain-slide domain-slide-#{index % 4}" do %>
+
+            <span class="domain-number">
+              DOMAINE <%= (index + 1).to_s.rjust(2, "0") %>
+            </span>
+
+            <div class="domain-slide-content">
+              <h2><%= domain.name %></h2>
+
+              <% if domain.description.present? %>
+                <p><%= domain.description %></p>
+              <% end %>
+            </div>
+
+            <div class="domain-slide-footer">
+              <span>Voir les compétences</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+          <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <p>Aucun domaine n'est disponible pour cette matière.</p>
+    <% end %>
+  </div>
 </div>

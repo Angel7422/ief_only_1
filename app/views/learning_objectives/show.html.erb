@@ -120,13 +120,11 @@
             @curriculum_version,
             @learning_objective
           ),
-          class: "btn btn-primary" %>
-
-      <%= link_to "Retour aux compétences",
-          curriculum_version_learning_objectives_path(@curriculum_version),
-          class: "btn btn-secondary" %>
-
+          class: "btn edit-icon" %>
     </div>
-  </div>
 
+  </div>
+  <%= link_to "←  Retour aux compétences",
+          curriculum_version_learning_objectives_path(@curriculum_version),
+          class: "back-link" %>
 </div>

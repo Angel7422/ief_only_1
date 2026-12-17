@@ -1,117 +1,175 @@
 
-<div class="container py-4">
+<div class="container py-4 curriculum-index-page"
+     data-controller="curriculum-search">
 
-  <div class="d-flex justify-content-between align-items-center mb-4">
+  <!-- En-tête -->
+  <div class="curriculum-index-header">
     <div>
       <h1>Référentiel pédagogique</h1>
-      <p class="text-muted">
+      <p>
         Programme : <%= @curriculum_version.name %>
       </p>
     </div>
   </div>
 
+  <!-- Barre de recherche -->
+  <div class="curriculum-search">
+
+    <i class="fa-solid fa-magnifying-glass"></i>
+
+    <input type="search"
+           id="curriculum-search-input"
+           placeholder="Rechercher un objectif, un domaine, un mot-clé..."
+           autocomplete="off"
+           data-curriculum-search-target="input"
+           data-action="input->curriculum-search#filter">
+  </div>
+
+  <!-- Nombre de résultats -->
+  <p class="curriculum-search-count"
+     data-curriculum-search-target="count">
+    <%= @learning_objectives.count %> objectifs disponibles
+  </p>
+
+  <!-- Message si aucun résultat -->
+  <p class="curriculum-search-empty"
+     data-curriculum-search-target="empty"
+     hidden>
+    <i class="fa-solid fa-magnifying-glass"></i>
+    Aucun résultat ne correspond à votre recherche.
+  </p>
+
   <% if @learning_objectives.any? %>
 
-    <% @learning_objectives.group_by(&:domain).each do |domain, objectives| %>
+    <div class="curriculum-domains-list">
 
-      <div class="card shadow-sm mb-4">
+      <% @learning_objectives.group_by(&:domain).each do |domain, objectives| %>
 
-        <div class="card-header">
-          <h2 class="h5 mb-0">
-            <%= domain.name %>
-          </h2>
+        <div class="card curriculum-domain-card mb-4"
+             data-curriculum-search-target="domain">
 
-          <small class="text-muted">
-            <%= domain.subject.name %>
-          </small>
-        </div>
+          <!-- En-tête du domaine -->
+          <div class="card-header">
+            <h2 class="h5 mb-0">
+              <%= domain.name %>
+            </h2>
 
-        <div class="card-body">
+            <small>
+              <%= domain.subject.name %>
+            </small>
+          </div>
 
-          <% objectives.each do |objective| %>
+          <div class="card-body">
 
-            <div class="mb-4">
+            <% objectives.each do |objective| %>
 
-              <h3 class="h6">
-                <%= objective.code %> -
-                <%= link_to objective.title,
-                    curriculum_version_learning_objective_path(
-                      @curriculum_version,
-                      objective
-                    ) %>
-              </h3>
+              <div class="curriculum-objective-item mb-4"
+                   data-curriculum-search-target="item"
+                   data-curriculum-search-domain-value="<%= domain.name %>"
+                   data-curriculum-search-subject-value="<%= domain.subject.name %>">
 
-              <% if objective.description.present? %>
-                <p><%= objective.description %></p>
-              <% end %>
+                <!-- Objectif principal -->
+                <h3 class="h6">
+                  <%= objective.code %> -
+                  <%= link_to objective.title,
+                      curriculum_version_learning_objective_path(
+                        @curriculum_version,
+                        objective
+                      ) %>
+                </h3>
 
-              <% if objective.objective_grade_levels.any? %>
-                <div class="mb-2">
-                  <strong class="small">Niveaux concernés :</strong>
+                <!-- Description -->
+                <% if objective.description.present? %>
+                  <p>
+                    <%= objective.description %>
+                  </p>
+                <% end %>
 
-                  <% objective.objective_grade_levels.each do |association| %>
-                    <span class="badge bg-info text-dark">
-                      <%= association.grade_level.code %>
-                      - <%= association.expectation_type.humanize %>
-                    </span>
-                  <% end %>
-                </div>
-              <% end %>
+                <!-- Niveaux concernés -->
+                <% if objective.objective_grade_levels.any? %>
 
-              <% if objective.children.any? %>
+                  <div class="curriculum-objective-levels mb-2">
+                    <strong class="small">
+                      Niveaux concernés :
+                    </strong>
 
-                <div class="ms-3 mt-3">
-                  <h4 class="small fw-bold">Objectifs d'apprentissage</h4>
+                    <% objective.objective_grade_levels.each do |association| %>
 
-                  <ul class="list-group list-group-flush">
-
-                    <% objective.children.each do |child| %>
-
-                      <li class="list-group-item">
-
-                        <%= child.code %> -
-                        <%= link_to child.title,
-                            curriculum_version_learning_objective_path(
-                              @curriculum_version,
-                              child
-                            ) %>
-
-                        <% if child.objective_grade_levels.any? %>
-                          <div class="mt-2">
-
-                            <% child.objective_grade_levels.each do |association| %>
-                              <span class="badge bg-secondary">
-                                <%= association.grade_level.code %>
-                                - <%= association.expectation_type.humanize %>
-                              </span>
-                            <% end %>
-
-                          </div>
-                        <% end %>
-
-                      </li>
+                      <span class="badge">
+                        <%= association.grade_level.code %>
+                        - <%= association.expectation_type.humanize %>
+                      </span>
 
                     <% end %>
+                  </div>
 
-                  </ul>
-                </div>
+                <% end %>
 
-              <% end %>
+                <!-- Objectifs d'apprentissage enfants -->
+                <% if objective.children.any? %>
 
-            </div>
+                  <div class="curriculum-children-objectives ms-3 mt-3">
 
-            <hr>
+                    <h4 class="small fw-bold">
+                      Objectifs d'apprentissage
+                    </h4>
 
-          <% end %>
+                    <ul class="list-group list-group-flush">
 
+                      <% objective.children.each do |child| %>
+
+                        <li class="list-group-item">
+
+                          <%= child.code %> -
+                          <%= link_to child.title,
+                              curriculum_version_learning_objective_path(
+                                @curriculum_version,
+                                child
+                              ) %>
+
+                          <% if child.objective_grade_levels.any? %>
+
+                            <div class="mt-2">
+
+                              <% child.objective_grade_levels.each do |association| %>
+
+                                <span class="badge">
+                                  <%= association.grade_level.code %>
+                                  - <%= association.expectation_type.humanize %>
+                                </span>
+
+                              <% end %>
+
+                            </div>
+
+                          <% end %>
+
+                        </li>
+
+                      <% end %>
+
+                    </ul>
+
+                  </div>
+
+                <% end %>
+
+              </div>
+
+              <hr>
+
+            <% end %>
+
+          </div>
         </div>
-      </div>
 
-    <% end %>
+      <% end %>
+
+    </div>
 
   <% else %>
 
-    <div class="alert alert-info">
+    <div class="curriculum-search-empty">
       Aucun objectif pédagogique n'est disponible pour cette version du programme.
     </div>
 

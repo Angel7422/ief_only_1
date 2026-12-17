@@ -5,6 +5,7 @@
   padding: 1.5rem;
 
   .child-show-card {
+    margin-bottom: 16px;
     padding: 2rem;
     background-color: white;
     border: 1px solid $color-sage;
@@ -12,9 +13,9 @@
     text-align: center;
   }
 
-  .child-show-icon {
-    font-size: 2.5rem;
-    margin-bottom: 0.8rem;
+  .child-edit-icon {
+    position: relative;
+    left: 17rem;
   }
 
   h1 {
@@ -41,7 +42,7 @@
     justify-content: center;
     flex-wrap: wrap;
     gap: 1rem;
-  }
+  }c
 
   .btn-edit {
     padding: 0.7rem 1.2rem;

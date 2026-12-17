@@ -1,80 +1,106 @@
-<div class="child-progress mt-4">
 
-  <h2>Mes apprentissages</h2>
+<div class="child-progress-page">
 
-  <div class="mb-3">
+  <div class="child-progress-header">
+    <div>
+      <p class="child-progress-eyebrow">Suivi pédagogique</p>
+      <h2>Mes apprentissages</h2>
+      <p>Retrouvez les apprentissages et leur progression par matière.</p>
+    </div>
+  </div>
+
+  <div class="child-progress-actions">
     <%= link_to "Voir tous les suivis",
         child_learning_progresses_path(@child),
-        class: "btn btn-outline-primary" %>
+        class: "child-progress-button child-progress-button-secondary" %>
 
     <%= link_to "Ajouter un suivi",
         new_child_learning_progress_path(@child),
-        class: "btn btn-primary" %>
+        class: "child-progress-button child-progress-button-primary" %>
 
     <%= link_to "Ajouter une année scolaire",
-    new_child_child_school_year_path(@child),
-    class: "btn btn-outline-success" %>
+        new_child_child_school_year_path(@child),
+        class: "child-progress-button child-progress-button-tertiary" %>
   </div>
 
   <% if @learning_progresses.any? %>
 
-    <% @learning_progresses.group_by { |progress|
-      progress.learning_objective.domain.subject
-    }.each do |subject, progresses| %>
+    <div class="child-progress-subjects">
 
-      <div class="card mb-3">
-        <div class="card-header">
-          <h3 class="h5 mb-0"><%= subject.name %></h3>
-        </div>
+      <% @learning_progresses.group_by { |progress|
+        progress.learning_objective.domain.subject
+      }.each_with_index do |(subject, progresses), index| %>
 
-        <div class="card-body">
+        <section class="child-progress-subject-card subject-card-<%= index % 4 %>">
 
-          <% progresses.group_by { |progress|
-            progress.learning_objective.domain
-          }.each do |domain, domain_progresses| %>
+          <div class="child-progress-subject-header">
+            <span class="child-progress-subject-icon">
+              <i class="fa-solid fa-book-open"></i>
+            </span>
+            <h3><%= subject.name %></h3>
+          </div>
 
-            <h4 class="h6 mt-3"><%= domain.name %></h4>
+          <div class="child-progress-subject-body">
 
-            <% domain_progresses.each do |progress| %>
+            <% progresses.group_by { |progress|
+              progress.learning_objective.domain
+            }.each do |domain, domain_progresses| %>
 
-              <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+              <div class="child-progress-domain">
 
-                <span>
-                  <%= progress.learning_objective.title %>
-                </span>
+                <h4 class="child-progress-domain-title">
+                  <i class="fa-solid fa-bookmark"></i>
+                  <%= domain.name %>
+                </h4>
 
-                <% status_labels = {
-                  "not_started" => ["Non commencé", "secondary"],
-                  "in_progress" => ["En cours d'acquisition", "warning"],
-                  "acquired" => ["Acquis", "success"],
-                  "to_reinforce" => ["À consolider", "info"]
-                } %>
+                <div class="child-progress-objectives">
 
-                <% label, color = status_labels.fetch(
-                  progress.status,
-                  ["Statut inconnu", "secondary"]
-                ) %>
+                  <% domain_progresses.each do |progress| %>
 
-                <span class="badge bg- <%= color %>">
-                  <%= label %>
-                </span>
+                    <div class="child-progress-objective">
 
+                      <span class="child-progress-objective-title">
+                        <%= progress.learning_objective.title %>
+                      </span>
+
+                      <% status_labels = {
+                        "not_started" => ["Non commencé", "not-started"],
+                        "in_progress" => ["En cours d'acquisition", "in-progress"],
+                        "acquired" => ["Acquis", "acquired"],
+                        "to_reinforce" => ["À consolider", "to-reinforce"]
+                      } %>
+
+                      <% label, status_class = status_labels.fetch(
+                        progress.status,
+                        ["Statut inconnu", "unknown"]
+                      ) %>
+
+                      <span class="child-progress-status child-progress-status--<%= status_class %>">
+                        <%= label %>
+                      </span>
+
+                    </div>
+
+                  <% end %>
+
+                </div>
               </div>
 
             <% end %>
 
-          <% end %>
+          </div>
+        </section>
 
-        </div>
-      </div>
+      <% end %>
 
-    <% end %>
+    </div>
 
   <% else %>
 
-    <p class="text-muted">
-      Aucun apprentissage n'a encore été enregistré.
-    </p>
+    <div class="child-progress-empty">
+      <i class="fa-solid fa-seedling"></i>
+      <p>Aucun apprentissage n'a encore été enregistré.</p>
+    </div>
 
   <% end %>
 

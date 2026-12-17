@@ -1,50 +1,66 @@
-<h1><%= @curriculum_version.name %></h1>
 
-<!-- <p>Référence officielle : <%#= @curriculum_version.official_reference %></p> -->
-<!-- <p>Publié le : <%#= @curriculum_version.published_at %></p> -->
-<!-- <p>Début d'application : <%#= @curriculum_version.effective_from %></p> -->
-<!-- <p>Fin d'application : <%#= @curriculum_version.effective_until %></p> -->
+<div class="curriculum-show-page">
 
-<div class="back-link">
-    <%= link_to "Modifier", edit_curriculum_version_path(@curriculum_version) %>
+  <header class="curriculum-header">
+    <h1><%= @curriculum_version.name %></h1>
+    <p>Référentiel pédagogique de l'école élémentaire</p>
+  </header>
 
-    <%= link_to "← Retour aux programmes", curriculum_versions_path %>
-</div>
+  <section class="subjects-section">
+    <h2>Les matières</h2>
 
-<div class="container">
-  <h1>Les matières</h1>
+    <p class="subjects-intro">
+      Retrouvez les matières et leurs domaines d'apprentissage.
+    </p>
 
-  <p>
-    Retrouvez les matières du référentiel pédagogique
-    de l'école élémentaire.
-  </p>
+    <% if @subjects.any? %>
+      <div class="subjects-grid">
+        <% @subjects.each_with_index do |subject, index| %>
 
-  <% if @subjects.any? %>
+          <article class="subject-card subject-card-<%= index % 4 %>">
 
-    <div class="subjects-list">
-      <% @subjects.each do |subject| %>
+            <h3>
+              <%= link_to subject.name, subject_path(subject) %>
+            </h3>
 
-        <div class="subject-card">
-          <h2>
-            <%= link_to subject.name, subject_path(subject) %>
-          </h2>
+            <% if subject.description.present? %>
+              <p class="subject-description">
+                <%= subject.description %>
+              </p>
+            <% end %>
 
-          <% if subject.description.present? %>
-            <p><%= subject.description %></p>
-          <% end %>
+            <div class="subject-domains">
+              <h4>Domaines d'apprentissage</h4>
 
-          <p>
-            <strong>Domaines :</strong>
-            <%= subject.domains.size %>
-          </p>
-        </div>
+              <ul>
+                <% subject.domains.each do |domain| %>
+                  <li>
+                    <i class="fa-solid fa-check"></i>
+                    <%= link_to domain.name,
+                                subject_domain_path(subject, domain) %>
+                  </li>
+                <% end %>
+              </ul>
+            </div>
 
-      <% end %>
-    </div>
+            <div class="subject-card-footer">
+              <span><%= subject.domains.size %> domaines</span>
+              <%= link_to "Explorer →", subject_path(subject) %>
+            </div>
 
-  <% else %>
+          </article>
 
-    <p>Aucune matière n'a encore été enregistrée.</p>
+        <% end %>
+      </div>
+    <% else %>
+      <p>Aucune matière n'a encore été enregistrée.</p>
+    <% end %>
+  </section>
 
-  <% end %>
+  <div class="back-link">
+      <%= link_to "Modifier", edit_curriculum_version_path(@curriculum_version) %>
+
+      <%= link_to "← Retour aux programmes", curriculum_versions_path %>
+  </div>
+
 </div>

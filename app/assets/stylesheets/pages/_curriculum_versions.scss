@@ -5,37 +5,51 @@
 
 .curriculum-list {
   display: grid;
-  gap: 1rem;
-  margin-top: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
 }
 
 .curriculum-card {
+  background-color: #FFFCF5;
+  border: 1px solid #EAE5D9;
+  border-radius: 1rem;
   padding: 1.5rem;
-  background: #fff;
-  border-radius: $radius-card;
-  box-shadow: 0 3px 12px rgba(81, 75, 69, 0.06);
+  box-shadow: 0 4px 12px rgba(27, 47, 80, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(27, 47, 80, 0.10);
+  }
 }
 
 .curriculum-card-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #EAE5D9;
 
   h2 {
     margin: 0;
-    font-size: 1.15rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.35;
 
     a {
-      color: $color-text;
+      color: #244FA8;
       text-decoration: none;
+      transition: color 0.2s ease;
 
       &:hover {
-        color: $color-primary;
+        color: #D83165;
       }
     }
   }
 }
+
 
 .curriculum-reference {
   padding: 0.35rem 0.7rem;
@@ -57,47 +71,53 @@
 
 .curriculum-actions {
   display: flex;
-  justify-content: flex-end;
   align-items: center;
-  gap: 0.75rem;
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid #eeeae4;
+  gap: 0.6rem;
+  flex-shrink: 0;
 
-  form {
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+}
+
+.curriculum-dates {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 1.2rem;
+
+  p {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
     margin: 0;
+    color: #1B2F50;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  i {
+    color: #244FA8;
+    font-size: 1rem;
+    width: 20px;
+    flex-shrink: 0;
+    text-align: center;
+  }
+
+  .curriculum-date-label {
+    color: #85827A;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
   }
 }
-
-.btn-edit,
-.btn-delete {
-  padding: 0.5rem 1rem;
-  border-radius: $radius-button;
-  font-size: 0.85rem;
-  text-decoration: none;
-  border: none;
-  cursor: pointer;
-}
-
-.btn-edit {
-  color: $color-text;
-  background: $color-sage;
-
-  &:hover {
-    background: darken($color-sage, 5%);
-  }
-}
-
-.btn-delete {
-  color: #a45e58;
-  background: $color-peach;
-
-  &:hover {
-    background: darken($color-peach, 5%);
-  }
-}
-
-
 /* =================================
    FORMULAIRE - CURRICULUM VERSIONS
 ================================= */

@@ -61,80 +61,34 @@
   @extend .card;
 
   margin-top: 1.5rem;
-  background-color: #ffffff;
-  border-left: 5px solid $color-lavender;
-  margin-top: 8px;
-  padding: 16px;
+  padding: 1.25rem;
+  border: none;
+  border-radius: 1.25rem;
+  background-color: #FFC928;
+  color: #1B2F50;
 
-  h3 {
-    margin-top: 0;
-    margin-bottom: 1rem;
-    font-size: 1.25rem;
-    font-weight: bold;
-
-    a {
-      color: $color-text;
-      text-decoration: none;
-      transition: color 0.2s ease;
-
-      &:hover {
-        color: $color-primary;
-      }
-    }
-  }
-
-  > p {
-    line-height: 1.6;
-    color: $color-text;
-  }
-
-  h4 {
-    margin-top: 1.5rem;
-    margin-bottom: 1rem;
-    color: $color-primary;
-    font-size: 1.05rem;
-  }
-
-  ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  h3, h4 {
+    color: #1B2F50;
   }
 
   li {
     padding: 1rem;
-    margin-top: 0.75rem;
-    background-color: $color-background;
-    border-radius: 0.75rem;
-    line-height: 1.6;
+    margin-top: .75rem;
+    border-radius: .75rem;
+    background-color: #F7DCE5;
+    color: #1B2F50;
+  }
 
-    strong {
-      display: block;
-      margin-bottom: 0.5rem;
-      color: $color-text;
-    }
+  li:nth-child(4n + 2) {
+    background-color: #DCE5F8;
+  }
 
-    div {
-      margin-top: 0.5rem;
-      font-size: 0.9rem;
-    }
+  li:nth-child(4n + 3) {
+    background-color: #EAE6D8;
+  }
 
-    span {
-      display: inline-block;
-      margin: 0.25rem 0.35rem 0.25rem 0;
-      padding: 0.3rem 0.7rem;
-      background-color: $color-sage;
-      border-radius: 2rem;
-      color: $color-text;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    p {
-      margin-bottom: 0;
-      color: $color-text;
-      font-size: 0.9rem;
-    }
+  li:nth-child(4n + 4) {
+    background-color: #F7DCE5;
   }
 }
 

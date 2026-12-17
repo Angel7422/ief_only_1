@@ -1,3 +1,4 @@
+
 .children-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -5,41 +6,82 @@
 }
 
 .child-card {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 190px;
   padding: 1.5rem;
-  background-color: white;
-  border-radius: $radius-card;
+  margin: 1.5rem;
+
+  border: none;
+  border-radius: 1.25rem;
   text-align: center;
   text-decoration: none;
-  color: $color-text;
-  border: 1px solid $color-sage;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  color: #1B2F50;
+
+  transition: transform .25s ease, box-shadow .25s ease;
+
+  // Palette vive du carrousel
+  &:nth-child(4n + 1) {
+    background-color: #FFC928;
+  }
+
+  &:nth-child(4n + 2) {
+    background-color: #F7DCE5;
+  }
+
+  &:nth-child(4n + 3) {
+    background-color: #DCE5F8;
+  }
+
+  &:nth-child(4n + 4) {
+    background-color: #EAE6D8;
+  }
 
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 6px 18px rgba(81, 75, 69, 0.08);
-    color: $color-text;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(27, 47, 80, .12);
+    color: #1B2F50;
   }
 
   .child-card-icon {
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
     margin: 0 auto 1rem;
+
     display: grid;
     place-items: center;
-    background-color: $color-sage;
+
+    background-color: rgba(255, 255, 255, .45);
     border-radius: 50%;
+
+    color: #1B2F50;
     font-size: 1.5rem;
   }
 
   h3 {
-    margin-bottom: 0.4rem;
+    margin-bottom: .5rem;
     font-size: 1.15rem;
+    font-weight: 700;
+    color: #1B2F50;
   }
 
   p {
     margin: 0;
-    color: $color-primary;
-    font-size: 0.9rem;
+    color: #1B2F50;
+    font-size: .9rem;
+  }
+}
+
+// Responsive
+@media (max-width: 600px) {
+  .children-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .child-card {
+    min-height: 160px;
+    padding: 1.25rem;
   }
 }

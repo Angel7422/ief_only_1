@@ -49,21 +49,7 @@
   }
 }
 
-.btn-add-child {
-  display: inline-block;
-  padding: 0.7rem 1.2rem;
-  background-color: $color-sage;
-  color: $color-text;
-  border-radius: $radius-button;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.2s ease;
 
-  &:hover {
-    background-color: darken($color-sage, 7%);
-    color: $color-text;
-  }
-}
 
 
 

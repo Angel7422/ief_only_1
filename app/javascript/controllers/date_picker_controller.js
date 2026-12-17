@@ -6,50 +6,69 @@ export default class extends Controller {
 
   connect() {
     this.selectedDate = this.dateTarget.value
+    this.calendarVisible = false
 
-    this.calendar = new FullCalendar.Calendar(this.calendarTarget, {
-      initialView: "dayGridMonth",
-      locale: "fr",
-      height: "auto",
+    // Cacher le calendrier au chargement
+    this.calendarTarget.hidden = true
 
-      initialDate: this.selectedDate || new Date(),
+    // Ouvrir le calendrier au clic sur le champ
+    this.openCalendar = () => this.showCalendar()
 
-      headerToolbar: {
-        left: "prev,next today",
-        center: "title",
-        right: ""
-      },
+    this.dateTarget.addEventListener("click", this.openCalendar)
+  }
 
-      dateClick: (info) => {
-        this.selectedDate = info.dateStr
+  showCalendar() {
+    if (this.calendarVisible) return
 
-        // Mettre à jour le champ date
-        this.dateTarget.value = info.dateStr
+    this.calendarTarget.hidden = false
+    this.calendarVisible = true
 
-        // Signaler le changement
-        this.dateTarget.dispatchEvent(
-          new Event("input", { bubbles: true })
-        )
+    if (!this.calendar) {
+      this.calendar = new FullCalendar.Calendar(this.calendarTarget, {
+        initialView: "dayGridMonth",
+        locale: "fr",
+        height: "auto",
 
-        this.dateTarget.dispatchEvent(
-          new Event("change", { bubbles: true })
-        )
+        initialDate: this.selectedDate || new Date(),
 
-        // Actualiser le calendrier
-        this.calendar.gotoDate(info.dateStr)
-        this.calendar.render()
-      },
+        headerToolbar: {
+          left: "prev,next today",
+          center: "title",
+          right: ""
+        },
 
-      dayCellClassNames: (info) => {
-        const date = info.date.toLocaleDateString("en-CA")
-        return date === this.selectedDate ? ["selected-date"] : []
-      }
-    })
+        dateClick: (info) => {
+          this.selectedDate = info.dateStr
+
+          // Mettre à jour le champ date
+          this.dateTarget.value = info.dateStr
+
+          // Signaler le changement
+          this.dateTarget.dispatchEvent(
+            new Event("input", { bubbles: true })
+          )
+
+          this.dateTarget.dispatchEvent(
+            new Event("change", { bubbles: true })
+          )
+
+          // Actualiser le calendrier
+          this.calendar.gotoDate(info.dateStr)
+          this.calendar.render()
+        },
+
+        dayCellClassNames: (info) => {
+          const date = info.date.toLocaleDateString("en-CA")
+          return date === this.selectedDate ? ["selected-date"] : []
+        }
+      })
+    }
 
     this.calendar.render()
   }
 
   disconnect() {
+    this.dateTarget.removeEventListener("click", this.openCalendar)
     this.calendar?.destroy()
   }
 }

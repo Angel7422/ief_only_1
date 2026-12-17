@@ -1,36 +1,48 @@
 
-<div class="container">
-  <h1><%= @subject.name %></h1>
+<div class="domains-page">
+  <div class="domains-header">
+    <h1><%= @subject.name %></h1>
 
-  <% if @subject.description.present? %>
-    <p><%= @subject.description %></p>
-  <% end %>
-
-  <%= link_to "Retour aux matières", subjects_path %>
+    <% if @subject.description.present? %>
+      <p class="domains-intro"><%= @subject.description %></p>
+    <% end %>
+  </div>
 
   <hr>
 
-  <h2>Domaines d'apprentissage</h2>
+  <h2 class="domains-section-title">Domaines d'apprentissage</h2>
 
   <% if @domains.any? %>
-    <div class="domains-list">
-      <% @domains.each do |domain| %>
-        <div class="domain-card">
-          <h3>
-            <%= link_to domain.name,
-                        subject_domain_path(@subject, domain) %>
-          </h3>
+    <div class="domains-carousel">
+      <% @domains.each_with_index do |domain, index| %>
+        <%= link_to subject_domain_path(@subject, domain),
+                    class: "domain-slide domain-slide-#{index % 4}" do %>
 
-          <% if domain.description.present? %>
-            <p><%= domain.description %></p>
-          <% end %>
+          <span class="domain-number">
+            Domaine <%= index + 1 %>
+          </span>
 
-          <%= link_to "Découvrir les compétences",
-                      subject_domain_path(@subject, domain) %>
-        </div>
+          <div class="domain-slide-content">
+            <h3><%= domain.name %></h3>
+
+            <% if domain.description.present? %>
+              <p><%= domain.description %></p>
+            <% end %>
+          </div>
+
+          <div class="domain-slide-footer">
+            <span>Découvrir les compétences</span>
+            <span>→</span>
+          </div>
+
+        <% end %>
       <% end %>
     </div>
   <% else %>
     <p>Aucun domaine n'est encore associé à cette matière.</p>
   <% end %>
+
 </div>
+
+  <%= link_to "← Retour aux matières", subjects_path,
+          class: "domains-back-link" %>

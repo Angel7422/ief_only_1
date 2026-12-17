@@ -1,0 +1,120 @@
+
+.activity-modal {
+  .modal-dialog {
+    width: 100%;
+    max-width: 650px;
+    padding: 1rem;
+  }
+
+  .activity-modal-content {
+    overflow: hidden;
+    border: none;
+    border-radius: 1.5rem;
+    background-color: #F7DCE5;
+    color: #1B2F50;
+    box-shadow: 0 12px 35px rgba(27, 47, 80, 0.15);
+  }
+
+  .activity-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 2rem;
+    background-color: #FFC928;
+    border: none;
+
+    .modal-title {
+      margin: 0;
+      color: #1B2F50;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .btn-close {
+      opacity: 0.75;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+
+  .activity-modal-body {
+    padding: 2rem;
+  }
+
+  // Libellés des champs
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #1B2F50;
+    font-weight: 600;
+  }
+
+  // Champs de formulaire
+  .form-control,
+  .form-select,
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid rgba(27, 47, 80, 0.2);
+    border-radius: 0.75rem;
+    background-color: #FFFCF5;
+    color: #1B2F50;
+    box-shadow: none;
+
+    &:focus {
+      border-color: #1B2F50;
+      box-shadow: 0 0 0 3px rgba(27, 47, 80, 0.1);
+    }
+  }
+
+  textarea {
+    min-height: 110px;
+  }
+
+  // Bouton d'enregistrement
+  input[type="submit"],
+  button[type="submit"] {
+    width: auto;
+    min-height: 46px;
+    margin-top: 1rem;
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 0.75rem;
+    background-color: #1B2F50;
+    color: #FFFCF5;
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background-color: #294873;
+      transform: translateY(-2px);
+    }
+  }
+
+  .error,
+  .invalid-feedback {
+    color: #A83245;
+  }
+}
+
+@media (max-width: 600px) {
+  .activity-modal {
+    .modal-dialog {
+      margin: 0.5rem auto;
+      padding: 0.5rem;
+    }
+
+    .activity-modal-header {
+      padding: 1.2rem;
+    }
+
+    .activity-modal-body {
+      padding: 1.2rem;
+    }
+  }
+}
