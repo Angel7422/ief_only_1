@@ -1,257 +1,184 @@
 
-.learning-progress-index {
-  width: 100%;
-  max-width: 1200px;
-  margin: 2rem auto;
-  padding: 0 1.5rem;
+.learning-progress-index-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  align-items: center;
+}
+
+.learning-progress-subject-card {
+    margin-top: 1.5rem;
+  margin-bottom: 1.8rem;
+  border-radius: 1.25rem;
+  overflow: hidden;
   color: #1B2F50;
+  box-shadow: 0 4px 14px rgba(27, 47, 80, .08);
+}
 
-  // En-tête
-  .learning-progress-index-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    padding: 2rem;
-    margin-bottom: 2rem;
-    border-radius: 1.5rem;
-    background-color: #FFC928;
+.learning-progress-subject-card.subject-card-0 {
+  background: #FFC928;
+}
 
-    h1 {
-      margin: 0.4rem 0;
-      font-size: 2rem;
-      font-weight: 750;
-      color: #1B2F50;
-    }
+.learning-progress-subject-card.subject-card-1 {
+  background: #F7DCE5;
+}
 
-    p {
-      margin: 0;
-      color: #1B2F50;
-    }
-  }
+.learning-progress-subject-card.subject-card-2 {
+  background: #DCE5F8;
+}
 
-  .learning-progress-index-eyebrow {
-    font-size: 0.8rem;
+.learning-progress-subject-card.subject-card-3 {
+  background: #EAE6D8;
+}
+
+.learning-progress-subject-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.3rem 1.5rem;
+  border-bottom: 1px solid rgba(27, 47, 80, .12);
+
+  h2 {
+    font-size: 1.3rem;
     font-weight: 700;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: #53647E;
+    margin: 0;
   }
 
-  // Bouton ajouter
-  .learning-progress-add-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    min-height: 46px;
-    padding: 0.75rem 1.3rem;
-    border-radius: 0.8rem;
-    background-color: #1B2F50;
-    color: #FFFCF5;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.2s ease;
-
-    &:hover {
-      background-color: #294873;
-      color: #FFFCF5;
-      transform: translateY(-2px);
-    }
-  }
-
-  // Liste des suivis
-  .learning-progress-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-  }
-
-  // Cartes individuelles
-  .learning-progress-list-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 230px;
-    padding: 1.5rem;
-    border-radius: 1.25rem;
-    color: #1B2F50;
-    text-decoration: none;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-
-    &:nth-child(4n+1) {
-      background-color: #FFC928;
-    }
-
-    &:nth-child(4n+2) {
-      background-color: #F7DCE5;
-    }
-
-    &:nth-child(4n+3) {
-      background-color: #DCE5F8;
-    }
-
-    &:nth-child(4n+4) {
-      background-color: #EAE6D8;
-    }
-
-    &:hover {
-      color: #1B2F50;
-      transform: translateY(-5px);
-      box-shadow: 0 10px 25px rgba(27, 47, 80, 0.12);
-    }
-  }
-
-  .learning-progress-list-card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.2rem;
-  }
-
-  .learning-progress-list-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.55);
-    font-size: 1.2rem;
-  }
-
-  .learning-progress-list-status {
-    max-width: 65%;
-    padding: 0.4rem 0.8rem;
-    border-radius: 2rem;
-    background-color: rgba(255, 255, 255, 0.65);
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-align: center;
-    overflow-wrap: anywhere;
-  }
-
-  .learning-progress-list-content {
-    flex: 1;
-
-    h2 {
-      margin-bottom: 0.8rem;
-      font-size: 1.15rem;
-      line-height: 1.4;
-      font-weight: 700;
-      color: #1B2F50;
-    }
-  }
-
-  .learning-progress-list-domain {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-    color: #344967;
-    font-weight: 600;
-  }
-
-  .learning-progress-list-details {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    font-size: 0.85rem;
-    color: #53647E;
-
-    span {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-  }
-
-  .learning-progress-list-arrow {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 1rem;
-    font-size: 1.1rem;
-  }
-
-  // État vide
-  .learning-progress-empty {
-    padding: 3rem 2rem;
-    border-radius: 1.5rem;
-    background-color: #F7DCE5;
-    text-align: center;
-
-    > i {
-      margin-bottom: 1rem;
-      font-size: 2.5rem;
-      color: #1B2F50;
-    }
-
-    h2 {
-      font-size: 1.4rem;
-      font-weight: 700;
-    }
-
-    p {
-      margin-bottom: 1.5rem;
-      color: #53647E;
-    }
-  }
-
-  // Retour à la fiche enfant
-  .learning-progress-index-footer {
-    display: flex;
-    justify-content: flex-start;
-    margin-top: 2rem;
-  }
-
-  .learning-progress-back-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.7rem 1.1rem;
-    border-radius: 0.75rem;
-    background-color: #DCE5F8;
-    color: #1B2F50;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.2s ease;
-
-    &:hover {
-      background-color: #1B2F50;
-      color: #FFFCF5;
-      transform: translateX(-3px);
-    }
+  p {
+    margin: .25rem 0 0;
+    font-size: .85rem;
+    color: #40516D;
   }
 }
 
-// Responsive
-@media (max-width: 750px) {
-  .learning-progress-index {
-    padding: 0 1rem;
+.learning-progress-subject-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  border-radius: .9rem;
+  background: rgba(255, 255, 255, .5);
+  font-size: 1.2rem;
+}
 
-    .learning-progress-index-header {
-      align-items: flex-start;
-      flex-direction: column;
-      padding: 1.5rem;
+.learning-progress-subject-body {
+  padding: 1.4rem;
+}
 
-      h1 {
-        font-size: 1.6rem;
-      }
-    }
+.learning-progress-domain-group + .learning-progress-domain-group {
+  margin-top: 1.5rem;
+}
 
-    .learning-progress-list {
-      grid-template-columns: 1fr;
-    }
+.learning-progress-domain-title {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: .8rem;
+}
 
-    .learning-progress-list-card {
-      min-height: 200px;
-    }
+.learning-progress-domain-list {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+}
 
-    .learning-progress-add-button {
-      width: 100%;
-    }
+.learning-progress-subject-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: .85rem;
+  background: rgba(255, 255, 255, .6);
+  color: #1B2F50;
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease;
+
+  &:hover {
+    color: #1B2F50;
+    background: rgba(255, 255, 255, .85);
+    transform: translateX(3px);
+    box-shadow: 0 4px 12px rgba(27, 47, 80, .08);
+  }
+}
+
+.learning-progress-item-content {
+  min-width: 0;
+
+  h4 {
+    font-size: .95rem;
+    font-weight: 600;
+    margin: 0 0 .5rem;
+  }
+}
+
+.learning-progress-item-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+  font-size: .8rem;
+  color: #52617A;
+}
+
+.learning-progress-item-status {
+  flex-shrink: 0;
+  padding: .4rem .7rem;
+  border-radius: 2rem;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.status-not-started {
+  background: #E5E7EB;
+  color: #374151;
+}
+
+.status-in-progress {
+  background: #FFF0BD;
+  color: #795500;
+}
+
+.status-acquired {
+  background: #D5EBDD;
+  color: #205B39;
+}
+
+.status-to-reinforce {
+  background: #DCE5F8;
+  color: #29466F;
+}
+
+.status-unknown {
+  background: #E5E7EB;
+  color: #374151;
+}
+
+.learning-progress-item-arrow {
+  flex-shrink: 0;
+  font-size: .8rem;
+  opacity: .6;
+}
+
+@media (max-width: 600px) {
+  .learning-progress-subject-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .learning-progress-item-status {
+    order: 2;
+  }
+
+  .learning-progress-item-arrow {
+    display: none;
+  }
+
+  .learning-progress-index-actions {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

@@ -10,6 +10,61 @@
 
   <hr>
 
+  <div class="subject-objective-search"
+      data-controller="curriculum-search">
+
+    <label for="subject-objective-search-input">
+      Rechercher dans cette matière
+    </label>
+
+    <div class="curriculum-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+
+      <input type="search"
+            id="subject-objective-search-input"
+            placeholder="Ex. : nombres, calcul, géométrie..."
+            autocomplete="off"
+            data-curriculum-search-target="input"
+            data-action="input->curriculum-search#filter">
+    </div>
+
+      <p class="subject-search-count"
+        data-curriculum-search-target="count"
+        hidden>
+      </p>
+
+      <p class="subject-search-empty"
+        data-curriculum-search-target="empty"
+        hidden>
+        Aucun objectif ne correspond à votre recherche.
+      </p>
+
+      <div class="subject-objective-results">
+
+        <% @learning_objectives.each do |objective| %>
+
+          <div class="subject-objective-result"
+              data-curriculum-search-target="item"
+              hidden>
+
+            <%= link_to objective.title,
+                curriculum_version_learning_objective_path(
+                  objective.curriculum_version,
+                  objective
+                ) %>
+
+            <small>
+              <%= objective.domain.name %>
+            </small>
+
+          </div>
+
+        <% end %>
+
+      </div>
+  </div>
+
+
   <h2 class="domains-section-title">Domaines d'apprentissage</h2>
 
   <% if @domains.any? %>

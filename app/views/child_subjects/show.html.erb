@@ -10,13 +10,16 @@
   </div>
 
   <div class="child-progress-actions">
-    <%= link_to "Voir tous les suivis",
-        child_learning_progresses_path(@child),
-        class: "child-progress-button child-progress-button-secondary" %>
+    <%#= link_to "Voir tous les suivis",
+        # child_learning_progresses_path(@child),
+        # class: "child-progress-button child-progress-button-secondary" %>
+
+    <%= link_to "← Retour à mes enfants", children_path, class: "child-progress-button child-progress-button-secondary" %>
 
     <%= link_to "Ajouter un suivi",
         new_child_learning_progress_path(@child),
         class: "child-progress-button child-progress-button-primary" %>
+
 
     <%= link_to "Ajouter une année scolaire",
         new_child_child_school_year_path(@child),

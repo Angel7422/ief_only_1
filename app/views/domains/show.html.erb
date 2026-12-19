@@ -34,7 +34,11 @@
           <ul>
             <% competency.children.order(:position).each do |objective| %>
               <li>
-                <strong><%= objective.title %></strong>
+                <%= link_to objective.title,
+                    curriculum_version_learning_objective_path(
+                      objective.curriculum_version,
+                      objective
+                ) %>
 
                 <% if objective.grade_levels.any? %>
                   <div>

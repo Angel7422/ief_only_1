@@ -3,18 +3,20 @@ class LearningObjectivesController < ApplicationController
   before_action :set_curriculum_version
   before_action :set_learning_objective, only: %i[show edit update destroy]
 
-  def index
-    @learning_objectives = @curriculum_version.learning_objectives
+ def index
+  @curriculum_version = CurriculumVersion.find(params[:curriculum_version_id])
+
+  @learning_objectives = @curriculum_version.learning_objectives
     .where(parent_id: nil)
     .includes(
       :domain,
-      children: {
-        objective_grade_levels: :grade_level
-      },
-      objective_grade_levels: :grade_level
+      :children,
+      :objective_grade_levels,
+      domain: :subject,
+      children: [ :objective_grade_levels ]
     )
     .order(:position)
-  end
+end
 
   def show
     @children = @learning_objective.children
