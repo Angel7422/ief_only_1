@@ -8,12 +8,6 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 2rem;
-
-    h1 {
-      font-size: 1.8rem;
-      color: $color-navy;
-      font-weight: 700;
-    }
   }
 }
 
@@ -34,18 +28,6 @@
   text-decoration: none;
   box-shadow: $shadow-card;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-
-  h3 {
-    font-size: 1.1rem;
-    margin: 0 0 0.3rem;
-    color: $color-navy;
-  }
-
-  p {
-    margin: 0;
-    color: $color-text-secondary;
-    font-size: 0.9rem;
-  }
 
   &:hover {
     transform: translateY(-2px);

@@ -1,22 +1,26 @@
+
 .child-book-show-page {
+  width: 100%;
   max-width: 1000px;
   margin: 0 auto;
-  padding: 40px 20px;
+  padding: 2rem 1.25rem;
   color: $color-navy;
 }
 
-// HEADER
+// EN-TÊTE
 .child-book-show-header {
+  width: 100%;
   background: $color-yellow;
-  padding: 30px;
+  padding: 1.75rem;
   border-radius: $radius-card;
-  margin-bottom: 30px;
+  margin-bottom: 1.75rem;
 
   h1 {
     font-size: 2rem;
-    margin: 10px 0;
+    margin: 0.6rem 0;
     font-weight: 700;
     color: $color-navy;
+    overflow-wrap: break-word;
   }
 
   p {
@@ -24,33 +28,48 @@
   }
 }
 
-.child-book-eyebrow {
+.child-book-eyebrow,
+.child-book-show-label {
+  display: inline-block;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 1px;
   color: $color-text-secondary;
 }
 
-// CARTE DU LIVRE
+// CARTE PRINCIPALE
 .child-book-show-card {
   position: relative;
   display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 30px;
+  grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+  gap: 2rem;
+  width: 100%;
+  padding: 5rem 1.75rem 1.75rem;
   background: $color-pink;
   border-radius: $radius-card;
-  padding: 70px 30px 30px;
   box-shadow: $shadow-card;
 }
 
-// ICÔNES MODIFIER / SUPPRIMER
+// ACTIONS MODIFIER / SUPPRIMER
 .icon-card-actions {
   position: absolute;
-  top: 20px;
-  right: 20px;
+  top: 1.25rem;
+  right: 1.25rem;
   display: flex;
-  gap: 10px;
+  align-items: center;
+  gap: 0.625rem;
   z-index: 2;
+
+  form {
+    margin: 0;
+  }
+
+  .edit-icon,
+  .delete-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 
   .delete-icon:hover {
     background: $color-pink-light;
@@ -58,14 +77,10 @@
   }
 }
 
-// FORMULAIRE BUTTON_TO
-.child-book-card-actions form {
-  margin: 0;
-}
-
 // COUVERTURE
 .child-book-show-cover {
-  min-height: 280px;
+  width: 100%;
+  min-height: 260px;
   border-radius: $radius-input;
   background: $color-blue-light;
   display: flex;
@@ -73,22 +88,26 @@
   justify-content: center;
 
   i {
-    font-size: 5rem;
+    font-size: 4.5rem;
     color: $color-navy;
   }
 }
 
-// CONTENU
+// INFORMATIONS DU LIVRE
 .child-book-show-content {
+  min-width: 0;
+  overflow-wrap: break-word;
+
   h2 {
-    font-size: 2rem;
-    margin: 10px 0 20px;
+    font-size: 1.75rem;
+    margin: 0.6rem 0 1.25rem;
     font-weight: 700;
     color: $color-navy;
+    overflow-wrap: break-word;
   }
 
   p {
-    margin-bottom: 12px;
+    margin-bottom: 0.75rem;
   }
 
   strong {
@@ -96,27 +115,21 @@
   }
 }
 
-.child-book-show-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  color: $color-text-secondary;
-}
-
 // SÉPARATEUR
 .child-book-show-divider {
   height: 1px;
   background: rgba($color-navy, 0.2);
-  margin: 20px 0;
+  margin: 1.25rem 0;
 }
 
 // STATUT
 .child-book-status {
   display: inline-block;
-  padding: 5px 12px;
+  padding: 0.3rem 0.75rem;
   border-radius: $radius-pill;
   font-size: 0.85rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .status-to_read {
@@ -136,34 +149,28 @@
 
 // COMMENTAIRE
 .child-book-show-comment {
+  width: 100%;
   background: $color-white;
-  padding: 20px;
+  padding: 1.25rem;
   border-radius: $radius-card;
-  margin-top: 25px;
+  margin-top: 1.5rem;
+  overflow-wrap: break-word;
 
-  h3 {
-    font-size: 1.1rem;
-    margin-bottom: 12px;
-    font-weight: 700;
-    color: $color-navy;
-  }
 
-  p {
-    margin-bottom: 0;
-    line-height: 1.6;
-  }
 }
 
-// BOUTON RETOUR
+// RETOUR À LA BIBLIOTHÈQUE
 .child-book-show-actions {
   display: flex;
   justify-content: flex-start;
-  margin-top: 25px;
+  margin-top: 1.5rem;
 }
 
 .child-book-back-button {
-  display: inline-block;
-  padding: 12px 20px;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0.75rem 1.25rem;
   border-radius: $radius-button;
   background: $color-beige;
   color: $color-navy;
@@ -177,40 +184,76 @@
   }
 }
 
-// RESPONSIVE
-@media (max-width: 650px) {
+// TABLETTES
+@media (max-width: 768px) {
   .child-book-show-page {
-    padding: 20px 15px;
+    padding: 1.5rem 1rem;
+  }
+
+  .child-book-show-card {
+    grid-template-columns: minmax(140px, 180px) minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 4.5rem 1.25rem 1.25rem;
+  }
+
+  .child-book-show-cover {
+    min-height: 220px;
+  }
+
+  .child-book-show-content h2 {
+    font-size: 1.5rem;
+  }
+}
+
+// MOBILES
+@media (max-width: 576px) {
+  .child-book-show-page {
+    padding: 1rem 0.75rem;
   }
 
   .child-book-show-header {
-    padding: 22px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
 
     h1 {
-      font-size: 1.6rem;
+      font-size: 1.5rem;
     }
   }
 
   .child-book-show-card {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    padding: 75px 20px 20px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 4.5rem 1rem 1rem;
+  }
+
+  .icon-card-actions {
+    top: 1rem;
+    right: 1rem;
   }
 
   .child-book-show-cover {
-    min-height: 180px;
+    min-height: 150px;
 
     i {
-      font-size: 4rem;
+      font-size: 3.5rem;
     }
   }
 
   .child-book-show-content h2 {
-    font-size: 1.6rem;
+    font-size: 1.35rem;
   }
 
-  .child-book-card-actions {
-    top: 15px;
-    right: 15px;
+  .child-book-show-comment {
+    padding: 1rem;
+  }
+
+  .child-book-show-actions {
+    margin-top: 1.25rem;
+  }
+
+  .child-book-back-button {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
   }
 }

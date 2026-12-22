@@ -1,0 +1,483 @@
+
+/* ==========================================
+   PAGE DE SUIVI DES APPRENTISSAGES
+========================================== */
+
+.child-progress-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  color: $color-navy;
+}
+
+/* EN-TÊTE */
+
+.child-progress-header {
+  padding: 2rem;
+  margin-bottom: 1.75rem;
+  background: $color-pink;
+  border-radius: $radius-card;
+
+  h2 {
+    margin: 0.5rem 0;
+    color: $color-navy;
+    font-weight: $font-weight-bold;
+  }
+
+  p {
+    margin-bottom: 0;
+    color: $color-text-secondary;
+  }
+
+  .child-progress-eyebrow {
+    margin-bottom: 0.4rem;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* RÉSUMÉ GÉNÉRAL */
+
+.child-progress-summary {
+  background-color: $color-surface;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid $color-border;
+}
+
+.child-progress-summary-total {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-right: 2rem;
+  border-right: 1px solid $color-border;
+
+  span {
+    color: $color-text-secondary;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+  }
+
+  strong {
+    color: $color-navy;
+    font-size: 1.5rem;
+    font-weight: $font-weight-bold;
+    line-height: 1.2;
+  }
+}
+
+.child-progress-summary-items {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.summary-item {
+  display: grid;
+  grid-template-columns: 8px 1fr;
+  align-items: center;
+  column-gap: 0.5rem;
+
+  .summary-dot {
+    grid-row: span 2;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  .summary-label {
+    color: $color-text-secondary;
+    font-size: $font-size-xs;
+    line-height: 1.3;
+  }
+
+  strong {
+    color: $color-navy;
+    font-size: 1.2rem;
+    font-weight: $font-weight-bold;
+    line-height: 1.3;
+  }
+}
+
+.summary-acquired .summary-dot {
+  background: $progress-acquired;
+}
+
+.summary-progress .summary-dot {
+  background: $color-warning;
+}
+
+.summary-reinforce .summary-dot {
+  background: $color-blue-light;
+}
+
+.summary-not-started .summary-dot {
+  background: $color-beige;
+}
+
+/* BOUTONS */
+
+.child-progress-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.child-progress-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: $radius-button;
+  font-weight: $font-weight-semibold;
+  text-decoration: none;
+  transition: background-color 0.2s ease,
+              color 0.2s ease,
+              transform 0.2s ease,
+              box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-card-hover;
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba($color-navy, 0.3);
+    outline-offset: 3px;
+  }
+}
+
+.child-progress-button-primary {
+  background: $color-navy;
+  color: $color-white;
+
+  &:hover {
+    background: $color-text-secondary;
+    color: $color-white;
+  }
+}
+
+.child-progress-button-secondary {
+  background: $color-blue-light;
+  color: $color-navy;
+
+  &:hover {
+    background: $color-blue-soft;
+    color: $color-navy;
+  }
+}
+
+.child-progress-button-tertiary {
+  background: $color-beige;
+  color: $color-navy;
+
+  &:hover {
+    background: $color-beige-light;
+    color: $color-navy;
+  }
+}
+
+/* CARTES DES MATIÈRES */
+
+.child-progress-subjects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.child-progress-subject-card {
+  overflow: hidden;
+  border-radius: $radius-card;
+  color: $color-navy;
+  box-shadow: $shadow-card;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-card-hover;
+  }
+
+  &.subject-card-0 { background: $card-yellow; }
+  &.subject-card-1 { background: $card-pink; }
+  &.subject-card-2 { background: $card-blue; }
+  &.subject-card-3 { background: $card-beige; }
+}
+
+/* EN-TÊTE DES MATIÈRES */
+
+.child-progress-subject-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  padding: 1.2rem 1.4rem;
+  border-bottom: 1px solid rgba($color-navy, 0.12);
+
+  h3 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+  }
+}
+
+.child-progress-subject-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: $radius-button;
+  background: rgba($color-white, 0.55);
+}
+
+.child-progress-subject-count {
+  margin-left: auto;
+  color: $color-text-secondary;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  white-space: nowrap;
+}
+
+/* PROGRESSION PAR MATIÈRE */
+
+.child-progress-subject-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.4rem 0;
+
+  span {
+    min-width: 40px;
+    color: $color-navy;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-align: right;
+  }
+}
+
+.child-progress-subject-progress-bar {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  background: rgba($color-white, 0.7);
+  border-radius: $radius-pill;
+
+  div {
+    height: 100%;
+    background: $progress-acquired;
+    border-radius: inherit;
+    transition: width 0.3s ease;
+  }
+}
+
+/* DOMAINES ET OBJECTIFS */
+
+.child-progress-subject-body {
+  padding: 1.2rem 1.4rem;
+}
+
+.child-progress-domain + .child-progress-domain {
+  padding-top: 1.2rem;
+  margin-top: 1.4rem;
+  border-top: 1px solid rgba($color-navy, 0.12);
+}
+
+.child-progress-domain-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+  font-size: $font-size-base;
+  font-weight: $font-weight-bold;
+
+  i {
+    color: $color-text-secondary;
+    font-size: $font-size-sm;
+  }
+}
+
+.child-progress-objectives {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.child-progress-objective {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.8rem 0.9rem;
+  background: rgba($color-white, 0.65);
+  border-radius: $radius-input;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background: rgba($color-white, 0.9);
+  }
+}
+
+.child-progress-objective-title {
+  flex: 1;
+  min-width: 0;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  line-height: 1.5;
+}
+
+/* STATUTS */
+
+.child-progress-status {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.7rem;
+  border-radius: $radius-pill;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  text-align: center;
+}
+
+.child-progress-status--not-started {
+  background: $progress-not-acquired;
+  color: $color-navy;
+}
+
+.child-progress-status--in-progress {
+  background: $color-yellow-light;
+  color: $color-navy;
+}
+
+.child-progress-status--acquired {
+  background: $progress-acquired;
+  color: $color-white;
+}
+
+.child-progress-status--to-reinforce {
+  background: $color-blue-light;
+  color: $color-navy;
+}
+
+.child-progress-status--unknown {
+  background: $color-beige;
+  color: $color-text-secondary;
+}
+
+/* ÉTAT VIDE */
+
+.child-progress-empty {
+  padding: 2.5rem 2rem;
+  background: $color-beige;
+  border-radius: $radius-card;
+  color: $color-navy;
+  text-align: center;
+
+  i {
+    display: block;
+    margin-bottom: 1rem;
+    color: $color-success;
+    font-size: 2.5rem;
+  }
+
+  h3 {
+    color: $color-navy;
+  }
+
+  p {
+    color: $color-text-secondary;
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .child-progress-subjects {
+    grid-template-columns: 1fr;
+  }
+
+  .child-progress-summary {
+    gap: 1.25rem;
+  }
+
+  .child-progress-summary-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .child-progress-page {
+    padding: 1.25rem 0.9rem;
+  }
+
+  .child-progress-header {
+    padding: 1.4rem;
+  }
+
+  .child-progress-summary {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .child-progress-summary-total {
+    padding-right: 0;
+    border-right: none;
+  }
+
+  .child-progress-summary-items {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .child-progress-actions {
+    flex-direction: column;
+  }
+
+  .child-progress-button {
+    width: 100%;
+  }
+
+  .child-progress-subject-header {
+    padding: 1rem;
+  }
+
+  .child-progress-subject-body {
+    padding: 1rem;
+  }
+
+  .child-progress-subject-progress {
+    padding: 0.85rem 1rem 0;
+  }
+
+  .child-progress-subject-count {
+    width: 100%;
+    margin-left: 3.3rem;
+  }
+
+  .child-progress-objective {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .child-progress-status {
+    align-self: flex-start;
+  }
+}

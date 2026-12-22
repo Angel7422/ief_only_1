@@ -40,11 +40,25 @@
   max-width: 720px;
 }
 
-.dashboard-welcome-decoration {
-  display: flex;
-  flex-direction: column;
-  gap: .5rem;
-  font-size: 2.5rem;
+.dashboard-welcome {
+  position: relative;
+  overflow: hidden;
+
+  .dashboard-welcome-decoration {
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    right: 9%;
+    transform: translateY(-50%) rotate(-15deg);
+    color: rgba(27, 47, 80, 0.12);
+    font-size: 15rem;
+    pointer-events: none;
+  }
+
+  .dashboard-welcome-content {
+    position: relative;
+    z-index: 1;
+  }
 }
 
 /* ========================================
@@ -220,19 +234,6 @@
       font-size: .72rem;
       letter-spacing: 2px;
       margin-bottom: .7rem;
-    }
-
-    h2 {
-      color: $color-navy;
-      font-size: clamp(1.6rem, 3vw, 2.1rem);
-      font-weight: 800;
-      margin-bottom: .6rem;
-    }
-
-    p {
-      color: $color-text-secondary;
-      font-size: .95rem;
-      margin: 0;
     }
   }
 }

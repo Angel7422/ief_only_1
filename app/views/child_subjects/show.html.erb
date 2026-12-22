@@ -1,6 +1,7 @@
 
 <div class="child-progress-page">
 
+  <!-- EN-TÊTE -->
   <div class="child-progress-header">
     <div>
       <p class="child-progress-eyebrow">Suivi pédagogique</p>
@@ -9,40 +10,70 @@
     </div>
   </div>
 
+  <!-- ACTIONS -->
   <div class="child-progress-actions">
-    <%#= link_to "Voir tous les suivis",
-        # child_learning_progresses_path(@child),
-        # class: "child-progress-button child-progress-button-secondary" %>
 
-    <%= link_to "← Retour à mes enfants", children_path, class: "child-progress-button child-progress-button-secondary" %>
+    <%= link_to "← Retour à mes enfants",
+        children_path,
+        class: "child-progress-button child-progress-button-secondary" %>
 
     <%= link_to "Ajouter un suivi",
         new_child_learning_progress_path(@child),
         class: "child-progress-button child-progress-button-primary" %>
 
-
     <%= link_to "Ajouter une année scolaire",
         new_child_child_school_year_path(@child),
         class: "child-progress-button child-progress-button-tertiary" %>
+
   </div>
 
   <% if @learning_progresses.any? %>
 
+    <!-- MATIÈRES -->
     <div class="child-progress-subjects">
 
       <% @learning_progresses.group_by { |progress|
         progress.learning_objective.domain.subject
       }.each_with_index do |(subject, progresses), index| %>
 
+        <% subject_total = progresses.size %>
+
+        <% subject_acquired = progresses.count { |p|
+          p.status == "acquired"
+        } %>
+
+        <% subject_percentage = subject_total.positive? ?
+          (subject_acquired.to_f / subject_total * 100).round : 0 %>
+
         <section class="child-progress-subject-card subject-card-<%= index % 4 %>">
 
+          <!-- EN-TÊTE DE LA MATIÈRE -->
           <div class="child-progress-subject-header">
+
             <span class="child-progress-subject-icon">
               <i class="fa-solid fa-book-open"></i>
             </span>
+
             <h3><%= subject.name %></h3>
+
+            <span class="child-progress-subject-count">
+              <%= subject_acquired %> / <%= subject_total %> acquis
+            </span>
+
           </div>
 
+          <!-- BARRE DE PROGRESSION -->
+          <div class="child-progress-subject-progress">
+
+            <div class="child-progress-subject-progress-bar">
+              <div style="width: <%= subject_percentage %>%"></div>
+            </div>
+
+            <span><%= subject_percentage %> %</span>
+
+          </div>
+
+          <!-- CONTENU DE LA MATIÈRE -->
           <div class="child-progress-subject-body">
 
             <% progresses.group_by { |progress|
@@ -51,11 +82,13 @@
 
               <div class="child-progress-domain">
 
+                <!-- DOMAINE -->
                 <h4 class="child-progress-domain-title">
                   <i class="fa-solid fa-bookmark"></i>
                   <%= domain.name %>
                 </h4>
 
+                <!-- OBJECTIFS -->
                 <div class="child-progress-objectives">
 
                   <% domain_progresses.each do |progress| %>
@@ -87,11 +120,13 @@
                   <% end %>
 
                 </div>
+
               </div>
 
             <% end %>
 
           </div>
+
         </section>
 
       <% end %>
@@ -100,11 +135,73 @@
 
   <% else %>
 
+    <!-- AUCUN SUIVI -->
     <div class="child-progress-empty">
+
       <i class="fa-solid fa-seedling"></i>
-      <p>Aucun apprentissage n'a encore été enregistré.</p>
+
+      <h3>Le parcours d'apprentissage commence ici !</h3>
+
+      <p>
+        Aucun apprentissage n'a encore été enregistré.
+        Ajoutez un premier suivi pour commencer à visualiser les progrès.
+      </p>
+
+      <%= link_to "Ajouter un premier suivi",
+          new_child_learning_progress_path(@child),
+          class: "child-progress-button child-progress-button-primary" %>
+
     </div>
 
+  <% end %>
+
+  <% if @learning_progresses.any? %>
+
+    <!-- CALCUL DES STATISTIQUES -->
+    <% progress_counts = {
+      acquired: @learning_progresses.count { |p| p.status == "acquired" },
+      in_progress: @learning_progresses.count { |p| p.status == "in_progress" },
+      to_reinforce: @learning_progresses.count { |p| p.status == "to_reinforce" },
+      not_started: @learning_progresses.count { |p| p.status == "not_started" }
+    } %>
+
+    <!-- RÉSUMÉ GÉNÉRAL -->
+    <div class="child-progress-summary">
+
+      <div class="child-progress-summary-total">
+        <span>Suivis enregistrés</span>
+        <strong><%= @learning_progresses.size %></strong>
+      </div>
+
+      <div class="child-progress-summary-items">
+
+        <div class="summary-item summary-acquired">
+          <span class="summary-dot"></span>
+          <span class="summary-label">Acquis</span>
+          <strong><%= progress_counts[:acquired] %></strong>
+        </div>
+
+        <div class="summary-item summary-progress">
+          <span class="summary-dot"></span>
+          <span class="summary-label">En cours</span>
+          <strong><%= progress_counts[:in_progress] %></strong>
+        </div>
+
+        <div class="summary-item summary-reinforce">
+          <span class="summary-dot"></span>
+          <span class="summary-label">À consolider</span>
+          <strong><%= progress_counts[:to_reinforce] %></strong>
+        </div>
+
+        <div class="summary-item summary-not-started">
+          <span class="summary-dot"></span>
+          <span class="summary-label">Non commencés</span>
+          <strong><%= progress_counts[:not_started] %></strong>
+        </div>
+
+      </div>
+
+    </div>
   <% end %>
 
 </div>
