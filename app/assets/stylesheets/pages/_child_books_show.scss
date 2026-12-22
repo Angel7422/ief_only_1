@@ -1,0 +1,234 @@
+
+.child-book-show-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  color: #1B2F50;
+}
+
+// HEADER
+.child-book-show-header {
+  background: #FFC928;
+  padding: 30px;
+  border-radius: 24px;
+  margin-bottom: 30px;
+
+  h1 {
+    font-size: 2rem;
+    margin: 10px 0;
+    font-weight: 700;
+  }
+
+  p {
+    margin-bottom: 0;
+  }
+}
+
+.child-book-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+// CARTE DU LIVRE
+.child-book-show-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 30px;
+  background: #F7DCE5;
+  border-radius: 24px;
+  padding: 70px 30px 30px;
+  box-shadow: 0 8px 25px rgba(27, 47, 80, 0.06);
+}
+
+// ICÔNES MODIFIER / SUPPRIMER
+.icon-card-actions {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 10px;
+  z-index: 2;
+
+  // .edit-icon,
+  // .delete-icon {
+  //   width: 40px;
+  //   height: 40px;
+  //   display: flex;
+  //   align-items: center;
+  //   justify-content: center;
+  //   border-radius: 10px;
+  //   border: none;
+  //   background: white;
+  //   color: #1B2F50;
+  //   padding: 0;
+  //   cursor: pointer;
+  //   text-decoration: none;
+  //   font-size: 1rem;
+
+  //   &:hover {
+  //     background: #DCE5F8;
+  //     color: #1B2F50;
+  //   }
+  // }
+
+  .delete-icon:hover {
+    background: #F7DCE5;
+    color: #c0392b;
+  }
+}
+
+// FORMULAIRE BUTTON_TO
+.child-book-card-actions form {
+  margin: 0;
+}
+
+// COUVERTURE
+.child-book-show-cover {
+  min-height: 280px;
+  border-radius: 16px;
+  background: #DCE5F8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  i {
+    font-size: 5rem;
+    color: #1B2F50;
+  }
+}
+
+// CONTENU
+.child-book-show-content {
+  h2 {
+    font-size: 2rem;
+    margin: 10px 0 20px;
+    font-weight: 700;
+  }
+
+  p {
+    margin-bottom: 12px;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+}
+
+.child-book-show-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+// SÉPARATEUR
+.child-book-show-divider {
+  height: 1px;
+  background: rgba(27, 47, 80, 0.2);
+  margin: 20px 0;
+}
+
+// STATUT
+.child-book-status {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-to_read {
+  background: #EAE6D8;
+  color: #1B2F50;
+}
+
+.status-in_progress {
+  background: #DCE5F8;
+  color: #1B2F50;
+}
+
+.status-completed {
+  background: #FFC928;
+  color: #1B2F50;
+}
+
+// COMMENTAIRE
+.child-book-show-comment {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  margin-top: 25px;
+
+  h3 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+
+  p {
+    margin-bottom: 0;
+    line-height: 1.6;
+  }
+}
+
+// BOUTON RETOUR
+.child-book-show-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 25px;
+}
+
+.child-book-back-button {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: #EAE6D8;
+  color: #1B2F50;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: #DCE5F8;
+    color: #1B2F50;
+  }
+}
+
+// RESPONSIVE
+@media (max-width: 650px) {
+  .child-book-show-page {
+    padding: 20px 15px;
+  }
+
+  .child-book-show-header {
+    padding: 22px;
+
+    h1 {
+      font-size: 1.6rem;
+    }
+  }
+
+  .child-book-show-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 75px 20px 20px;
+  }
+
+  .child-book-show-cover {
+    min-height: 180px;
+
+    i {
+      font-size: 4rem;
+    }
+  }
+
+  .child-book-show-content h2 {
+    font-size: 1.6rem;
+  }
+
+  .child-book-card-actions {
+    top: 15px;
+    right: 15px;
+  }
+}

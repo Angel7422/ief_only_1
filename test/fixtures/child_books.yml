@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  child: one
+  book: one
+  school_year: one
+  started_on: 2026-12-19
+  finished_on: 2026-12-19
+  status: MyString
+  comment: MyText
+
+two:
+  child: two
+  book: two
+  school_year: two
+  started_on: 2026-12-19
+  finished_on: 2026-12-19
+  status: MyString
+  comment: MyText

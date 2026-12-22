@@ -1,0 +1,59 @@
+
+<%= simple_form_for [child, child_book],
+    html: { class: "child-book-form" } do |f| %>
+
+  <%= f.error_notification %>
+
+  <% if child_book.errors.any? %>
+    <div class="alert alert-danger">
+      <ul>
+        <% child_book.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="child-book-form-fields">
+
+    <div class="child-book-field">
+      <%= label_tag :book_title, "Titre du livre" %>
+      <%= text_field_tag :book_title,
+            child_book.book&.title,
+            class: "form-control",
+            placeholder: "Titre du livre" %>
+    </div>
+
+    <div class="child-book-field">
+      <%= label_tag :book_author, "Auteur" %>
+      <%= text_field_tag :book_author,
+            child_book.book&.author,
+            class: "form-control",
+            placeholder: "Nom de l'auteur" %>
+    </div>
+
+    <div class="child-book-field">
+      <%= label_tag :book_publisher, "Maison d'édition" %>
+      <%= text_field_tag :book_publisher,
+            child_book.book&.publisher,
+            class: "form-control",
+            placeholder: "Maison d'édition" %>
+    </div>
+
+    <div class="child-book-field child-book-full-width">
+      <%= f.label :comment, "Commentaire de l'enfant" %>
+      <%= f.text_area :comment,
+          rows: 4,
+          class: "form-control",
+          placeholder: "Qu'a pensé l'enfant de ce livre ?" %>
+    </div>
+
+  </div>
+
+  <div class="child-book-form-actions">
+    <%= f.button :submit,
+        "Enregistrer le livre",
+        class: "child-book-submit-button" %>
+  </div>
+
+<% end %>

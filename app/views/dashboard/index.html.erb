@@ -1,61 +1,290 @@
 
 <div class="dashboard-container">
 
+  <!-- Bienvenue -->
   <section class="dashboard-welcome">
-    <div>
+    <div class="dashboard-welcome-content">
+      <span class="dashboard-eyebrow">IEF ONLY 1 · ESPACE PÉDAGOGIQUE</span>
+
       <h1>Bienvenue dans ton espace pédagogique 🌱</h1>
+
       <p>
-        Organise les apprentissages, découvre les progrès
-        et accompagne ton enfant à son rythme.
+        Un espace pour organiser les apprentissages, suivre les progrès
+        et garder une trace du parcours scolaire de ton enfant
       </p>
     </div>
+
+    <div class="dashboard-welcome-decoration">
+      <span>🌱</span>
+      <span>📚</span>
+      <span>✨</span>
+    </div>
   </section>
 
+
+  <!-- Mes enfants -->
   <section class="dashboard-section">
 
-   <div class="section-heading">
-      <div>
+
+    <div class="section-heading dashboard-children-heading">
+      <div class="dashboard-children-intro">
+        <span class="dashboard-eyebrow">VOTRE ESPACE</span>
         <h2>Mes enfants</h2>
-        <p>Retrouve leurs espaces personnels.</p>
+        <p>Retrouve leurs espaces personnels et suis leur progression.</p>
       </div>
 
-        <%= link_to new_child_path, class: "btn btn-primary" do %>
-          <span>＋</span> Ajouter un enfant
-        <% end %>
+      <%= link_to children_path, class: "dashboard-children-link" do %>
+        <span>Voir l'espace enfant</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      <% end %>
     </div>
 
-    <% if @children.any? %>
 
-      <div class="children-grid">
-        <% @children.each do |child| %>
-          <%= link_to child_path(child), class: "child-card" do %>
+    <%# if @children.any? %>
 
-            <div class="child-card-icon">🌱</div>
+      <!-- <div class="children-grid"> -->
+        <%# @children.each do |child| %>
+          <%#= link_to child_path(child), class: "child-card" do %>
 
-            <h3><%= child.full_name %></h3>
+            <!-- <div class="child-card-icon">🌱</div> -->
 
-            <p>
-              <%= child.cycle.presence || "Cycle non renseigné" %>
-            </p>
+            <!-- <h3><%#= child.full_name %></h3> -->
 
-          <% end %>
-        <% end %>
-      </div>
+            <!-- <p> -->
+              <%#= child.cycle.presence || "Cycle non renseigné" %>
+            <!-- </p> -->
 
-    <% else %>
+            <!-- <span class="child-card-link"> -->
+              <!-- Accéder à son espace → -->
+            <!-- </span> -->
 
-      <div class="dashboard-empty">
-        <div class="empty-icon">🌱</div>
-        <h3>Ton aventure commence ici !</h3>
-        <p>Ajoute ton premier enfant pour commencer à suivre ses apprentissages.</p>
+          <%# end %>
+        <%# end %>
+      <!-- </div> -->
 
-        <%= link_to "Ajouter mon premier enfant",
-                    new_child_path,
-                    class: "btn btn-primary" %>
-      </div>
+    <%# else %>
 
-    <% end %>
+      <!-- <div class="dashboard-empty"> -->
+        <!-- <div class="empty-icon">🌱</div> -->
+        <!-- <h3>Ton aventure commence ici !</h3> -->
+        <!-- <p> -->
+          <!-- Ajoute ton premier enfant pour commencer à organiser -->
+          <!-- et suivre ses apprentissages. -->
+        <!-- </p> -->
+
+        <%#= link_to "Ajouter mon premier enfant",
+                    # new_child_path,
+                    # class: "dashboard-add-button" %>
+      <!-- </div> -->
+
+    <%# end %>
 
   </section>
+
+
+  <!-- Fonctionnalités -->
+
+  <section class="dashboard-section dashboard-features-section">
+
+    <div class="section-heading">
+      <div>
+        <span class="dashboard-eyebrow">DÉCOUVRIR</span>
+        <h2>Tout pour accompagner les apprentissages</h2>
+        <p>
+          Découvre les outils disponibles pour organiser et suivre
+          le parcours pédagogique de chaque enfant.
+        </p>
+      </div>
+    </div>
+
+    <div class="dashboard-features-carousel">
+
+      <article class="dashboard-feature-card feature-yellow">
+        <div class="feature-icon">📖</div>
+        <h3>Référentiels pédagogiques</h3>
+        <p>
+          Consulte les programmes officiels, les matières,
+          les domaines et les objectifs à travailler.
+        </p>
+      </article>
+
+      <article class="dashboard-feature-card feature-pink">
+        <div class="feature-icon">🎯</div>
+        <h3>Suivi des apprentissages</h3>
+        <p>
+          Enregistre les compétences travaillées et indique leur état
+          d'acquisition : non commencé, en cours, acquis ou à consolider.
+        </p>
+      </article>
+
+      <article class="dashboard-feature-card feature-blue">
+        <div class="feature-icon">📊</div>
+        <h3>Progression pédagogique</h3>
+        <p>
+          Consulte les suivis par matière et observe l'évolution
+          des apprentissages au fil du temps.
+        </p>
+      </article>
+
+      <article class="dashboard-feature-card feature-beige">
+        <div class="feature-icon">📝</div>
+        <h3>Observations et commentaires</h3>
+        <p>
+          Conserve une trace des réussites, des difficultés
+          et des progrès de ton enfant.
+        </p>
+      </article>
+
+      <article class="dashboard-feature-card feature-pink">
+        <div class="feature-icon">📚</div>
+        <h3>Carnet de lecture</h3>
+        <p>
+          Garde une trace des livres lus, des dates de lecture
+          et des appréciations de ton enfant.
+        </p>
+        <span class="feature-coming-soon">Fonctionnalité à venir</span>
+      </article>
+
+      <article class="dashboard-feature-card feature-blue">
+        <div class="feature-icon">📅</div>
+        <h3>Années scolaires</h3>
+        <p>
+          Organise les apprentissages par année scolaire
+          et conserve leur historique.
+        </p>
+      </article>
+
+    </div>
+
+    <!-- <div class="dashboard-carousel-controls"> -->
+      <!-- <button type="button" class="carousel-arrow carousel-prev" -->
+              <!-- aria-label="Faire défiler vers la gauche"> -->
+        <!-- ← -->
+      <!-- </button> -->
+      <!-- <span>Découvrir les fonctionnalités</span> -->
+      <!-- <button type="button" class="carousel-arrow carousel-next" -->
+              <!-- aria-label="Faire défiler vers la droite"> -->
+        <!-- → -->
+      <!-- </button> -->
+    <!-- </div> -->
+
+  </section>
+
+
+  <!-- Comment ça fonctionne -->
+  <section class="dashboard-section dashboard-how-section">
+
+    <div class="section-heading">
+      <div>
+        <span class="dashboard-eyebrow">POUR BIEN COMMENCER</span>
+        <h2>Comment utiliser ton espace ?</h2>
+        <p>Quelques étapes simples pour commencer.</p>
+      </div>
+    </div>
+
+    <div class="dashboard-steps-grid">
+
+      <article class="dashboard-step">
+        <span class="step-number">01</span>
+        <h3>Ajoute ton enfant</h3>
+        <p>
+          Renseigne son profil, son cycle et son année scolaire.
+        </p>
+      </article>
+
+      <article class="dashboard-step">
+        <span class="step-number">02</span>
+        <h3>Explore les programmes</h3>
+        <p>
+          Découvre les matières, les domaines et les objectifs
+          correspondant à son cycle.
+        </p>
+      </article>
+
+      <article class="dashboard-step">
+        <span class="step-number">03</span>
+        <h3>Enregistre les apprentissages</h3>
+        <p>
+          Ajoute des suivis, renseigne les statuts et note tes observations.
+        </p>
+      </article>
+
+      <article class="dashboard-step">
+        <span class="step-number">04</span>
+        <h3>Observe son évolution</h3>
+        <p>
+          Retrouve son parcours et ses progrès au fil des années.
+        </p>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- Conclusion -->
+
+
+  <section class="dashboard-final-message">
+
+    <div class="final-message-header">
+      <span class="dashboard-eyebrow">UN QUOTIDIEN MIEUX ORGANISÉ</span>
+      <h2>Moins de charge mentale, plus de sérénité.</h2>
+      <p>
+        IefOnly1 t'aide à garder le fil de ton instruction en famille,
+        sans avoir à tout retenir ni à tout rechercher.
+      </p>
+    </div>
+
+    <div class="final-message-benefits">
+
+      <div class="final-benefit">
+        <span class="benefit-icon">
+          <i class="fa-solid fa-book-open"></i>
+        </span>
+        <div>
+          <h3>Les programmes centralisés</h3>
+          <p>Retrouve les matières, les domaines et les objectifs au même endroit.</p>
+        </div>
+      </div>
+
+      <div class="final-benefit">
+        <span class="benefit-icon">
+          <i class="fa-solid fa-list-check"></i>
+        </span>
+        <div>
+          <h3>Les apprentissages suivis</h3>
+          <p>Note les acquis, les progrès et les points à retravailler.</p>
+        </div>
+      </div>
+
+      <div class="final-benefit">
+        <span class="benefit-icon">
+          <i class="fa-solid fa-folder-open"></i>
+        </span>
+        <div>
+          <h3>Les informations regroupées</h3>
+          <p>Conserve les activités, les lectures et les observations de chaque enfant.</p>
+        </div>
+      </div>
+
+      <div class="final-benefit">
+        <span class="benefit-icon">
+          <i class="fa-solid fa-chart-line"></i>
+        </span>
+        <div>
+          <h3>Une progression visible</h3>
+          <p>Visualise le chemin parcouru et retrouve facilement l'historique.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="final-message-conclusion">
+      <i class="fa-solid fa-heart"></i>
+      <strong>Tout retrouver au même endroit, pour avoir l'esprit plus libre au quotidien.</strong>
+    </div>
+
+  </section>
+
 
 </div>

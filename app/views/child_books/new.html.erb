@@ -1,0 +1,28 @@
+
+<div class="child-book-new-page">
+
+  <div class="child-book-new-header">
+    <span class="child-book-eyebrow">BIBLIOTHÈQUE PERSONNELLE</span>
+    <h1>Ajouter une lecture 📚</h1>
+    <p>
+      Enregistre un livre lu ou en cours de lecture par
+      <strong><%= @child.full_name %></strong>.
+    </p>
+  </div>
+
+  <div class="child-book-form-card">
+    <%= render "form",
+        child: @child,
+        child_book: @child_book,
+        books: @books,
+        school_years: @school_years %>
+  </div>
+
+  <div class="back-link">
+    <%= link_to child_child_books_path(@child) do %>
+      <i class="fa-solid fa-arrow-left"></i>
+      Retour à la bibliothèque
+    <% end %>
+  </div>
+
+</div>

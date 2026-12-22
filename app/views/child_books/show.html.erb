@@ -1,0 +1,122 @@
+<div class="child-book-show-page">
+
+  <div class="child-book-show-header">
+    <span class="child-book-eyebrow">BIBLIOTHÈQUE PERSONNELLE</span>
+    <h1>Une lecture à découvrir 📚</h1>
+    <p>
+      Le parcours de lecteur de
+      <strong><%= @child.full_name %></strong>
+    </p>
+  </div>
+
+  <div class="child-book-show-card">
+
+    <!-- Actions Modifier et Supprimer -->
+    <div class="child-book-card-actions">
+
+      <%= link_to edit_child_child_book_path(@child, @child_book),
+          class: "btn edit-icon",
+          title: "Modifier cette lecture" do %>
+        <i class="fa-regular fa-pen-to-square"></i>
+      <% end %>
+
+      <%= button_to child_child_book_path(@child, @child_book),
+          method: :delete,
+          class: "btn delete-icon",
+          title: "Supprimer cette lecture",
+          form: {
+            data: {
+              turbo_confirm: "Es-tu sûr de vouloir supprimer cette lecture ?"
+            }
+          } do %>
+        <i class="fa-solid fa-trash"></i>
+      <% end %>
+
+    </div>
+
+    <!-- Couverture du livre -->
+    <div class="child-book-show-cover">
+      <i class="fa-solid fa-book-open"></i>
+    </div>
+
+    <!-- Informations du livre -->
+    <div class="child-book-show-content">
+
+      <span class="child-book-show-label">FICHE DE LECTURE</span>
+
+      <h2><%= @child_book.book.title %></h2>
+
+      <% if @child_book.book.author.present? %>
+        <p>
+          <strong>Auteur :</strong>
+          <%= @child_book.book.author %>
+        </p>
+      <% end %>
+
+      <% if @child_book.book.publisher.present? %>
+        <p>
+          <strong>Maison d'édition :</strong>
+          <%= @child_book.book.publisher %>
+        </p>
+      <% end %>
+
+      <div class="child-book-show-divider"></div>
+
+      <p>
+        <strong>Année scolaire :</strong>
+        <%= @child_book.school_year&.name || "Non renseignée" %>
+      </p>
+
+      <% status_labels = {
+        "to_read" => "À lire",
+        "in_progress" => "En cours",
+        "completed" => "Terminé"
+      } %>
+
+      <% status = @child_book.status.presence || "completed" %>
+
+      <p>
+        <strong>Statut :</strong>
+        <span class="child-book-status status- <%= status %>">
+          <%= status_labels.fetch(status, status.humanize) %>
+        </span>
+      </p>
+
+      <% if @child_book.started_on.present? %>
+        <p>
+          <strong>Commencé le :</strong>
+          <%= l(@child_book.started_on) %>
+        </p>
+      <% end %>
+
+      <% if @child_book.finished_on.present? %>
+        <p>
+          <strong>Terminé le :</strong>
+          <%= l(@child_book.finished_on) %>
+        </p>
+      <% end %>
+
+      <!-- Commentaire de l'enfant -->
+      <div class="child-book-show-comment">
+
+        <% if @child_book.comment.present? %>
+          <h3>💬 Ce qu'en pense l'enfant</h3>
+          <p><%= simple_format(@child_book.comment) %></p>
+        <% else %>
+          <h3>💬 Commentaire de l'enfant</h3>
+          <p>Aucun commentaire pour le moment.</p>
+        <% end %>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Retour à la bibliothèque -->
+  <div class="child-book-show-actions">
+    <%= link_to "← Retour à la bibliothèque",
+        child_child_books_path(@child),
+        class: "child-book-back-button" %>
+  </div>
+
+</div>

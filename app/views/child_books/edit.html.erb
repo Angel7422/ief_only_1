@@ -1,0 +1,28 @@
+
+<div class="child-book-new-page">
+
+  <div class="child-book-new-header">
+    <span class="child-book-eyebrow">BIBLIOTHÈQUE PERSONNELLE</span>
+
+    <h1>Modifier une lecture ✏️</h1>
+
+    <p>
+      Modifie les informations du livre lu par
+      <strong><%= @child.full_name %></strong>.
+    </p>
+  </div>
+
+  <div class="child-book-form-card">
+    <%= render "form",
+        child: @child,
+        child_book: @child_book %>
+  </div>
+
+  <div class="child-book-new-back">
+    <%= link_to child_child_book_path(@child, @child_book) do %>
+      <i class="fa-solid fa-arrow-left"></i>
+      Retour à la fiche du livre
+    <% end %>
+  </div>
+
+</div>

@@ -30,6 +30,7 @@ Rails.application.routes.draw do
   resources :children, id: /\d+/ do
     resources :child_subjects, only: [ :show ]
     resources :activities
+    resources :child_books
     resources :learning_progresses do
       collection do
         get :objectives

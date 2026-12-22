@@ -1,0 +1,265 @@
+
+// ========================================
+// BIBLIOTHÈQUE DE L'ENFANT
+// ========================================
+
+.child-books-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  color: #1B2F50;
+}
+
+// En-tête
+
+.child-books-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  padding: 2.5rem;
+  margin-bottom: 2rem;
+  border-radius: 1.5rem;
+  background: #FFC928;
+
+  h1 {
+    margin-bottom: .7rem;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 800;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.6;
+    color: #40516D;
+  }
+}
+
+.child-books-eyebrow {
+  display: block;
+  margin-bottom: .6rem;
+  color: #52617A;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+// Bouton ajouter
+
+.child-books-add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  padding: .85rem 1.2rem;
+  border-radius: .8rem;
+  background: #1B2F50;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .2s ease;
+
+  &:hover {
+    background: #304B75;
+    color: #fff;
+  }
+}
+
+// Résumé
+
+.child-books-summary {
+  margin-bottom: 1.5rem;
+  color: #52617A;
+  font-size: .9rem;
+
+  > div {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+  }
+
+  .summary-number {
+    color: #1B2F50;
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+}
+
+// Grille
+
+.child-books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.3rem;
+}
+
+// Cartes livres
+
+.child-book-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 280px;
+  padding: 1.5rem;
+  border-radius: 1.2rem;
+  color: #1B2F50;
+  text-decoration: none;
+  transition: box-shadow .2s ease;
+
+  &:nth-child(4n + 1) {
+    background: #FFC928;
+  }
+
+  &:nth-child(4n + 2) {
+    background: #F7DCE5;
+  }
+
+  &:nth-child(4n + 3) {
+    background: #DCE5F8;
+  }
+
+  &:nth-child(4n + 4) {
+    background: #EAE6D8;
+  }
+
+  &:hover {
+    color: #1B2F50;
+    box-shadow: 0 8px 20px rgba(27, 47, 80, .1);
+  }
+}
+
+.child-book-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 1.2rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, .55);
+  font-size: 1.5rem;
+}
+
+.child-book-content {
+  flex: 1;
+  min-width: 0;
+
+  h2 {
+    margin: .8rem 0 .4rem;
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+  }
+}
+
+.child-book-year {
+  color: #40516D;
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.child-book-author,
+.child-book-date {
+  margin: .3rem 0;
+  color: #52617A;
+  font-size: .85rem;
+}
+
+.child-book-status {
+  display: inline-block;
+  margin-top: .8rem;
+  padding: .4rem .75rem;
+  border-radius: 2rem;
+  background: rgba(255, 255, 255, .65);
+  color: #1B2F50;
+  font-size: .75rem;
+  font-weight: 800;
+}
+
+.child-book-arrow {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+  color: #1B2F50;
+  opacity: .7;
+  font-size: .9rem;
+}
+
+// Bibliothèque vide
+
+.child-books-empty {
+  padding: 3rem 2rem;
+  text-align: center;
+  border-radius: 1.5rem;
+  background: #F7DCE5;
+
+  .empty-book-icon {
+    margin-bottom: 1rem;
+    font-size: 2.8rem;
+  }
+
+  h2 {
+    margin-bottom: .7rem;
+    font-size: 1.4rem;
+    font-weight: 800;
+  }
+
+  p {
+    max-width: 550px;
+    margin: 0 auto 1.5rem;
+    color: #52617A;
+    line-height: 1.7;
+  }
+}
+
+// Retour
+
+.child-books-back {
+  margin-top: 2rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    color: #1B2F50;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Responsive
+
+@media (max-width: 700px) {
+  .child-books-page {
+    padding: 1rem;
+  }
+
+  .child-books-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.7rem;
+  }
+
+  .child-books-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .8rem;
+  }
+
+  .child-book-card {
+    min-height: 260px;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 450px) {
+  .child-books-grid {
+    grid-template-columns: 1fr;
+  }
+}

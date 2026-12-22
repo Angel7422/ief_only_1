@@ -12,6 +12,9 @@ class Child < ApplicationRecord
 
   has_many :reports, dependent: :destroy
 
-  validates :full_name, :birth_date, :cycle, presence: true
+  has_many :child_books, dependent: :destroy
 
+  has_many :books, through: :child_books
+
+  validates :full_name, :birth_date, :cycle, presence: true
 end

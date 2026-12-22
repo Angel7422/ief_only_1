@@ -1,0 +1,125 @@
+
+<div class="child-books-page">
+
+  <!-- En-tête -->
+  <div class="child-books-header">
+    <div>
+      <span class="child-books-eyebrow">BIBLIOTHÈQUE PERSONNELLE</span>
+
+      <h1>Mes lectures 📚</h1>
+
+      <p>
+        Retrouve les livres lus par
+        <strong><%= @child.full_name %></strong>
+        et suis son parcours de lecteur.
+      </p>
+    </div>
+
+    <div class="child-books-header-actions">
+      <%= link_to new_child_child_book_path(@child),
+          class: "child-books-add-button" do %>
+        <i class="fa-solid fa-plus"></i>
+        Ajouter un livre lu
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Bibliothèque -->
+  <% if @child_books.any? %>
+
+    <div class="child-books-summary">
+      <div>
+        <span class="summary-number"><%= @child_books.size %></span>
+        <span class="summary-label">
+          livre<%= @child_books.size > 1 ? "s" : "" %> enregistré<%= @child_books.size > 1 ? "s" : "" %>
+        </span>
+      </div>
+    </div>
+
+    <div class="child-books-grid">
+
+      <% @child_books.each_with_index do |child_book, index| %>
+
+        <%= link_to child_child_book_path(@child, child_book),
+            class: "child-book-card child-book-card-#{index % 4}" do %>
+
+          <div class="child-book-cover">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+
+          <div class="child-book-content">
+
+            <span class="child-book-year">
+              <i class="fa-solid fa-calendar-days"></i>
+              <%= child_book.school_year.name %>
+            </span>
+
+            <h2><%= child_book.book.title %></h2>
+
+            <% if child_book.book.author.present? %>
+              <p class="child-book-author">
+                <%= child_book.book.author %>
+              </p>
+            <% end %>
+
+            <% if child_book.finished_on.present? %>
+              <p class="child-book-date">
+                Terminé le <%= l(child_book.finished_on) %>
+              </p>
+            <% end %>
+
+            <% status_labels = {
+              "to_read" => "À lire",
+              "in_progress" => "En cours",
+              "completed" => "Terminé"
+            } %>
+
+            <!-- <span class="child-book-status status- <%#= child_book.status %>"> -->
+              <%#= status_labels.fetch(child_book.status) %>
+            <!-- </span> -->
+
+          </div>
+
+          <div class="child-book-arrow">
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+
+        <% end %>
+
+      <% end %>
+
+    </div>
+
+  <% else %>
+
+    <!-- Bibliothèque vide -->
+    <div class="child-books-empty">
+      <div class="empty-book-icon">
+        <i class="fa-solid fa-book-open"></i>
+      </div>
+
+      <h2>La bibliothèque est encore vide !</h2>
+
+      <p>
+        Commence à enregistrer les livres lus par
+        <%= @child.full_name %> pour garder une trace de ses découvertes.
+      </p>
+
+      <%= link_to new_child_child_book_path(@child),
+          class: "child-books-add-button" do %>
+        <i class="fa-solid fa-plus"></i>
+        Ajouter son premier livre
+      <% end %>
+    </div>
+
+  <% end %>
+
+  <!-- Retour -->
+  <div class="child-books-back">
+    <%= link_to child_path(@child) do %>
+      <i class="fa-solid fa-arrow-left"></i>
+      Retour à la fiche de l'enfant
+    <% end %>
+  </div>
+
+</div>

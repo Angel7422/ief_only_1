@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_194321) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_19_192825) do
   create_table "activities", force: :cascade do |t|
     t.integer "child_id", null: false
     t.string "title"
@@ -31,6 +31,31 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_194321) do
     t.index ["activity_id", "learning_objective_id"], name: "index_activity_objectives_unique", unique: true
     t.index ["activity_id"], name: "index_activity_objectives_on_activity_id"
     t.index ["learning_objective_id"], name: "index_activity_objectives_on_learning_objective_id"
+  end
+
+  create_table "books", force: :cascade do |t|
+    t.string "title"
+    t.string "author"
+    t.string "publisher"
+    t.string "isbn"
+    t.integer "pages"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "child_books", force: :cascade do |t|
+    t.integer "child_id", null: false
+    t.integer "book_id", null: false
+    t.integer "school_year_id", null: false
+    t.date "started_on"
+    t.date "finished_on"
+    t.string "status"
+    t.text "comment"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["book_id"], name: "index_child_books_on_book_id"
+    t.index ["child_id"], name: "index_child_books_on_child_id"
+    t.index ["school_year_id"], name: "index_child_books_on_school_year_id"
   end
 
   create_table "child_school_years", force: :cascade do |t|
@@ -208,6 +233,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_194321) do
   add_foreign_key "activities", "children"
   add_foreign_key "activity_objectives", "activities"
   add_foreign_key "activity_objectives", "learning_objectives"
+  add_foreign_key "child_books", "books"
+  add_foreign_key "child_books", "children"
+  add_foreign_key "child_books", "school_years"
   add_foreign_key "child_school_years", "children"
   add_foreign_key "child_school_years", "grade_levels"
   add_foreign_key "child_school_years", "school_years"
