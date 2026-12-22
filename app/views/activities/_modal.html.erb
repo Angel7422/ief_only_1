@@ -1,4 +1,3 @@
-
 <%= turbo_frame_tag "activity_modal" do %>
   <div class="modal fade activity-modal"
        tabindex="-1"
@@ -9,15 +8,23 @@
       <div class="modal-content activity-modal-content">
 
         <div class="modal-header activity-modal-header">
-          <h5 class="modal-title">
-            <%= activity.title.presence || "Nouvelle activité" %>
-          </h5>
+
+          <div>
+            <span class="activity-modal-eyebrow">
+              MON ESPACE ACTIVITÉS
+            </span>
+
+            <h5 class="modal-title">
+              <%= activity.title.presence || "Nouvelle activité" %>
+            </h5>
+          </div>
 
           <button type="button"
                   class="btn-close"
                   data-bs-dismiss="modal"
                   aria-label="Fermer">
           </button>
+
         </div>
 
         <div class="modal-body activity-modal-body">

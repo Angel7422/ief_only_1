@@ -1,3 +1,17 @@
+// ==================================
+// BASE GÉNÉRALE
+// ==================================
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
@@ -6,15 +20,10 @@ body {
   color: $color-text;
 }
 
-// Contenu principal
-.main-content {
-  margin: 0 auto;
-  width: 90%;
-  padding: 2rem 0;
-  background-color: $color-background;
-}
+// ==================================
+// CONTAINERS
+// ==================================
 
-// Container général
 .container {
   width: 100%;
   max-width: 1200px;
@@ -23,7 +32,6 @@ body {
   padding-right: 1.5rem;
 }
 
-// Container des pages
 .page-container {
   width: 100%;
   max-width: 1100px;
@@ -31,16 +39,27 @@ body {
   padding: 1.5rem;
 }
 
-// Responsive
-@media (max-width: 768px) {
-  .main-content {
-    padding: 1.5rem 0;
-  }
-
-  .container,
-  .page-container,
-  .content-container {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
+.content-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
 }
+
+// ==================================
+// IMAGES ET ÉLÉMENTS MÉDIAS
+// ==================================
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+
+

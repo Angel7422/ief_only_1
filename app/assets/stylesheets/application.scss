@@ -2,7 +2,7 @@
 
 @import "bootstrap";
 @import "font-awesome";
-@import "base/variables";
+@import "base/colors";
 @import "base/global"; 
 @import "base/fonts";
 
@@ -13,6 +13,7 @@
 @import "components/cards";
 @import "components/buttons";
 @import "components/forms";
+@import "components/modal";
 @import "components/back_link";
 
 @import "pages/dashboard";

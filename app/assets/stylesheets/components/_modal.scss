@@ -1,0 +1,147 @@
+.activity-modal {
+
+  .modal-dialog {
+    max-width: 650px;
+    margin: 1.5rem auto;
+  }
+
+  .activity-modal-content {
+    border: none;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #FAF9F6;
+    box-shadow: 0 15px 50px rgba(27, 47, 80, .18);
+  }
+
+  // EN-TÊTE
+  .activity-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1.6rem 1.8rem;
+    background: #FFC928;
+    border: none;
+
+    .activity-modal-eyebrow {
+      display: block;
+      margin-bottom: .4rem;
+      color: #1B2F50;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      opacity: .7;
+    }
+
+    .modal-title {
+      margin: 0;
+      color: #1B2F50;
+      font-size: 1.4rem;
+      font-weight: 750;
+    }
+
+    .btn-close {
+      margin: 0;
+      padding: .5rem;
+      opacity: .7;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+
+  // CORPS DE LA MODAL
+  .activity-modal-body {
+    padding: 1.8rem;
+  }
+
+  // CHAMPS DU FORMULAIRE
+  .activity-modal-body {
+
+    label {
+      display: block;
+      margin-bottom: .5rem;
+      color: #1B2F50;
+      font-size: .9rem;
+      font-weight: 600;
+    }
+
+    .form-control,
+    .form-select {
+      min-height: 46px;
+      padding: .7rem .9rem;
+      border: 1px solid #EAE6D8;
+      border-radius: 10px;
+      background-color: white;
+      color: #1B2F50;
+      box-shadow: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+
+      &:focus {
+        border-color: #1B2F50;
+        box-shadow: 0 0 0 3px rgba(27, 47, 80, .08);
+      }
+    }
+
+    textarea.form-control {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .mb-3,
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+  }
+
+  // BOUTONS
+  .activity-modal-body {
+
+    input[type="submit"],
+    button[type="submit"] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: .8rem 1.5rem;
+      border: none;
+      border-radius: 50px;
+      background: #1B2F50;
+      color: white;
+      font-weight: 600;
+      transition: all .25s ease;
+
+      &:hover {
+        background: #52617A;
+        transform: translateY(-2px);
+      }
+    }
+  }
+}
+
+// ARRIÈRE-PLAN
+.modal-backdrop.show {
+  opacity: .45;
+}
+
+// RESPONSIVE
+@media (max-width: 576px) {
+  .activity-modal {
+
+    .modal-dialog {
+      margin: .7rem;
+    }
+
+    .activity-modal-header {
+      padding: 1.3rem;
+    }
+
+    .activity-modal-body {
+      padding: 1.2rem;
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+    }
+  }
+}

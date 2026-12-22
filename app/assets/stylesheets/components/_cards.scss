@@ -1,4 +1,3 @@
-
 .children-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -6,6 +5,7 @@
 }
 
 .child-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -14,34 +14,34 @@
   margin: 1.5rem;
 
   border: none;
-  border-radius: 1.25rem;
+  border-radius: $radius-card;
   text-align: center;
   text-decoration: none;
-  color: #1B2F50;
+  color: $color-navy;
 
-  transition: transform .25s ease, box-shadow .25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 
-  // Palette vive du carrousel
+  // Palette de référence du carrousel
   &:nth-child(4n + 1) {
-    background-color: #FFC928;
+    background-color: $color-yellow;
   }
 
   &:nth-child(4n + 2) {
-    background-color: #F7DCE5;
+    background-color: $color-pink;
   }
 
   &:nth-child(4n + 3) {
-    background-color: #DCE5F8;
+    background-color: $color-blue-light;
   }
 
   &:nth-child(4n + 4) {
-    background-color: #EAE6D8;
+    background-color: $color-beige;
   }
 
   &:hover {
     transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(27, 47, 80, .12);
-    color: #1B2F50;
+    box-shadow: $shadow-card-hover;
+    color: $color-navy;
   }
 
   .icon-card-actions {
@@ -61,24 +61,24 @@
     display: grid;
     place-items: center;
 
-    background-color: rgba(255, 255, 255, .45);
+    background-color: rgba($color-white, 0.45);
     border-radius: 50%;
 
-    color: #1B2F50;
+    color: $color-navy;
     font-size: 1.5rem;
   }
 
   h3 {
-    margin-bottom: .5rem;
+    margin-bottom: 0.5rem;
     font-size: 1.15rem;
     font-weight: 700;
-    color: #1B2F50;
+    color: $color-navy;
   }
 
   p {
     margin: 0;
-    color: #1B2F50;
-    font-size: .9rem;
+    color: $color-navy;
+    font-size: 0.9rem;
   }
 }
 

@@ -1,14 +1,15 @@
-
 .subjects-page {
   padding-top: 2rem;
   padding-bottom: 3rem;
 }
 
+// Introduction
 .subjects-intro {
-  color: #85827A;
   margin-bottom: 2rem;
+  color: $color-text-secondary;
 }
 
+// Carrousel des matières
 .subjects-carousel {
   display: flex;
   gap: 1.25rem;
@@ -16,62 +17,75 @@
   padding: 1rem 0 1.5rem;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
-  scrollbar-color: #244FA8 #F0EDE5;
+  scrollbar-color: $color-primary $color-beige-light;
 
+  // Cartes
   .subject-slide {
-    flex: 0 0 280px;
-    min-height: 260px;
-    padding: 1.5rem;
-    border-radius: 1.25rem;
     display: flex;
+    flex: 0 0 280px;
     flex-direction: column;
     justify-content: space-between;
+    min-height: 260px;
+    padding: 1.5rem;
+    border-radius: $radius-card;
+    color: $color-text;
     text-decoration: none;
-    color: #1B2F50;
     scroll-snap-align: start;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
 
     &:hover {
+      color: $color-text;
       transform: translateY(-6px);
-      box-shadow: 0 12px 25px rgba(27, 47, 80, 0.13);
-      color: #1B2F50;
+      box-shadow: $shadow-card-hover;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $color-primary;
+      outline-offset: 3px;
     }
   }
 
+  // Couleurs alternées
   .subject-slide-0 {
-    background: #FFC928;
+    background-color: $color-yellow;
   }
 
   .subject-slide-1 {
-    background: #F7DCE5;
+    background-color: $color-pink;
   }
 
   .subject-slide-2 {
-    background: #DCE5F8;
+    background-color: $color-blue-light;
   }
 
   .subject-slide-3 {
-    background: #EAE6D8;
+    background-color: $color-beige;
   }
 
+  // Numéro de la matière
   .subject-number {
     font-size: 0.85rem;
     font-weight: 800;
     opacity: 0.65;
   }
 
-  .subject-slide-content h2 {
-    font-size: 1.45rem;
-    font-weight: 800;
-    margin-bottom: 0.75rem;
+  // Contenu
+  .subject-slide-content {
+    h2 {
+      margin-bottom: 0.75rem;
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
   }
 
-  .subject-slide-content p {
-    font-size: 0.9rem;
-    line-height: 1.5;
-    margin: 0;
-  }
-
+  // Pied de carte
   .subject-slide-footer {
     display: flex;
     align-items: center;
@@ -83,9 +97,12 @@
   }
 }
 
+// Adaptation mobile
 @media (max-width: 576px) {
-  .subjects-carousel .subject-slide {
-    flex-basis: 245px;
-    min-height: 230px;
+  .subjects-carousel {
+    .subject-slide {
+      flex-basis: 245px;
+      min-height: 230px;
+    }
   }
 }

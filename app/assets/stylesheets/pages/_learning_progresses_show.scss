@@ -1,74 +1,79 @@
-
 .learning-progress-show {
   width: 100%;
   max-width: 1050px;
   margin: 2rem auto;
   padding: 0 1.5rem;
-  color: #1B2F50;
+  color: $color-text;
 
+  // En-tête
   .learning-progress-show-header {
     margin-bottom: 2rem;
 
     h1 {
       margin: 1.5rem 0 0.4rem;
+      color: $color-text;
       font-size: 2rem;
       font-weight: 750;
-      color: #1B2F50;
     }
 
     p {
       margin: 0;
-      color: #53647E;
+      color: $color-text-secondary;
     }
   }
 
+  // Lien de retour
   .learning-progress-back-link {
     display: inline-flex;
     align-items: center;
     padding: 0.65rem 1rem;
-    border-radius: 0.75rem;
-    background-color: #DCE5F8;
-    color: #1B2F50;
+    border-radius: $radius-button;
+    background-color: $color-blue-light;
+    color: $color-primary;
     font-weight: 600;
     text-decoration: none;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s ease;
 
     &:hover {
-      background-color: #1B2F50;
-      color: #FFFCF5;
+      background-color: $color-primary;
+      color: $color-white;
       transform: translateX(-3px);
     }
   }
 
+  // Carte principale
   .learning-progress-detail-card {
     padding: 2.5rem;
-    border-radius: 1.5rem;
-    background-color: #F7DCE5;
-    box-shadow: 0 8px 25px rgba(27, 47, 80, 0.08);
+    border-radius: $radius-modal;
+    background-color: $color-pink;
+    box-shadow: $shadow-card;
   }
 
+  // En-tête de la progression
   .learning-progress-detail-header {
     display: flex;
     align-items: center;
     gap: 1.2rem;
     padding: 1.5rem;
     margin-bottom: 2rem;
-    border-radius: 1.1rem;
-    background-color: #FFC928;
+    border-radius: $radius-card;
+    background-color: $color-yellow;
 
     h2 {
       margin: 0.3rem 0 0;
+      color: $color-text;
       font-size: 1.35rem;
       font-weight: 700;
-      color: #1B2F50;
     }
   }
 
   .learning-progress-detail-icon {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
     width: 55px;
     height: 55px;
     border-radius: 50%;
@@ -77,13 +82,14 @@
   }
 
   .learning-progress-eyebrow {
+    color: $color-text-secondary;
     font-size: 0.8rem;
     font-weight: 700;
-    text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #53647E;
+    text-transform: uppercase;
   }
 
+  // Informations de la progression
   .learning-progress-info-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -93,59 +99,62 @@
   .learning-progress-info-item {
     min-width: 0;
     padding: 1.3rem;
-    border-radius: 1rem;
-    background-color: #FFFCF5;
+    border-radius: $radius-card;
+    background-color: $color-white;
 
     p {
       margin: 0.4rem 0 0;
+      color: $color-text;
       font-weight: 600;
       overflow-wrap: anywhere;
-      color: #1B2F50;
     }
   }
 
   .learning-progress-info-label {
     display: block;
+    color: $color-text-secondary;
     font-size: 0.85rem;
     font-weight: 600;
-    color: #66758C;
   }
 
   .learning-progress-status {
     display: inline-block;
     padding: 0.35rem 0.75rem;
-    border-radius: 2rem;
-    background-color: #DCE5F8;
+    border-radius: $radius-pill;
+    background-color: $color-blue-light;
+    color: $color-navy;
   }
 
+  // Commentaire
   .learning-progress-comment {
     margin-top: 1.5rem;
     padding: 1.5rem;
-    border-radius: 1rem;
-    background-color: #EAE6D8;
+    border-radius: $radius-card;
+    background-color: $color-beige;
 
     h3 {
       display: flex;
       align-items: center;
       gap: 0.6rem;
       margin-bottom: 1rem;
+      color: $color-text;
       font-size: 1.1rem;
       font-weight: 700;
-      color: #1B2F50;
     }
 
     p {
       margin-bottom: 0;
+      color: $color-text;
       line-height: 1.7;
       overflow-wrap: anywhere;
-      color: #1B2F50;
     }
   }
 
+  // Actions
   .learning-progress-detail-actions {
     display: flex;
-    justify-content: flex-end;
     flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 1rem;
     margin-top: 2rem;
   }
@@ -159,34 +168,38 @@
     min-height: 45px;
     padding: 0.7rem 1.3rem;
     border: none;
-    border-radius: 0.75rem;
+    border-radius: $radius-button;
     font-weight: 600;
     text-decoration: none;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s ease;
   }
 
   .learning-progress-edit-button {
-    background-color: #1B2F50;
-    color: #FFFCF5;
+    background-color: $color-primary;
+    color: $color-white;
 
     &:hover {
-      background-color: #294873;
-      color: #FFFCF5;
+      background-color: $color-text-secondary;
+      color: $color-white;
       transform: translateY(-2px);
     }
   }
 
   .learning-progress-delete-button {
-    background-color: #F2B8BE;
-    color: #7D2635;
+    background-color: $color-pink-light;
+    color: $color-danger;
 
     &:hover {
-      background-color: #E99AA4;
+      background-color: $color-danger;
+      color: $color-white;
       transform: translateY(-2px);
     }
   }
 }
 
+// Adaptation mobile
 @media (max-width: 650px) {
   .learning-progress-show {
     padding: 0 1rem;

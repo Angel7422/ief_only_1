@@ -1,22 +1,22 @@
-
 .child-book-show-page {
   max-width: 1000px;
   margin: 0 auto;
   padding: 40px 20px;
-  color: #1B2F50;
+  color: $color-navy;
 }
 
 // HEADER
 .child-book-show-header {
-  background: #FFC928;
+  background: $color-yellow;
   padding: 30px;
-  border-radius: 24px;
+  border-radius: $radius-card;
   margin-bottom: 30px;
 
   h1 {
     font-size: 2rem;
     margin: 10px 0;
     font-weight: 700;
+    color: $color-navy;
   }
 
   p {
@@ -28,6 +28,7 @@
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 1px;
+  color: $color-text-secondary;
 }
 
 // CARTE DU LIVRE
@@ -36,10 +37,10 @@
   display: grid;
   grid-template-columns: 220px 1fr;
   gap: 30px;
-  background: #F7DCE5;
-  border-radius: 24px;
+  background: $color-pink;
+  border-radius: $radius-card;
   padding: 70px 30px 30px;
-  box-shadow: 0 8px 25px rgba(27, 47, 80, 0.06);
+  box-shadow: $shadow-card;
 }
 
 // ICÔNES MODIFIER / SUPPRIMER
@@ -51,31 +52,9 @@
   gap: 10px;
   z-index: 2;
 
-  // .edit-icon,
-  // .delete-icon {
-  //   width: 40px;
-  //   height: 40px;
-  //   display: flex;
-  //   align-items: center;
-  //   justify-content: center;
-  //   border-radius: 10px;
-  //   border: none;
-  //   background: white;
-  //   color: #1B2F50;
-  //   padding: 0;
-  //   cursor: pointer;
-  //   text-decoration: none;
-  //   font-size: 1rem;
-
-  //   &:hover {
-  //     background: #DCE5F8;
-  //     color: #1B2F50;
-  //   }
-  // }
-
   .delete-icon:hover {
-    background: #F7DCE5;
-    color: #c0392b;
+    background: $color-pink-light;
+    color: $color-danger;
   }
 }
 
@@ -87,15 +66,15 @@
 // COUVERTURE
 .child-book-show-cover {
   min-height: 280px;
-  border-radius: 16px;
-  background: #DCE5F8;
+  border-radius: $radius-input;
+  background: $color-blue-light;
   display: flex;
   align-items: center;
   justify-content: center;
 
   i {
     font-size: 5rem;
-    color: #1B2F50;
+    color: $color-navy;
   }
 }
 
@@ -105,6 +84,7 @@
     font-size: 2rem;
     margin: 10px 0 20px;
     font-weight: 700;
+    color: $color-navy;
   }
 
   p {
@@ -120,12 +100,13 @@
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 1px;
+  color: $color-text-secondary;
 }
 
 // SÉPARATEUR
 .child-book-show-divider {
   height: 1px;
-  background: rgba(27, 47, 80, 0.2);
+  background: rgba($color-navy, 0.2);
   margin: 20px 0;
 }
 
@@ -133,37 +114,38 @@
 .child-book-status {
   display: inline-block;
   padding: 5px 12px;
-  border-radius: 20px;
+  border-radius: $radius-pill;
   font-size: 0.85rem;
   font-weight: 600;
 }
 
 .status-to_read {
-  background: #EAE6D8;
-  color: #1B2F50;
+  background: $color-beige;
+  color: $color-navy;
 }
 
 .status-in_progress {
-  background: #DCE5F8;
-  color: #1B2F50;
+  background: $color-blue-light;
+  color: $color-navy;
 }
 
 .status-completed {
-  background: #FFC928;
-  color: #1B2F50;
+  background: $color-yellow;
+  color: $color-navy;
 }
 
 // COMMENTAIRE
 .child-book-show-comment {
-  background: white;
+  background: $color-white;
   padding: 20px;
-  border-radius: 16px;
+  border-radius: $radius-card;
   margin-top: 25px;
 
   h3 {
     font-size: 1.1rem;
     margin-bottom: 12px;
     font-weight: 700;
+    color: $color-navy;
   }
 
   p {
@@ -182,16 +164,16 @@
 .child-book-back-button {
   display: inline-block;
   padding: 12px 20px;
-  border-radius: 12px;
-  background: #EAE6D8;
-  color: #1B2F50;
+  border-radius: $radius-button;
+  background: $color-beige;
+  color: $color-navy;
   text-decoration: none;
   font-weight: 600;
   transition: background 0.2s ease;
 
   &:hover {
-    background: #DCE5F8;
-    color: #1B2F50;
+    background: $color-blue-light;
+    color: $color-navy;
   }
 }
 

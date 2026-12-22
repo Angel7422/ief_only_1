@@ -1,4 +1,3 @@
-
 .curriculum-search {
   position: relative;
   width: 100%;
@@ -9,7 +8,7 @@
     top: 50%;
     left: 1.2rem;
     transform: translateY(-50%);
-    color: #1B2F50;
+    color: $color-navy;
     font-size: 1.1rem;
     pointer-events: none;
   }
@@ -19,21 +18,23 @@
     min-height: 55px;
     padding: 0.9rem 1rem 0.9rem 3.2rem;
     border: 2px solid transparent;
-    border-radius: 1rem;
-    background-color: #F7DCE5;
-    color: #1B2F50;
+    border-radius: $radius-input;
+    background-color: $color-pink;
+    color: $color-text;
     font-size: 1rem;
-    box-shadow: 0 4px 12px rgba(27, 47, 80, 0.06);
-    transition: all 0.2s ease;
+    box-shadow: $shadow-card;
+    transition: border-color 0.2s ease,
+                background-color 0.2s ease,
+                box-shadow 0.2s ease;
 
     &::placeholder {
-      color: #66758C;
+      color: $color-text-secondary;
     }
 
     &:focus {
       outline: none;
-      border-color: #1B2F50;
-      background-color: #FFFCF5;
+      border-color: $color-primary;
+      background-color: $color-white;
       box-shadow: 0 0 0 3px rgba(27, 47, 80, 0.08);
     }
   }
@@ -41,15 +42,15 @@
 
 .curriculum-search-count {
   margin-bottom: 1.5rem;
-  color: #66758C;
+  color: $color-text-secondary;
   font-size: 0.9rem;
 }
 
 .curriculum-search-empty {
   padding: 2rem;
-  border-radius: 1rem;
-  background-color: #EAE6D8;
-  color: #1B2F50;
+  border-radius: $radius-card;
+  background-color: $color-beige;
+  color: $color-text;
   text-align: center;
   font-weight: 600;
 }
@@ -57,17 +58,18 @@
 .curriculum-domain-card {
   overflow: hidden;
   border: none;
-  border-radius: 1.25rem;
-  background-color: #FFFCF5;
-  box-shadow: 0 5px 18px rgba(27, 47, 80, 0.07);
+  border-radius: $radius-card;
+  background-color: $color-surface;
+  box-shadow: $shadow-card;
 
   .card-header {
     padding: 1.2rem 1.5rem;
     border: none;
-    background-color: #DCE5F8;
-    color: #1B2F50;
+    background-color: $color-blue-light;
+    color: $color-text;
 
     h2 {
+      margin-bottom: 0;
       font-weight: 700;
     }
   }
@@ -79,20 +81,20 @@
 
 .curriculum-objective-item {
   padding: 1rem;
-  border-radius: 0.9rem;
+  border-radius: $radius-input;
   transition: background-color 0.2s ease;
 
   &:hover {
-    background-color: #F7DCE5;
+    background-color: $color-pink-light;
   }
 
   h3 {
-    color: #1B2F50;
+    color: $color-text;
     font-weight: 700;
   }
 
   h3 a {
-    color: #1B2F50;
+    color: $color-primary;
     text-decoration: none;
 
     &:hover {
@@ -101,7 +103,7 @@
   }
 
   p {
-    color: #53647E;
+    color: $color-text-secondary;
     line-height: 1.6;
   }
 
@@ -109,13 +111,14 @@
     display: inline-block;
     margin: 0.2rem;
     padding: 0.45rem 0.7rem;
-    border-radius: 2rem;
-    background-color: #EAE6D8 !important;
-    color: #1B2F50 !important;
+    border-radius: $radius-pill;
+    background-color: $color-beige !important;
+    color: $color-text !important;
     font-weight: 600;
   }
 }
 
+// Masquer les éléments filtrés par la recherche
 .curriculum-objective-item[hidden],
 .curriculum-domain-card[hidden],
 .curriculum-search-empty[hidden] {

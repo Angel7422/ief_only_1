@@ -1,6 +1,70 @@
-body {
-li {
-    list-style: none;
-    }
+// ==================================
+// STRUCTURE PRINCIPALE
+// ==================================
+
+.main-content {
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 0;
 }
 
+// ==================================
+// STRUCTURE DES SECTIONS
+// ==================================
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+
+  h1,
+  h2 {
+    margin-bottom: 0;
+  }
+}
+
+// ==================================
+// LISTES GÉNÉRALES
+// ==================================
+
+ul,
+ol {
+  list-style: none;
+  padding-left: 0;
+}
+
+// ==================================
+// LIENS DE RETOUR
+// ==================================
+
+.back-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+}
+
+// ==================================
+// RESPONSIVE
+// ==================================
+
+@media (max-width: 768px) {
+  .main-content {
+    width: 94%;
+    padding: 1.5rem 0;
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    width: 100%;
+    padding: 1rem;
+  }
+}

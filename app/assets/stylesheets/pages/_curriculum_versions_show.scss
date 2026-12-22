@@ -1,7 +1,6 @@
-
 .curriculum-show-page {
   padding: 2rem 0 3rem;
-  color: #1B2F50;
+  color: $color-navy;
 }
 
 .curriculum-header {
@@ -10,11 +9,11 @@
   h1 {
     font-size: 2rem;
     font-weight: 800;
-    color: #1B2F50;
+    color: $color-navy;
   }
 
   p {
-    color: #85827A;
+    color: $color-text-muted;
   }
 }
 
@@ -23,11 +22,12 @@
     font-size: 1.7rem;
     font-weight: 800;
     margin-bottom: .5rem;
+    color: $color-navy;
   }
 }
 
 .subjects-intro {
-  color: #85827A;
+  color: $color-text-muted;
   margin-bottom: 2rem;
 }
 
@@ -39,42 +39,56 @@
 
 .subject-card {
   padding: 1.5rem;
-  border-radius: 1.25rem;
+  border-radius: $radius-card;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 260px;
 
-  color: #1B2F50;
+  color: $color-navy;
   text-decoration: none;
 
   transition: transform .25s ease, box-shadow .25s ease;
 
   &:hover {
-    color: #1B2F50;
+    color: $color-navy;
     text-decoration: none;
     transform: translateY(-5px);
-    box-shadow: 0 12px 25px rgba(27, 47, 80, .12);
+    box-shadow: $shadow-card-hover;
   }
 
   h3 {
     font-size: 1.4rem;
     font-weight: 800;
     margin-bottom: 1rem;
+    color: $color-navy;
   }
 
   .subject-description {
     font-size: .9rem;
     line-height: 1.5;
+    color: $color-text-secondary;
   }
 }
 
+// COULEURS DES CARTES
+.subject-card-0 {
+  background: $card-yellow;
+}
 
-.subject-card-0 { background: #FFC928; }
-.subject-card-1 { background: #F7DCE5; }
-.subject-card-2 { background: #DCE5F8; }
-.subject-card-3 { background: #EAE6D8; }
+.subject-card-1 {
+  background: $card-pink;
+}
 
+.subject-card-2 {
+  background: $card-blue;
+}
+
+.subject-card-3 {
+  background: $card-beige;
+}
+
+// DOMAINES
 .subject-domains {
   margin-top: 1rem;
 
@@ -82,6 +96,7 @@
     font-size: .95rem;
     font-weight: 800;
     margin-bottom: .75rem;
+    color: $color-navy;
   }
 
   ul {
@@ -96,6 +111,7 @@
 
     i {
       margin-right: .4rem;
+      color: $color-text-secondary;
     }
 
     a {
@@ -104,18 +120,20 @@
 
       &:hover {
         text-decoration: underline;
+        color: $color-primary;
       }
     }
   }
 }
 
+// PIED DE CARTE
 .subject-card-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-top: auto;
   padding-top: 1rem;
-  border-top: 1px solid rgba(27, 47, 80, .2);
+  border-top: 1px solid rgba($color-navy, .2);
   font-size: .85rem;
   font-weight: 700;
 
@@ -125,6 +143,7 @@
   }
 }
 
+// ACTIONS DU RÉFÉRENTIEL
 .curriculum-actions {
   display: flex;
   flex-wrap: wrap;
@@ -134,19 +153,21 @@
   a {
     display: inline-flex;
     padding: .65rem 1rem;
-    border-radius: .75rem;
+    border-radius: $radius-button;
     font-weight: 600;
     text-decoration: none;
-    color: #1B2F50;
+    color: $color-navy;
+    background: $color-beige;
     transition: background .2s ease, color .2s ease;
 
     &:hover {
-      background: #1B2F50;
-      color: #FFFCF5;
+      background: $color-navy;
+      color: $color-white;
     }
   }
 }
 
+// RESPONSIVE
 @media (max-width: 576px) {
   .subjects-grid {
     grid-template-columns: 1fr;

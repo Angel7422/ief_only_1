@@ -1,0 +1,90 @@
+// ==========================================
+// COULEURS PRINCIPALES
+// ==========================================
+
+// Bleu marine : couleur principale de l'application
+$color-navy: #1B2F50;
+
+// Jaune : couleur d'accent et d'en-tête
+$color-yellow: #FFC928;
+
+// Rose poudré
+$color-pink: #F7DCE5;
+
+// Bleu clair
+$color-blue-light: #DCE5F8;
+
+// Beige
+$color-beige: #EAE6D8;
+
+
+// ==========================================
+// VARIATIONS DOUCES
+// ==========================================
+
+$color-yellow-light: #F9E5A8;
+$color-pink-light: #F2E0E6;
+$color-blue-soft: #E5EAF5;
+$color-beige-light: #E9E6DC;
+
+
+// ==========================================
+// COULEURS GÉNÉRALES
+// ==========================================
+
+// Fonds
+$color-background: #FAF9F6;
+$color-white: #FFFFFF;
+$color-surface: #FFFFFF;
+
+// Textes
+$color-text: #1B2F50;
+$color-text-secondary: #52617A;
+$color-text-muted: #81766A;
+
+// Couleurs fonctionnelles
+$color-primary: #1B2F50;
+$color-secondary: #FFC928;
+$color-success: #6B9B78;
+$color-danger: #C65B5B;
+$color-warning: #E5AD36;
+$color-border: #EAE6D8;
+
+
+// ==========================================
+// COULEURS DES CARTES
+// ==========================================
+
+$card-yellow: #F9E5A8;
+$card-pink: #F2E0E6;
+$card-blue: #E5EAF5;
+$card-beige: #E9E6DC;
+
+
+// ==========================================
+// COULEURS DES ÉTATS DE PROGRESSION
+// ==========================================
+
+$progress-acquired: #6B9B78;
+$progress-in-progress: #E5AD36;
+$progress-not-acquired: #DCE5F8;
+
+
+// ==========================================
+// FORMES
+// ==========================================
+
+$radius-card: 1.25rem;
+$radius-button: 0.75rem;
+$radius-input: 0.625rem;
+$radius-modal: 1.375rem;
+$radius-pill: 50rem;
+
+
+// ==========================================
+// OMBRES
+// ==========================================
+
+$shadow-card: 0 5px 18px rgba(27, 47, 80, 0.05);
+$shadow-card-hover: 0 10px 24px rgba(27, 47, 80, 0.12);
+$shadow-modal: 0 15px 50px rgba(27, 47, 80, 0.18);

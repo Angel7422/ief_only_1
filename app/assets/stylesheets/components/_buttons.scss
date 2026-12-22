@@ -1,9 +1,18 @@
 
-$button-primary: #139611;
-$button-primary-hover: #506653;
-$button-secondary: #e9eee9;
-$button-text: #34443a;
-$button-danger: #b96c6c;
+// ==========================================
+// VARIABLES DES BOUTONS
+// ==========================================
+
+$button-primary: $color-navy;
+$button-primary-hover: $color-text-secondary;
+$button-secondary: $color-blue-light;
+$button-text: $color-text;
+$button-danger: $color-danger;
+
+
+// ==========================================
+// STYLE DE BASE
+// ==========================================
 
 .btn {
   display: inline-flex;
@@ -12,12 +21,13 @@ $button-danger: #b96c6c;
   gap: 0.5rem;
 
   padding: 0.7rem 1.25rem;
+
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: $radius-button;
 
   font-family: inherit;
   font-size: 0.95rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.01em;
 
   text-decoration: none;
@@ -40,7 +50,7 @@ $button-danger: #b96c6c;
   }
 
   &:focus-visible {
-    outline: 3px solid rgba($button-primary, 0.25);
+    outline: 3px solid rgba($color-navy, 0.2);
     outline-offset: 3px;
   }
 
@@ -52,110 +62,161 @@ $button-danger: #b96c6c;
   }
 }
 
-// Bouton principal
+
+// ==========================================
+// BOUTON PRINCIPAL
+// ==========================================
+
 .btn-primary {
-  // display: inline-block;
-  // padding: 0.7rem 1.2rem;
-  background-color: #3D7182;
-  color: #F8FAFC;
-  border: 1px solid #3D7182;
-  // border-radius: $radius-button;
-  // font-weight: 600;
-  // text-decoration: none;
-  // transition: background-color 0.2s ease;
-  
+  background-color: $color-navy;
+  color: $color-white;
+  border-color: $color-navy;
+
   &:hover {
-    background-color: #26364A;
-    color: #F8FAFC;
-    border-color: #26364A;
+    background-color: $color-text-secondary;
+    color: $color-white;
+    border-color: $color-text-secondary;
   }
 }
 
-// Bouton secondaire
+
+// ==========================================
+// BOUTON SECONDAIRE
+// ==========================================
+
 .btn-secondary {
-  background-color: #26364A;
-  color: #F8FAFC;
-  border: 1px solid #26364A;
+  background-color: $color-blue-light;
+  color: $color-navy;
+  border-color: $color-blue-light;
 
   &:hover {
-    background-color: #3D7182;
-    color: #F8FAFC;
-    border-color: #3D7182;
+    background-color: $color-pink;
+    color: $color-navy;
+    border-color: $color-pink;
   }
 }
 
-  .btn-save {
-    width: 100%;
-    padding: 0.8rem;
-    border: none;
-    border-radius: 0.75rem;
-    background: #A34B31;
-    color: white;
-    font-weight: 600;
-    cursor: pointer;
-  }
 
-// Bouton contour
+// ==========================================
+// BOUTON ENREGISTRER
+// ==========================================
+
+.btn-save {
+  width: 100%;
+  padding: 0.8rem;
+
+  border: none;
+  border-radius: $radius-button;
+
+  background-color: $color-navy;
+  color: $color-white;
+
+  font-weight: 600;
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    background-color: $color-text-secondary;
+    transform: translateY(-2px);
+  }
+}
+
+
+// ==========================================
+// BOUTON CONTOUR
+// ==========================================
+
 .btn-outline-primary {
   background-color: transparent;
-  color: $button-primary;
-  border-color: $button-primary;
+  color: $color-navy;
+  border-color: $color-navy;
 
   &:hover {
-    background-color: $button-primary;
-    color: #fff;
+    background-color: $color-navy;
+    color: $color-white;
   }
 }
 
-// Bouton discret / lien d'action
+
+// ==========================================
+// BOUTON DISCRET
+// ==========================================
+
 .btn-ghost {
   background-color: transparent;
-  color: $button-text;
+  color: $color-text;
   border-color: transparent;
 
   &:hover {
-    background-color: #f0f3f0;
-    color: $button-primary-hover;
+    background-color: $color-beige;
+    color: $color-navy;
   }
 }
 
-// Petite variante
+
+// ==========================================
+// TAILLES DES BOUTONS
+// ==========================================
+
 .btn-sm {
   padding: 0.45rem 0.9rem;
   font-size: 0.85rem;
   border-radius: 8px;
 }
 
-// Grande variante
 .btn-lg {
   padding: 0.85rem 1.6rem;
   font-size: 1rem;
   border-radius: 12px;
 }
 
-  .edit-icon,
-  .delete-icon {
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 10px;
-    border: none;
-    background: white;
-    color: #1B2F50;
-    padding: 0;
-    cursor: pointer;
-    text-decoration: none;
-    font-size: 1rem;
 
-    &:hover {
-      background: #DCE5F8;
-      color: #1B2F50;
-    }
-  }
+// ==========================================
+// BOUTONS MODIFIER / SUPPRIMER
+// ==========================================
 
-  .delete-icon:hover {
-    background: #F7DCE5;
-    color: #c0392b;
+.edit-icon,
+.delete-icon {
+  width: 40px;
+  height: 40px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 1px solid $color-border;
+  border-radius: 10px;
+
+  background-color: $color-white;
+  color: $color-navy;
+
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 1rem;
+
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: $color-blue-light;
+    color: $color-navy;
+    transform: translateY(-2px);
   }
+}
+
+
+// ==========================================
+// BOUTON SUPPRIMER
+// ==========================================
+
+.delete-icon {
+  &:hover {
+    background-color: $color-pink;
+    color: $color-danger;
+    border-color: $color-pink;
+  }
+}

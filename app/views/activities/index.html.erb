@@ -1,14 +1,21 @@
-<div class="page-container">
-  <div class="section-heading">
-    <div>
-      <h1>Calendrier des activités</h1>
-      <p>Retrouve les activités de ton enfant.</p>
+
+<div class="activities-page">
+
+  <div class="activities-header">
+    <div class="activities-header-content">
+      <span class="activities-eyebrow">ESPACE PERSONNEL</span>
+      <h1>Mon calendrier <span>📅</span></h1>
+      <p>
+        Retrouve les activités de ton enfant et organise ses découvertes.
+      </p>
     </div>
 
-    <%= link_to "＋ Ajouter une activité",
-        new_child_activity_path(@child),
-        class: "btn btn-secondary",
-        data: { turbo_frame: "activity_modal" } %>
+    <%= link_to new_child_activity_path(@child),
+        class: "activity-add-button",
+        data: { turbo_frame: "activity_modal" } do %>
+      <i class="fa-solid fa-plus"></i>
+      Ajouter une activité
+    <% end %>
   </div>
 
   <div class="calendar-card">
@@ -30,5 +37,11 @@
 
   <%= turbo_frame_tag "activity_modal" %>
 
-  <%= link_to "← Retour à mes enfants", children_path, class: "back-link" %>
+  <div class="activities-back">
+    <%= link_to child_path(@child) do %>
+      <i class="fa-solid fa-arrow-left"></i>
+      Retour à la fiche de l'enfant
+    <% end %>
+  </div>
+
 </div>

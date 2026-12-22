@@ -1,42 +1,40 @@
-
 .learning-progress-page {
   width: 100%;
   max-width: 1200px;
   margin: 2rem auto;
   padding: 0 1.5rem;
-  color: #1B2F50;
+  color: $color-text;
 
-  // En-tête jaune
+  // En-tête
   .learning-progress-header {
-    padding: 2rem;
     margin-bottom: 1.5rem;
-    border-radius: 1.25rem;
-    background-color: #FFC928;
+    padding: 2rem;
+    border-radius: $radius-card;
+    background-color: $color-yellow;
 
     h1 {
-      margin: 0 0 .5rem;
+      margin: 0 0 0.5rem;
+      color: $color-text;
       font-size: 1.8rem;
       font-weight: 700;
-      color: #1B2F50;
     }
 
     p {
       margin: 0;
-      color: #1B2F50;
+      color: $color-text;
     }
   }
 
-  // Grande carte du formulaire
+  // Carte du formulaire
   .learning-progress-form-card {
     width: 100%;
     padding: 2.5rem;
     border: none;
-    border-radius: 1.5rem;
-    background-color: #F7DCE5;
-    box-shadow: 0 6px 20px rgba(27, 47, 80, .08);
+    border-radius: $radius-modal;
+    background-color: $color-pink;
+    box-shadow: $shadow-card;
   }
 
-  // Formulaire
   .learning-progress-form {
     width: 100%;
   }
@@ -45,9 +43,9 @@
   .learning-progress-fields {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
     gap: 1.75rem 2rem;
     width: 100%;
-    align-items: start;
   }
 
   .learning-progress-field {
@@ -57,10 +55,10 @@
 
     label {
       display: block;
-      margin-bottom: .65rem;
-      color: #1B2F50;
+      margin-bottom: 0.65rem;
+      color: $color-text;
+      font-size: 0.95rem;
       font-weight: 700;
-      font-size: .95rem;
     }
 
     .form-control,
@@ -69,21 +67,22 @@
     textarea,
     input {
       display: block;
+      box-sizing: border-box;
       width: 100%;
       min-width: 0;
-      box-sizing: border-box;
-      padding: .85rem 1rem;
-      border: 1px solid rgba(27, 47, 80, .18);
-      border-radius: .85rem;
-      background-color: #FFFCF5;
-      color: #1B2F50;
-      font-size: .95rem;
-      transition: border-color .2s ease, box-shadow .2s ease;
+      padding: 0.85rem 1rem;
+      border: 1px solid rgba(27, 47, 80, 0.18);
+      border-radius: $radius-input;
+      background-color: $color-white;
+      color: $color-text;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease,
+                  box-shadow 0.2s ease;
 
       &:focus {
-        border-color: #1B2F50;
+        border-color: $color-primary;
         outline: none;
-        box-shadow: 0 0 0 .2rem rgba(27, 47, 80, .12);
+        box-shadow: 0 0 0 0.2rem rgba(27, 47, 80, 0.12);
       }
     }
 
@@ -93,7 +92,7 @@
     }
   }
 
-  // Commentaire sur toute la largeur
+  // Champ sur toute la largeur
   .learning-progress-field.full-width {
     grid-column: 1 / -1;
   }
@@ -105,44 +104,47 @@
     margin-top: 2rem;
 
     .btn {
-      padding: .85rem 1.7rem;
+      padding: 0.85rem 1.7rem;
       border: none;
-      border-radius: .85rem;
-      background-color: #1B2F50;
-      color: #FFFCF5;
+      border-radius: $radius-button;
+      background-color: $color-primary;
+      color: $color-white;
       font-weight: 700;
-      transition: transform .2s ease, background-color .2s ease;
+      transition: transform 0.2s ease,
+                  background-color 0.2s ease;
 
       &:hover {
-        background-color: #304C78;
-        color: #FFFCF5;
+        background-color: $color-text-secondary;
+        color: $color-white;
         transform: translateY(-2px);
       }
     }
   }
 
-  // Erreurs
+  // Messages d'erreur
   .invalid-feedback,
   .error {
-    color: #A52A45;
+    color: $color-danger;
   }
 
-  // Retour
+  // Actions et retour
   .learning-progress-actions {
     margin-top: 1.5rem;
 
     .learning-progress-cancel {
-      color: #1B2F50;
+      color: $color-primary;
       font-weight: 600;
       text-decoration: none;
 
       &:hover {
+        color: $color-text-secondary;
         text-decoration: underline;
       }
     }
   }
 }
 
+// Champ de date
 .date-input-wrapper {
   position: relative;
   display: flex;
@@ -150,13 +152,14 @@
   width: 100%;
 
   input[type="date"] {
+    box-sizing: border-box;
     width: 100%;
     min-height: 48px;
     padding: 0.65rem 3rem 0.65rem 1rem;
-    border-radius: 0.75rem;
     border: 1px solid rgba(27, 47, 80, 0.2);
-    background-color: #fff;
-    color: #1B2F50;
+    border-radius: $radius-input;
+    background-color: $color-white;
+    color: $color-text;
   }
 
   .calendar-icon {
@@ -166,17 +169,17 @@
     align-items: center;
     justify-content: center;
     margin: 0;
-    color: #1B2F50;
+    color: $color-primary;
     cursor: pointer;
     font-size: 1.1rem;
   }
 }
 
-// Tablette et mobile
+// Adaptation tablette et mobile
 @media (max-width: 700px) {
   .learning-progress-page {
     margin: 1rem auto;
-    padding: 0 .75rem;
+    padding: 0 0.75rem;
 
     .learning-progress-header,
     .learning-progress-form-card {
