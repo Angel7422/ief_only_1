@@ -94,10 +94,10 @@
                   <% domain_progresses.each do |progress| %>
 
                     <div class="child-progress-objective">
-
-                      <span class="child-progress-objective-title">
+                      <%= link_to child_learning_progress_path(@child, progress),
+                                  class: "child-progress-objective-title" do %>
                         <%= progress.learning_objective.title %>
-                      </span>
+                      <% end %>
 
                       <% status_labels = {
                         "not_started" => ["Non commencé", "not-started"],

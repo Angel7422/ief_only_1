@@ -48,6 +48,7 @@
   gap: 2rem;
   padding: 1.5rem;
   border-radius: 1.25rem;
+  margin-top: 1.5rem;
   margin-bottom: 1.5rem;
   border-bottom: 1px solid $color-border;
 }
@@ -191,8 +192,6 @@
 /* CARTES DES MATIÈRES */
 
 .child-progress-subjects {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: 1.5rem;
 }
@@ -406,6 +405,24 @@
 
 /* RESPONSIVE */
 
+@media (max-width: 1400px) {
+  .child-progress-page {
+    max-width: 1200px;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .child-progress-subjects {
+    gap: 1.2rem;
+  }
+
+  .child-progress-subject-header,
+  .child-progress-subject-body {
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+}
+
 @media (max-width: 900px) {
   .child-progress-subjects {
     grid-template-columns: 1fr;
@@ -416,7 +433,6 @@
   }
 
   .child-progress-summary-items {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
   }
 }
@@ -443,7 +459,6 @@
 
   .child-progress-summary-items {
     width: 100%;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
   }
 
