@@ -21,6 +21,7 @@ gem "jbuilder"
 gem "simple_form"
 gem "bootstrap", "~> 5.3"
 gem "devise"
+gem "grover"
 
 
 gem "sprockets-rails"

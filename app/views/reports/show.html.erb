@@ -1,0 +1,222 @@
+
+<div class="report-show-page">
+
+  <div class="page-header">
+    <div>
+      <h1><%= @report.title.presence || "Dossier pédagogique" %></h1>
+      <p>Enfant : <%= @child.full_name %></p>
+      <p>Année scolaire : <%= @report.school_year.name %></p>
+    </div>
+
+    <%= link_to "Modifier le dossier",
+                edit_child_report_path(@child, @report),
+                class: "btn btn-primary" %>
+
+    <%= link_to "Prévisualiser le dossier",
+                preview_child_report_path(@child, @report),
+                class: "btn btn-secondary",
+                target: "_blank" %>
+
+    <%= link_to "Exporter en PDF",
+                pdf_child_report_path(@child, @report),
+                class: "btn btn-secondary",
+                target: "_blank" %>
+  </div>
+
+  <section class="report-section">
+    <h2>Informations générales</h2>
+
+    <p>
+      <strong>Période :</strong>
+      <%= l(@report.period_start) if @report.period_start %>
+      –
+      <%= l(@report.period_end) if @report.period_end %>
+    </p>
+
+    <h3>Présentation générale et bilan</h3>
+    <%= simple_format(@report.summary) %>
+  </section>
+
+  <section class="report-section">
+    <h2>Présentation de l'enfant</h2>
+    <%= simple_format(@report.child_presentation) %>
+  </section>
+
+  <section class="report-section">
+    <h2>Activités et centres d'intérêt</h2>
+    <%= simple_format(@report.interests) %>
+  </section>
+
+  <section class="report-section">
+    <h2>Rythme de vie et de travail</h2>
+    <%= simple_format(@report.daily_rhythm) %>
+  </section>
+
+  <section class="report-section">
+    <h2>Pédagogie suivie</h2>
+    <%= simple_format(@report.pedagogy) %>
+  </section>
+
+  <section class="report-section">
+    <h2>Aménagements pour faciliter les apprentissages</h2>
+    <%= simple_format(@report.learning_adjustments) %>
+  </section>
+
+  
+  <section class="report-section activities-section">
+    <h2>Calendrier des activités réalisées</h2>
+
+    <% activities = Array(@report.data_snapshot["activities"]) %>
+
+    <% if @calendar_months.any? %>
+
+      <% @calendar_months.each do |month| %>
+        <div class="calendar-month">
+
+          <h3 class="calendar-month-title">
+            <%= I18n.l(month[:date], format: "%B %Y").capitalize %>
+          </h3>
+
+          <div class="calendar-grid">
+
+            <% %w[Lun Mar Mer Jeu Ven Sam Dim].each do |day_name| %>
+              <div class="calendar-weekday">
+                <%= day_name %>
+              </div>
+            <% end %>
+
+            <% month[:weeks].each do |week| %>
+              <% week.each do |day| %>
+                <% day_activities = activities.select do |activity|
+                  activity["activity_date"].present? &&
+                    Date.parse(activity["activity_date"]) == day
+                end %>
+
+                <% in_period = day >= @report.period_start && day <= @report.period_end %>
+
+                <div class="calendar-day <%= 'outside-period' unless in_period %>">
+                  <span class="calendar-day-number">
+                    <%= day.day %>
+                  </span>
+
+                  <% if in_period && day_activities.any? %>
+                    <div class="calendar-day-activities">
+                      <% day_activities.each do |activity| %>
+                        <div class="calendar-activity"
+                            data-activity-type="<%= activity['activity_type'] %>">
+
+                          <strong><%= activity["title"] %></strong>
+
+                          <% if activity["description"].present? %>
+                            <p><%= activity["description"] %></p>
+                          <% end %>
+
+                          <% activity_observations = Array(activity["observations"]) %>
+
+                          <% if activity_observations.any? %>
+                            <ul>
+                              <% activity_observations.each do |observation| %>
+                                <li><%= observation["content"] %></li>
+                              <% end %>
+                            </ul>
+                          <% end %>
+
+                        </div>
+                      <% end %>
+                    </div>
+                  <% end %>
+                </div>
+
+              <% end %>
+            <% end %>
+
+          </div>
+        </div>
+      <% end %>
+
+    <% else %>
+      <p>La période du dossier n'est pas renseignée.</p>
+    <% end %>
+  </section>
+
+
+  <section class="report-section">
+    <h2>Suivi des compétences et des acquis</h2>
+
+    <% progresses = Array(@report.data_snapshot["learning_progresses"]) %>
+
+    <% if progresses.any? %>
+      <% progresses.each do |progress| %>
+        <article class="report-item">
+          <h3><%= progress["objective"] %></h3>
+
+          <p>
+            <strong>État d'acquisition :</strong>
+            <%= {
+              "acquired" => "Acquis",
+              "in_progress" => "En cours d'acquisition",
+              "not_acquired" => "Non acquis"
+            }.fetch(progress["status"], progress["status"]) %>
+          </p>
+
+          <% if progress["observed_on"].present? %>
+            <p>
+              <strong>Date d'observation :</strong>
+              <%= Date.parse(progress["observed_on"]).strftime("%d/%m/%Y") %>
+            </p>
+          <% end %>
+
+          <% if progress["comment"].present? %>
+            <p><%= simple_format(progress["comment"]) %></p>
+          <% end %>
+        </article>
+      <% end %>
+    <% else %>
+      <p>Aucune compétence suivie pour cette année scolaire.</p>
+    <% end %>
+  </section>
+
+  <section class="report-section">
+    <h2>Livres lus ou étudiés</h2>
+
+    <% books = Array(@report.data_snapshot["books"]) %>
+
+    <% if books.any? %>
+      <% books.each do |book| %>
+        <article class="report-item">
+          <h3><%= book["title"] %></h3>
+
+          <% if book["author"].present? %>
+            <p><strong>Auteur :</strong> <%= book["author"] %></p>
+          <% end %>
+
+          <% if book["started_on"].present? || book["finished_on"].present? %>
+            <p>
+              <strong>Période :</strong>
+              <%= Date.parse(book["started_on"]).strftime("%d/%m/%Y") if book["started_on"].present? %>
+              –
+              <%= Date.parse(book["finished_on"]).strftime("%d/%m/%Y") if book["finished_on"].present? %>
+            </p>
+          <% end %>
+
+          <% if book["status"].present? %>
+            <p><strong>Statut :</strong> <%= book["status"] %></p>
+          <% end %>
+
+          <% if book["comment"].present? %>
+            <p><%= simple_format(book["comment"]) %></p>
+          <% end %>
+        </article>
+      <% end %>
+    <% else %>
+      <p>Aucun livre enregistré pour cette année scolaire.</p>
+    <% end %>
+  </section>
+
+  <div class="form-actions">
+    <%= link_to "Retour aux dossiers",
+                child_reports_path(@child),
+                class: "btn btn-secondary" %>
+  </div>
+
+</div>

@@ -1,0 +1,218 @@
+/* ==========================================
+   DOSSIER PÉDAGOGIQUE — VERSION PDF
+   ========================================== */
+
+.report-document {
+  color: #1B2F50;
+  background: #FFFFFF;
+  font-family: Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.5;
+  width: 100%;
+
+  h1, h2, h3, p {
+    margin-top: 0;
+  }
+
+  h1 {
+    font-size: 25pt;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: #1B2F50;
+  }
+
+  h2 {
+    font-size: 16pt;
+    font-weight: 700;
+    color: #1B2F50;
+    padding-bottom: 8px;
+    margin: 30px 0 16px;
+    border-bottom: 3px solid #FFC928;
+    break-after: avoid;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1B2F50;
+    margin-bottom: 8px;
+    break-after: avoid;
+  }
+
+  p {
+    margin-bottom: 10px;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+}
+
+/* EN-TÊTE DU DOSSIER */
+
+.report-header {
+  padding: 25px 28px;
+  margin-bottom: 30px;
+  background: #E5EAF5;
+  border-left: 7px solid #FFC928;
+  border-radius: 10px;
+
+  h1 {
+    margin-bottom: 18px;
+  }
+
+  p {
+    margin: 5px 0;
+  }
+}
+
+/* SECTIONS */
+
+.report-section {
+  margin-bottom: 30px;
+  break-inside: auto;
+}
+
+.report-section > h2 {
+  page-break-after: avoid;
+}
+
+.report-item {
+  padding: 13px 16px;
+  margin-bottom: 12px;
+  background: #F5F6F9;
+  border-left: 4px solid #DCE5F8;
+  border-radius: 7px;
+  break-inside: avoid;
+
+  h3 {
+    margin-bottom: 6px;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* CALENDRIER DES ACTIVITÉS */
+
+.calendar-month {
+  margin: 20px 0 25px;
+  break-inside: avoid;
+
+  h3 {
+    padding: 9px 12px;
+    background: #F9E5A8;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+}
+
+.calendar-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+
+  th {
+    padding: 7px 3px;
+    background: #1B2F50;
+    color: #FFFFFF;
+    font-size: 8pt;
+    text-align: center;
+  }
+
+  td {
+    width: 14.28%;
+    height: 75px;
+    padding: 5px;
+    vertical-align: top;
+    border: 1px solid #EAE6D8;
+    font-size: 7.5pt;
+    overflow-wrap: break-word;
+  }
+
+  td > strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 8pt;
+  }
+
+  .outside-period {
+    background: #F5F5F5;
+    color: #AAAAAA;
+  }
+}
+
+.calendar-activity {
+  margin-top: 5px;
+  padding: 5px;
+  background: #F9E5A8;
+  border-radius: 4px;
+  font-size: 7pt;
+
+  p {
+    font-size: 10px;
+    margin: 3px 0;
+  }
+}
+
+.observation {
+  padding-left: 5px;
+  border-left: 2px solid #1B2F50;
+  font-style: italic;
+  color: #52617A;
+}
+
+/* LISTE DES COMPÉTENCES */
+
+.report-section {
+  .report-item:nth-of-type(3n + 1) {
+    border-left-color: #F9E5A8;
+  }
+
+  .report-item:nth-of-type(3n + 2) {
+    border-left-color: #F2E0E6;
+  }
+
+  .report-item:nth-of-type(3n) {
+    border-left-color: #DCE5F8;
+  }
+}
+
+/* LIVRES */
+
+.report-item h3 {
+  color: #1B2F50;
+}
+
+/* IMPRESSION ET PAGINATION */
+
+@page {
+  size: A4 portrait;
+  margin: 18mm;
+}
+
+@media print {
+  body {
+    background: #FFFFFF;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .report-document {
+    width: 100%;
+  }
+
+  h2, h3 {
+    page-break-after: avoid;
+  }
+
+  .report-item {
+    page-break-inside: avoid;
+  }
+
+  .calendar-month {
+    page-break-inside: avoid;
+  }
+}

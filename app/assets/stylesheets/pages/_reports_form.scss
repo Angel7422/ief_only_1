@@ -1,0 +1,434 @@
+
+/* =========================================
+   FORMULAIRE DOSSIER PÉDAGOGIQUE
+========================================= */
+
+.report-form-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 30px 20px 60px;
+  color: $color-text;
+
+  /* En-tête */
+  .page-header {
+    background: $color-blue-soft;
+    border-left: 6px solid $color-yellow;
+    border-radius: $radius-card;
+    padding: 30px;
+    margin-bottom: 30px;
+
+    h1 {
+      color: $color-navy;
+      font-size: $font-size-2xl;
+      font-weight: $font-weight-extrabold;
+      margin: 0 0 10px;
+    }
+
+    p {
+      color: $color-text-secondary;
+      font-size: $font-size-base;
+      margin: 0;
+    }
+  }
+
+  /* Erreurs */
+  .form-errors {
+    background: #FCEAEA;
+    border-left: 5px solid $color-danger;
+    border-radius: $radius-input;
+    padding: 20px;
+    margin-bottom: 25px;
+
+    h2 {
+      color: $color-danger;
+      font-size: $font-size-md;
+      margin: 0 0 10px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 5px;
+      color: $color-text;
+    }
+  }
+
+  /* Champs */
+  .form-group {
+    margin-bottom: 22px;
+
+    label {
+      display: block;
+      color: $color-navy;
+      font-weight: $font-weight-semibold;
+      font-size: $font-size-sm;
+      margin-bottom: 8px;
+    }
+
+    input,
+    select,
+    textarea {
+      display: block;
+      width: 100%;
+      padding: 13px 15px;
+      border: 1px solid $color-border;
+      border-radius: $radius-input;
+      background: $color-white;
+      color: $color-text;
+      font-family: inherit;
+      font-size: $font-size-base;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+      &:focus {
+        outline: none;
+        border-color: $color-navy;
+        box-shadow: 0 0 0 3px rgba(27, 47, 80, 0.10);
+      }
+
+      &::placeholder {
+        color: $color-text-muted;
+        opacity: 0.7;
+      }
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+  }
+
+  /* Sections rédactionnelles */
+  .report-section {
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-card;
+    box-shadow: $shadow-card;
+    padding: 25px;
+    margin: 30px 0;
+
+    h2 {
+      color: $color-navy;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      border-bottom: 3px solid $color-yellow;
+      padding-bottom: 12px;
+      margin: 0 0 22px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  /* =====================================
+     ACCORDÉONS ACTIVITÉS ET COMPÉTENCES
+  ===================================== */
+
+  .report-accordion {
+    background: $color-white;
+    border: 1px solid $color-border;
+    border-radius: $radius-card;
+    margin: 30px 0;
+    box-shadow: $shadow-card;
+    overflow: hidden;
+
+    /* En-tête cliquable */
+    summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 20px 24px;
+      cursor: pointer;
+      color: $color-navy;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      list-style: none;
+      transition: background 0.2s ease;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::after {
+        content: "+";
+        font-size: 26px;
+        font-weight: $font-weight-bold;
+        color: $color-navy;
+        flex-shrink: 0;
+      }
+
+      &:hover {
+        background: $color-blue-soft;
+      }
+
+      &:focus-visible {
+        outline: 3px solid $color-yellow;
+        outline-offset: -3px;
+      }
+    }
+
+    /* En-tête lorsque l'accordéon est ouvert */
+    &[open] {
+      summary {
+        background: $color-blue-soft;
+        border-bottom: 1px solid $color-border;
+
+        &::after {
+          content: "−";
+        }
+      }
+    }
+
+    /* Nombre d'éléments */
+    .accordion-count {
+      margin-left: auto;
+      color: $color-text-secondary;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-normal;
+      white-space: nowrap;
+    }
+
+    /* Contenu déplié */
+    .accordion-content {
+      padding: 22px 24px;
+    }
+  }
+
+  /* Sections de données classiques */
+  .form-section {
+    background: $color-background;
+    border: 1px solid $color-border;
+    border-radius: $radius-card;
+    padding: 25px;
+    margin: 30px 0;
+
+    > h2 {
+      color: $color-navy;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      margin: 0 0 22px;
+      padding-bottom: 12px;
+      border-bottom: 3px solid $color-yellow;
+    }
+  }
+
+  /* Activités */
+  .report-activities {
+    display: grid;
+    gap: 15px;
+  }
+
+  .report-activity {
+    background: $color-white;
+    border-left: 5px solid $color-blue-light;
+    border-radius: $radius-input;
+    padding: 18px 20px;
+    box-shadow: $shadow-card;
+
+    h3 {
+      color: $color-navy;
+      font-size: $font-size-md;
+      font-weight: $font-weight-bold;
+      margin: 0 0 12px;
+    }
+
+    p {
+      color: $color-text-secondary;
+      line-height: 1.6;
+      margin: 8px 0;
+    }
+
+    strong {
+      color: $color-navy;
+    }
+  }
+
+  .activity-observations {
+    background: $color-pink-light;
+    border-radius: $radius-input;
+    padding: 14px 16px;
+    margin-top: 15px;
+
+    > strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin-bottom: 0;
+    }
+  }
+
+  /* Suivi des compétences */
+  .report-progress {
+    background: $color-white;
+    border-left: 5px solid $color-success;
+    border-radius: $radius-input;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: $shadow-card;
+
+    h3 {
+      color: $color-navy;
+      font-size: $font-size-md;
+      margin: 0 0 10px;
+    }
+
+    p {
+      color: $color-text-secondary;
+      margin: 7px 0;
+      line-height: 1.5;
+    }
+
+    strong {
+      color: $color-navy;
+    }
+  }
+
+  /* Livres */
+  .report-books {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .report-book {
+    background: $color-white;
+    border-left: 5px solid $color-pink;
+    border-radius: $radius-input;
+    padding: 18px;
+    box-shadow: $shadow-card;
+
+    h3 {
+      color: $color-navy;
+      font-size: $font-size-md;
+      margin: 0 0 12px;
+    }
+
+    p {
+      color: $color-text-secondary;
+      line-height: 1.5;
+      margin: 7px 0;
+    }
+
+    strong {
+      color: $color-navy;
+    }
+  }
+
+  /* Messages lorsqu'il n'y a pas de données */
+  .form-section > p,
+  .accordion-content > p {
+    color: $color-text-muted;
+    font-style: italic;
+    background: $color-white;
+    border-radius: $radius-input;
+    padding: 15px;
+  }
+
+  /* Boutons */
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid $color-border;
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 13px 24px;
+      border-radius: $radius-button;
+      font-family: inherit;
+      font-size: $font-size-base;
+      font-weight: $font-weight-semibold;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    .btn-primary {
+      background: $color-navy;
+      color: $color-white;
+      box-shadow: $shadow-card;
+
+      &:hover {
+        background: #263F65;
+        box-shadow: $shadow-card-hover;
+      }
+    }
+
+    .btn-secondary {
+      background: $color-beige;
+      color: $color-navy;
+
+      &:hover {
+        background: $color-beige-light;
+      }
+    }
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+  .report-form-page {
+    padding: 20px 14px 40px;
+
+    .page-header {
+      padding: 22px;
+
+      h1 {
+        font-size: $font-size-xl;
+      }
+    }
+
+    .report-section,
+    .form-section {
+      padding: 18px;
+    }
+
+    .report-accordion {
+      summary {
+        padding: 17px;
+        font-size: $font-size-base;
+      }
+
+      .accordion-content {
+        padding: 16px;
+      }
+
+      .accordion-count {
+        font-size: $font-size-xs;
+      }
+    }
+
+    .report-books {
+      grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+      flex-direction: column-reverse;
+      align-items: stretch;
+
+      .btn {
+        width: 100%;
+      }
+    }
+  }
+}

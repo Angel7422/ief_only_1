@@ -36,7 +36,12 @@ Rails.application.routes.draw do
         get :objectives
       end
     end
-    resources :reports
+    resources :reports do
+      member do
+        get :preview
+        get :pdf
+      end
+    end
     resources :child_school_years, only: [ :new, :create ]
   end
 

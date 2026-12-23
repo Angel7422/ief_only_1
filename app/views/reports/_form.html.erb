@@ -1,0 +1,214 @@
+
+<div class="report-form-page">
+  <div class="page-header">
+    <h1><%= report.new_record? ? "Nouveau dossier pédagogique" : "Modifier le dossier pédagogique" %></h1>
+    <p>Enfant : <%= child.full_name %></p>
+  </div>
+
+  <%= form_with model: [child, report] do |f| %>
+    <% if report.errors.any? %>
+      <div class="form-errors">
+        <h2><%= pluralize(report.errors.count, "erreur") %>
+          ont empêché l'enregistrement :</h2>
+        <ul>
+          <% report.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= f.label :title, "Titre du dossier" %>
+      <%= f.text_field :title,
+                       placeholder: "Dossier pédagogique – Année scolaire..." %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :school_year_id, "Année scolaire" %>
+      <%= f.collection_select :school_year_id,
+                              child.school_years.order(start_date: :desc),
+                              :id,
+                              :name,
+                              { prompt: "Choisir une année scolaire" },
+                              required: true %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :period_start, "Début de la période" %>
+      <%= f.date_field :period_start %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :period_end, "Fin de la période" %>
+      <%= f.date_field :period_end %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :summary, "Présentation générale et bilan" %>
+      <%= f.text_area :summary, rows: 8,
+                      placeholder: "Présente ici le parcours de l'enfant..." %>
+    </div>
+
+    <div class="report-section">
+      <h2>Présentation de l'enfant</h2>
+      <div class="form-group">
+        <%= f.label :child_presentation, "Personnalité et présentation de l'enfant" %>
+        <%= f.text_area :child_presentation, rows: 5 %>
+      </div>
+    </div>
+
+    <div class="report-section">
+      <h2>Activités et centres d'intérêt</h2>
+      <div class="form-group">
+        <%= f.label :interests, "Sujets qui passionnent l'enfant" %>
+        <%= f.text_area :interests, rows: 5 %>
+      </div>
+    </div>
+
+    <div class="report-section">
+      <h2>Rythme de vie et de travail</h2>
+      <div class="form-group">
+        <%= f.label :daily_rhythm, "Organisation des journées et du travail" %>
+        <%= f.text_area :daily_rhythm, rows: 5 %>
+      </div>
+    </div>
+
+    <div class="report-section">
+      <h2>Pédagogie suivie</h2>
+      <div class="form-group">
+        <%= f.label :pedagogy, "Décrire la pédagogie et les méthodes utilisées" %>
+        <%= f.text_area :pedagogy, rows: 5 %>
+      </div>
+    </div>
+
+    <div class="report-section">
+      <h2>Aménagements pour faciliter les apprentissages</h2>
+      <div class="form-group">
+        <%= f.label :learning_adjustments, "Aménagements et accompagnements mis en place" %>
+        <%= f.text_area :learning_adjustments, rows: 5 %>
+      </div>
+    </div>
+
+    <details class="report-accordion">
+      <summary>
+        <span>Activités réalisées pendant cette période</span>
+        <span class="accordion-count"><%= @activities.count %> activités</span>
+      </summary>
+
+      <div class="accordion-content">
+        <% if @activities.any? %>
+          <div class="report-activities">
+            <% @activities.each do |activity| %>
+              <article class="report-activity">
+                <h3><%= activity.title %></h3>
+
+                <% if activity.activity_date.present? %>
+                  <p>
+                    <strong>Date :</strong>
+                    <%= l(activity.activity_date) %>
+                  </p>
+                <% end %>
+
+                <% if activity.description.present? %>
+                  <p><%= simple_format(activity.description) %></p>
+                <% end %>
+
+                <% if activity.observations.any? %>
+                  <div class="activity-observations">
+                    <strong>Observations :</strong>
+
+                    <% activity.observations.each do |observation| %>
+                      <p><%= simple_format(observation.content) %></p>
+                    <% end %>
+                  </div>
+                <% end %>
+              </article>
+            <% end %>
+          </div>
+        <% else %>
+          <p>Aucune activité enregistrée pour cette période.</p>
+        <% end %>
+      </div>
+    </details>
+
+    <details class="report-accordion">
+      <summary>
+        <span>Suivi des acquis et des compétences</span>
+        <span class="accordion-count"><%= @learning_progresses.count %> compétences</span>
+      </summary>
+
+      <div class="accordion-content">
+        <% if @learning_progresses.any? %>
+          <% @learning_progresses.each do |progress| %>
+            <article class="report-progress">
+              <h3><%= progress.learning_objective.title %></h3>
+
+              <p>
+                <strong>Statut :</strong>
+                <%= progress.status.humanize %>
+              </p>
+
+              <% if progress.observed_on.present? %>
+                <p>
+                  <strong>Date d'observation :</strong>
+                  <%= l(progress.observed_on) %>
+                </p>
+              <% end %>
+
+              <% if progress.comment.present? %>
+                <p><%= simple_format(progress.comment) %></p>
+              <% end %>
+            </article>
+          <% end %>
+        <% else %>
+          <p>Aucune compétence suivie pour cette année scolaire.</p>
+        <% end %>
+      </div>
+    </details>
+
+    <section class="form-section">
+      <h2>Quelques livres lus pendant cette période : </h2>
+
+      <% if @child_books.any? %>
+        <div class="report-books">
+          <% @child_books.each do |child_book| %>
+            <article class="report-book">
+              <h3><%= child_book.book.title %></h3>
+
+              <% if child_book.book.author.present? %>
+                <p>
+                  <strong>Auteur :</strong>
+                  <%= child_book.book.author %>
+                </p>
+              <% end %>
+
+              <% if child_book.started_on.present? || child_book.finished_on.present? %>
+                <p>
+                  <strong>Lecture :</strong>
+                  <%= l(child_book.started_on) if child_book.started_on %>
+                  –
+                  <%= l(child_book.finished_on) if child_book.finished_on %>
+                </p>
+              <% end %>
+
+              <% if child_book.comment.present? %>
+                <p><strong>Commentaire de l'enfant :</strong> <%= simple_format(child_book.comment) %></p>
+              <% end %>
+            </article>
+          <% end %>
+        </div>
+      <% else %>
+        <p>Aucun livre enregistré pour cette période.</p>
+      <% end %>
+    </section>
+
+    <div class="form-actions">
+      <%= f.submit "Enregistrer le dossier", class: "btn btn-primary" %>
+
+      <%= link_to "Annuler",
+                  report.new_record? ? child_reports_path(child) : child_report_path(child, report),
+                  class: "btn btn-secondary" %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,63 @@
+
+<div class="reports-page">
+  <div class="page-header">
+    <div>
+      <h1>Dossiers pédagogiques</h1>
+      <p>Enfant : <%= @child.full_name %></p>
+    </div>
+
+    <%= link_to "Créer un dossier",
+                new_child_report_path(@child),
+                class: "btn btn-primary" %>
+  </div>
+
+  <% if @reports.any? %>
+    <div class="reports-list">
+      <% @reports.each do |report| %>
+        <article class="report-card">
+          <div>
+            <h2>
+              <%= link_to report.title.presence || "Dossier pédagogique",
+                          child_report_path(@child, report) %>
+            </h2>
+
+            <p>
+              Année scolaire : <%= report.school_year.name %>
+            </p>
+
+            <% if report.period_start.present? || report.period_end.present? %>
+              <p>
+                Période :
+                <%= l(report.period_start) if report.period_start %>
+                –
+                <%= l(report.period_end) if report.period_end %>
+              </p>
+            <% end %>
+          </div>
+
+          <div class="report-card-actions">
+            <%= link_to edit_child_report_path(@child, report),
+                        class: "btn edit-icon",
+                        title: "Modifier ce dossier",
+                        aria: { label: "Modifier ce dossier" } do %>
+              <i class="fa-solid fa-pen"></i>
+            <% end %>
+
+            <%= link_to child_report_path(@child, report),
+                        data: {
+                          turbo_method: :delete,
+                          turbo_confirm: "Voulez-vous vraiment supprimer ce dossier pédagogique ?"
+                        },
+                        class: "btn delete-icon",
+                        title: "Supprimer ce dossier",
+                        aria: { label: "Supprimer ce dossier" } do %>
+              <i class="fa-solid fa-trash"></i>
+            <% end %>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p>Aucun dossier pédagogique n'a encore été créé.</p>
+  <% end %>
+</div>

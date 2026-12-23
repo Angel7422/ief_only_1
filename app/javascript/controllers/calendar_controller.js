@@ -28,9 +28,9 @@ export default class extends Controller {
       events: this.eventsValue.map(event => ({
         ...event,
         allDay: true,
-        backgroundColor: "#dcefe5",
-        borderColor: "#789b87",
-        textColor: "#514b45"
+        backgroundColor: "#FFFFFF",
+        borderColor: "#EAE6D8",
+        textColor: "#1B2F50"
       })),
 
       dateClick: (info) => {

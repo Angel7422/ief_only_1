@@ -1,0 +1,283 @@
+
+.report-show-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem;
+  color: $color-text;
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid $color-border;
+
+    h1 {
+      margin: 0 0 0.75rem;
+      color: $color-navy;
+      font-size: $font-size-2xl;
+      font-weight: $font-weight-bold;
+    }
+
+    p {
+      margin: 0.35rem 0;
+      color: $color-text-secondary;
+      font-size: $font-size-sm;
+    }
+  }
+
+  .report-section {
+    margin-bottom: 1.5rem;
+    padding: 1.75rem;
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-card;
+    box-shadow: $shadow-card;
+
+    > h2 {
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.75rem;
+      color: $color-navy;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      border-bottom: 2px solid $color-yellow;
+    }
+
+    h3 {
+      margin: 1.25rem 0 0.75rem;
+      color: $color-navy;
+      font-size: $font-size-md;
+      font-weight: $font-weight-semibold;
+    }
+
+    h4 {
+      margin: 1rem 0 0.5rem;
+      color: $color-text-secondary;
+      font-size: $font-size-base;
+      font-weight: $font-weight-semibold;
+    }
+
+    p {
+      color: $color-text-secondary;
+      font-size: $font-size-base;
+      line-height: 1.7;
+    }
+
+    strong {
+      color: $color-navy;
+    }
+
+    ul {
+      padding-left: 1.5rem;
+
+      li {
+        margin-bottom: 0.5rem;
+        color: $color-text-secondary;
+        line-height: 1.6;
+      }
+    }
+  }
+
+
+.activities-section {
+  .calendar-month {
+    margin-top: 1.75rem;
+
+    &:first-of-type {
+      margin-top: 0;
+    }
+  }
+
+  .calendar-month-title {
+    margin-bottom: 0.75rem;
+    padding: 0.6rem 0.9rem;
+    color: $color-navy;
+    background: $color-blue-soft;
+    border-radius: $radius-input;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    text-transform: capitalize;
+  }
+
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .calendar-weekday {
+    padding: 0.5rem 0.2rem;
+    color: $color-text-secondary;
+    text-align: center;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+  }
+
+  .calendar-day {
+    min-width: 0;
+    min-height: 85px;
+    padding: 0.4rem;
+    background: $color-background;
+    border: 1px solid $color-border;
+    border-radius: $radius-input;
+
+    &.outside-period {
+      background: transparent;
+      border-color: transparent;
+      opacity: 0.3;
+    }
+  }
+
+  .calendar-day-number {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: $color-navy;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+  }
+
+  .calendar-day-activities {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .calendar-activity {
+    padding: 0.35rem;
+    overflow-wrap: anywhere;
+    background: $color-yellow-light;
+    border-left: 3px solid $color-yellow;
+    border-radius: 4px;
+
+    strong {
+      display: block;
+      color: $color-navy;
+      font-size: 0.7rem;
+      line-height: 1.3;
+    }
+
+    p,
+    li {
+      margin: 0.2rem 0 0;
+      color: $color-text-secondary;
+      font-size: 0.65rem;
+      line-height: 1.3;
+    }
+
+    ul {
+      padding-left: 0.9rem;
+    }
+
+    &[data-activity-type="reading"] {
+      background: $color-blue-light;
+      border-left-color: $color-navy;
+    }
+
+    &[data-activity-type="sport"] {
+      background: $color-pink;
+      border-left-color: #D88AA5;
+    }
+
+    &[data-activity-type="creative"] {
+      background: $color-beige;
+      border-left-color: $color-text-muted;
+    }
+  }
+}
+
+
+  // Cartes des activités, compétences et livres
+  .report-item {
+    margin-top: 1rem;
+    padding: 1.25rem;
+    background: $color-background;
+    border: 1px solid $color-border;
+    border-left: 4px solid $color-blue-light;
+    border-radius: $radius-input;
+
+    h3 {
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      color: $color-navy;
+      font-size: $font-size-md;
+    }
+
+    p {
+      margin: 0.5rem 0;
+      font-size: $font-size-sm;
+    }
+
+    h4 {
+      margin-top: 1rem;
+    }
+
+    ul {
+      margin-bottom: 0;
+    }
+  }
+
+  // Couleur spécifique des sections selon leur contenu
+  section:nth-of-type(7) .report-item {
+    border-left-color: $color-yellow;
+  }
+
+  section:nth-of-type(8) .report-item {
+    border-left-color: $color-blue-light;
+  }
+
+  section:nth-of-type(9) .report-item {
+    border-left-color: $color-pink;
+  }
+
+  // Boutons en bas de page
+  .form-actions {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 2rem;
+  }
+}
+
+// Adaptation mobile
+@media (max-width: 650px) {
+  .report-show-page {
+    padding: 1rem;
+
+    .page-header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .report-section {
+      padding: 1.25rem;
+    }
+  }
+}
+
+// Mise en page à l'impression
+@media print {
+  .report-show-page {
+    max-width: none;
+    padding: 0;
+
+    .page-header {
+      border-bottom: 2px solid $color-navy;
+    }
+
+    .report-section {
+      box-shadow: none;
+      break-inside: avoid;
+      border: 1px solid #cccccc;
+    }
+
+    .form-actions,
+    .page-header .btn {
+      display: none;
+    }
+
+    .report-item {
+      break-inside: avoid;
+    }
+  }
+}
