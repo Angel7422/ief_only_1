@@ -8,21 +8,63 @@ class ChildrenController < ApplicationController
     @child = current_user.children.new
   end
 
+
 def create
+  # Préparer le nouvel enfant avec les informations du formulaire
   @child = current_user.children.new(child_params)
 
-  if @child.save
-    ChildSchoolYear.create!(
-      child: @child,
-      school_year_id: params[:school_year_id],
-      grade_level_id: params[:grade_level_id]
-    )
+  # Récupérer automatiquement l'année scolaire en cours
+  @school_year = SchoolYear.current
 
+  # Vérifier qu'une année scolaire existe
+  unless @school_year
+    @child.errors.add(:base, "Aucune année scolaire en cours n'a été trouvée.")
+    return render :new, status: :unprocessable_entity
+  end
+
+  # Enregistrer l'enfant et son rattachement dans une seule transaction
+  begin
+    ActiveRecord::Base.transaction do
+
+      # Enregistrer l'enfant
+      @child.save!
+
+      # Créer son rattachement à l'année scolaire et au niveau choisi
+      ChildSchoolYear.create!(
+        child: @child,
+        school_year: @school_year,
+        grade_level_id: params[:grade_level_id]
+      )
+
+    end
+
+    # Rediriger vers l'espace de l'enfant après réussite
     redirect_to child_path(@child), notice: "Enfant créé avec succès !"
-  else
+
+  rescue ActiveRecord::RecordInvalid => e
+
+    # Afficher les erreurs si l'enfant ou son rattachement est invalide
+    @child.errors.add(:base, e.message)
     render :new, status: :unprocessable_entity
   end
 end
+
+
+# def create
+#   @child = current_user.children.new(child_params)
+  
+#   if @child.save
+#     ChildSchoolYear.create!(
+#       child: @child,
+#       school_year_id: params[:school_year_id],
+#       grade_level_id: params[:grade_level_id]
+#     )
+
+#     redirect_to child_path(@child), notice: "Enfant créé avec succès !"
+#   else
+#     render :new, status: :unprocessable_entity
+#   end
+# end
 
 
 

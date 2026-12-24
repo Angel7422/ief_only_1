@@ -1,0 +1,133 @@
+.activity-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  .activity-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    .activity_title input, .activity_description textarea {
+      width: 100%;
+      min-height: 50px;
+      padding: 0.9rem 1rem;
+      font-size: 1rem;
+      border: 1px solid $color-border;
+      border-radius: 12px;
+      resize: vertical;
+    }
+  }
+
+  .form-group {
+    margin-bottom: 0;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: $color-navy;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid $color-border;
+    border-radius: 12px;
+    background: $color-white;
+    color: $color-navy;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:focus {
+      border-color: $color-primary;
+      box-shadow: 0 0 0 3px rgba($color-primary, 0.12);
+      outline: none;
+    }
+  }
+
+  textarea.form-control {
+    min-height: 110px;
+    resize: vertical;
+  }
+
+  .activity-date-picker {
+    position: relative;
+
+    .flatpickr-input,
+    input {
+      cursor: pointer;
+    }
+  }
+
+  .calendar-hint {
+    margin: 0.5rem 0 0;
+    color: $color-text-secondary;
+    font-size: 0.8rem;
+  }
+
+  .activity-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+
+    .btn-save,
+    .btn-secondary {
+      border: none;
+      border-radius: $radius-pill;
+      padding: 0.8rem 1.4rem;
+      background: $color-navy;
+      color: $color-white;
+      font-weight: 700;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: $color-yellow;
+        color: $color-navy;
+        transform: translateY(-2px);
+      }
+    }
+
+    .back-link,
+    .btn-delete {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .back-link {
+      background: rgba($color-navy, 0.08);
+      color: $color-navy;
+
+      &:hover {
+        background: $color-yellow;
+      }
+    }
+
+    .btn-delete {
+      margin-left: auto;
+      background: rgba(#dc3545, 0.1);
+      color: #dc3545;
+
+      &:hover {
+        background: #dc3545;
+        color: $color-white;
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .activity-form {
+    .activity-form-actions {
+      flex-wrap: wrap;
+    }
+  }
+}

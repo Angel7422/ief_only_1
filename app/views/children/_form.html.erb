@@ -2,51 +2,61 @@
 
   <%= f.error_notification %>
 
-  <div class="form-group">
-    <%= f.input :full_name,
-        label: "Nom complet",
-        placeholder: "Nom et prénom",
-        input_html: { class: "form-control" } %>
+  <div data-controller="grade-level-filter">
+
+    <div class="form-group">
+      <%= f.input :full_name,
+          label: "Nom complet",
+          placeholder: "Nom et prénom",
+          input_html: { class: "form-control" } %>
+    </div>
+
+    <div class="form-group">
+      <%= f.input :birth_date,
+          label: "Date de naissance",
+          as: :date,
+          start_year: 2010,
+          end_year: Date.current.year,
+          input_html: { class: "form-control" } %>
+    </div>
+
+    <div class="form-group">
+      <%= f.input :cycle,
+          label: "Cycle",
+          collection: [
+            ["Cycle 1", "1"],
+            ["Cycle 2", "2"],
+            ["Cycle 3", "3"]
+          ],
+          input_html: {
+            class: "form-control",
+            data: {
+              grade_level_filter_target: "cycle",
+              action: "change->grade-level-filter#filter"
+            }
+          } %>
+    </div>
+
+    <%= label_tag :grade_level_id, "Niveau scolaire" %>
+
+    <%= select_tag :grade_level_id,
+        options_for_select(
+          GradeLevel.includes(:cycle).order(:id).map do |level|
+            [
+              level.name,
+              level.id,
+              { "data-cycle": level.cycle.code.last }
+            ]
+          end
+        ),
+        prompt: "Choisir un niveau scolaire",
+        class: "form-select",
+        data: {
+          grade_level_filter_target: "gradeLevel"
+        } %>
+
+    <%= f.button :submit, "Enregistrer", class: "btn btn-save" %>
+
   </div>
-
-  <div class="form-group">
-    <%= f.input :birth_date,
-        label: "Date de naissance",
-        as: :date,
-        start_year: 2010,
-        end_year: Date.current.year,
-        input_html: { class: "form-control" } %>
-  </div>
-
-  <div class="form-group">
-    <%= f.input :cycle,
-        label: "Cycle",
-        placeholder: "Ex : Cycle 1, Cycle 2...",
-        input_html: { class: "form-control" } %>
-  </div>
-
-  <%= label_tag :school_year_id, "Année scolaire" %>
-
-  <%= select_tag :school_year_id,
-      options_from_collection_for_select(
-        SchoolYear.order(:start_date),
-        :id,
-        :name
-      ),
-      prompt: "Choisir une année scolaire",
-      class: "form-select" %>
-
-  <%= label_tag :grade_level_id, "Niveau scolaire" %>
-
-  <%= select_tag :grade_level_id,
-      options_from_collection_for_select(
-        GradeLevel.order(:id),
-        :id,
-        :name
-      ),
-      prompt: "Choisir un niveau scolaire",
-      class: "form-select" %>
-
-  <%= f.button :submit, "Enregistrer", class: "btn btn-save" %>
 
 <% end %>

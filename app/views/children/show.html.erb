@@ -22,114 +22,59 @@
 
     <div class="child-profile-info">
       <div class="profile-info-item">
-      <div class="profile-info-icon">
-        <i class="fa-solid fa-cake-candles"></i>
-      </div>
-      <div class="profile-info-content">
-        <span class="info-label">Date de naissance</span>
-        <strong>
-          <%= @child.birth_date&.strftime("%d/%m/%Y") || "Non renseignée" %>
-        </strong>
-      </div>
-    </div>
-
-    <div class="profile-info-item">
-      <div class="profile-info-icon">
-        <i class="fa-solid fa-graduation-cap"></i>
-      </div>
-      <div class="profile-info-content">
-        <span class="info-label">Cycle scolaire</span>
-        <strong><%= @child.cycle.presence || "Non renseigné" %></strong>
-      </div>
-    </div>
-  </div>
-
-<div class="child-profile-actions">
-
-  <%= link_to child_activities_path(@child),
-      class: "child-main-button" do %>
-    <i class="fa-solid fa-puzzle-piece"></i>
-    Mes activités
-    <i class="fa-solid fa-arrow-right"></i>
-  <% end %>
-
-  <%= link_to child_child_books_path(@child),
-      class: "child-main-button" do %>
-    <i class="fa-solid fa-book-open"></i>
-    Ma bibliothèque
-    <i class="fa-solid fa-arrow-right"></i>
-  <% end %>
-
-  <%= link_to child_reports_path(@child),
-      class: "child-main-button" do %>
-    <i class="fa-solid fa-file-lines"></i>
-    Mes dossiers pédagogiques
-    <i class="fa-solid fa-arrow-right"></i>
-  <% end %>
-</div>
-
-  </section>
-
-
-  <%# PROGRESSION GLOBALE %>
-  <% total = @learning_progresses.size %>
-
-  <% acquired = @learning_progresses.count do |progress|
-    progress.status == "acquired"
-  end %>
-
-  <% percentage = total.zero? ? 0 : (acquired.to_f / total * 100).round %>
-
-  <section class="child-progress-section">
-
-    <div class="child-section-heading">
-      <div>
-        <span class="child-section-eyebrow">SON PARCOURS</span>
-        <h2>Progression des apprentissages</h2>
-        <p>Un aperçu de tout ce qui a déjà été acquis.</p>
-      </div>
-    </div>
-
-    <div class="child-progress-card">
-
-      <div class="progress-main-number">
-        <strong><%= percentage %><span>%</span></strong>
-        <span>des objectifs suivis acquis</span>
-      </div>
-
-      <div class="progress-details">
-        <div class="progress-count">
-          <span class="progress-count-icon">
-            <i class="fa-solid fa-check"></i>
-          </span>
-          <div>
-            <strong><%= acquired %></strong>
-            <span>Objectifs acquis</span>
-          </div>
+        <div class="profile-info-icon">
+          <i class="fa-solid fa-cake-candles"></i>
         </div>
-
-        <div class="progress-count">
-          <span class="progress-count-icon">
-            <i class="fa-solid fa-book-open"></i>
-          </span>
-          <div>
-            <strong><%= total %></strong>
-            <span>Objectifs suivis</span>
-          </div>
+        <div class="profile-info-content">
+          <span class="info-label">Date de naissance</span>
+          <strong>
+            <%= @child.birth_date&.strftime("%d/%m/%Y") || "Non renseignée" %>
+          </strong>
         </div>
       </div>
 
-      <div class="child-progress-bar">
-        <div class="child-progress-bar-fill"
-             style="width: <%= percentage %>%">
+      <div class="profile-info-item">
+        <div class="profile-info-icon">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="profile-info-content">
+          <span class="info-label">Cycle scolaire</span>
+          <strong><%= @child.cycle.presence || "Non renseigné" %></strong>
         </div>
       </div>
-
-      <p class="progress-caption">
-        Chaque objectif suivi contribue à rendre son parcours plus visible.
-      </p>
-
     </div>
+
+    <div class="child-profile-actions">
+
+      <%= link_to child_activities_path(@child),
+          class: "child-main-button" do %>
+        <i class="fa-solid fa-puzzle-piece"></i>
+        Mes activités
+        <i class="fa-solid fa-arrow-right"></i>
+      <% end %>
+
+      <%= link_to child_child_books_path(@child),
+          class: "child-main-button" do %>
+        <i class="fa-solid fa-book-open"></i>
+        Ma bibliothèque
+        <i class="fa-solid fa-arrow-right"></i>
+      <% end %>
+
+      <%= link_to child_reports_path(@child),
+          class: "child-main-button" do %>
+        <i class="fa-solid fa-file-lines"></i>
+        Dossiers pédagogiques
+        <i class="fa-solid fa-arrow-right"></i>
+      <% end %>
+
+      <%= link_to new_child_learning_progress_path(@child),
+          class: "child-main-button" do %>
+        <i class="fa-solid fa-plus"></i>
+        
+        <i class="fa-solid fa-arrow-right"></i>
+      <% end %>
+    </div>
+
   </section>
 
 
@@ -199,6 +144,66 @@
     </div>
   </section>
 
+    <%# PROGRESSION GLOBALE %>
+  <% total = @learning_progresses.size %>
+
+  <% acquired = @learning_progresses.count do |progress|
+    progress.status == "acquired"
+  end %>
+
+  <% percentage = total.zero? ? 0 : (acquired.to_f / total * 100).round %>
+
+  <section class="child-progress-section">
+
+    <div class="child-section-heading">
+      <div>
+        <span class="child-section-eyebrow">SON PARCOURS</span>
+        <h2>Progression des apprentissages</h2>
+        <p>Un aperçu de tout ce qui a déjà été acquis.</p>
+      </div>
+    </div>
+
+    <div class="child-progress-card">
+
+      <div class="progress-main-number">
+        <strong><%= percentage %><span>%</span></strong>
+        <span>des objectifs suivis acquis</span>
+      </div>
+
+      <div class="progress-details">
+        <div class="progress-count">
+          <span class="progress-count-icon">
+            <i class="fa-solid fa-check"></i>
+          </span>
+          <div>
+            <strong><%= acquired %></strong>
+            <span>Objectifs acquis</span>
+          </div>
+        </div>
+
+        <div class="progress-count">
+          <span class="progress-count-icon">
+            <i class="fa-solid fa-book-open"></i>
+          </span>
+          <div>
+            <strong><%= total %></strong>
+            <span>Objectifs suivis</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="child-progress-bar">
+        <div class="child-progress-bar-fill"
+             style="width: <%= percentage %>%">
+        </div>
+      </div>
+
+      <p class="progress-caption">
+        Chaque objectif suivi contribue à rendre son parcours plus visible.
+      </p>
+
+    </div>
+  </section>
   <div class="child-show-back">
     <%= link_to children_path do %>
       <i class="fa-solid fa-arrow-left"></i>
