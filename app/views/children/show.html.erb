@@ -47,28 +47,28 @@
     <div class="child-profile-actions">
 
       <%= link_to child_activities_path(@child),
-          class: "child-main-button" do %>
+          class: "btn-primary" do %>
         <i class="fa-solid fa-puzzle-piece"></i>
         Mes activités
         <i class="fa-solid fa-arrow-right"></i>
       <% end %>
 
       <%= link_to child_child_books_path(@child),
-          class: "child-main-button" do %>
+          class: "btn-primary" do %>
         <i class="fa-solid fa-book-open"></i>
         Ma bibliothèque
         <i class="fa-solid fa-arrow-right"></i>
       <% end %>
 
       <%= link_to child_reports_path(@child),
-          class: "child-main-button" do %>
+          class: "btn-primary" do %>
         <i class="fa-solid fa-file-lines"></i>
         Dossiers pédagogiques
         <i class="fa-solid fa-arrow-right"></i>
       <% end %>
 
       <%= link_to new_child_learning_progress_path(@child),
-          class: "child-main-button" do %>
+          class: "btn-primary" do %>
         <i class="fa-solid fa-plus"></i>
         
         <i class="fa-solid fa-arrow-right"></i>
@@ -86,6 +86,13 @@
         <span class="child-section-eyebrow">LES APPRENTISSAGES</span>
         <h2>Explorer les matières</h2>
         <p>Retrouve les objectifs et le suivi de chaque matière.</p>
+      </div>
+
+      <div class="child-show-back">
+        <%= link_to children_path do %>
+          <i class="fa-solid fa-arrow-left"></i>
+          Retour à mes enfants
+        <% end %>
       </div>
     </div>
 

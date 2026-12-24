@@ -60,4 +60,12 @@
   <% else %>
     <p>Aucun dossier pédagogique n'a encore été créé.</p>
   <% end %>
+
+  <div class="back-link">
+    <%= link_to child_path(@child) do %>
+      <i class="fa-solid fa-arrow-left"></i>
+      Espace de mon enfant
+    <% end %>
+  </div>
+  
 </div>

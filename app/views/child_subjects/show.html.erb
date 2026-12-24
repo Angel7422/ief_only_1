@@ -8,23 +8,23 @@
       <h2>Mes apprentissages</h2>
       <p>Retrouvez les apprentissages et leur progression par matière.</p>
     </div>
+
+      <%= link_to "+ Ajouter un suivi",
+        new_child_learning_progress_path(@child),
+        class: "btn btn-primary" %>
   </div>
 
   <!-- ACTIONS -->
   <div class="child-progress-actions">
 
-    <%= link_to "← Retour à mes enfants",
-        children_path,
-        class: "child-progress-button child-progress-button-secondary" %>
-
-    <%= link_to "Ajouter un suivi",
-        new_child_learning_progress_path(@child),
-        class: "child-progress-button child-progress-button-primary" %>
-
+    <%= link_to "← L'espace de mon enfant",
+        child_path(@child),
+        class: "back-link" %>
+    <!-- 
     <%= link_to "Ajouter une année scolaire",
         new_child_child_school_year_path(@child),
         class: "child-progress-button child-progress-button-tertiary" %>
-
+    -->
   </div>
 
   <% if @learning_progresses.any? %>
@@ -203,5 +203,13 @@
 
     </div>
   <% end %>
+
+  <!-- ACTIONS -->
+  <div class="child-progress-actions">
+
+    <%= link_to "← L'espace de mon enfant",
+        child_path(@child),
+        class: "back-link_to" %>
+  </div>
 
 </div>

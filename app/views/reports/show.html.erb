@@ -23,6 +23,12 @@
                 target: "_blank" %>
   </div>
 
+    <div class="form-actions">
+      <%= link_to "<= Retour aux dossiers",
+                  child_reports_path(@child),
+                  class: "back-link" %>
+    </div>
+
   <section class="report-section">
     <h2>Informations générales</h2>
 

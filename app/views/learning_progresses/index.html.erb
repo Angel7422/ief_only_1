@@ -25,7 +25,7 @@
       <%= link_to child_path(@child),
           class: "btn btn-secondary" do %>
         <i class="fa-solid fa-arrow-left"></i>
-        Voir la fiche de l'enfant
+          Espace de mon enfant
       <% end %>
     </div>
   </div>
@@ -146,5 +146,19 @@
     </div>
 
   <% end %>
+
+  <div class="learning-progress-index-actions">
+      <%= link_to new_child_learning_progress_path(@child),
+          class: "btn btn-secondary" do %>
+        <i class="fa-solid fa-plus"></i>
+        Ajouter un suivi
+      <% end %>
+
+      <%= link_to child_path(@child),
+          class: "btn btn-secondary" do %>
+        <i class="fa-solid fa-arrow-left"></i>
+          Espace de mon enfant
+      <% end %>
+    </div>
 
 </div>

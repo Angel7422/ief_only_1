@@ -68,16 +68,32 @@ $button-danger: $color-danger;
 // ==========================================
 
 .btn-primary {
-  background-color: $color-navy;
-  color: $color-white;
-  border-color: $color-navy;
-
-  &:hover {
-    background-color: $color-text-secondary;
+  display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.85rem 1.3rem;
+    border-radius: $radius-pill;
+    background-color: $color-primary;
     color: $color-white;
-    border-color: $color-text-secondary;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.15s ease,
+                color 0.15s ease;
+
+    i {
+      transition: transform 0.15s ease;
+    }
+
+    &:hover {
+      background-color: $color-yellow;
+      color: $color-primary;
+
+      i {
+        transform: translateX(4px);
+      }
+    }
   }
-}
 
 
 // ==========================================
