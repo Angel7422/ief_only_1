@@ -18,40 +18,6 @@
     }
   }
 
-  .form-group {
-    margin-bottom: 0;
-  }
-
-  label {
-    display: block;
-    margin-bottom: 0.5rem;
-    color: $color-navy;
-    font-weight: 700;
-    font-size: 0.9rem;
-  }
-
-  .form-control {
-    width: 100%;
-    padding: 0.8rem 1rem;
-    border: 1px solid $color-border;
-    border-radius: 12px;
-    background: $color-white;
-    color: $color-navy;
-    font-size: 0.95rem;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-
-    &:focus {
-      border-color: $color-primary;
-      box-shadow: 0 0 0 3px rgba($color-primary, 0.12);
-      outline: none;
-    }
-  }
-
-  textarea.form-control {
-    min-height: 110px;
-    resize: vertical;
-  }
-
   .activity-date-picker {
     position: relative;
 

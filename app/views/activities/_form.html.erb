@@ -1,6 +1,6 @@
 <%= simple_form_for [child, activity],
     html: {
-      class: "activity-form",
+      class: "activity-form form-component",
       data: { turbo_frame: "_top" }
     } do |f| %>
 
@@ -29,11 +29,7 @@
   <div class="activity-form-actions">
     <%= f.button :submit,
         "Enregistrer",
-        class: "btn btn-secondary" %>
-
-    <%= link_to child_activities_path(child), class: " btn back-link"  do %>
-      <i class="fa-solid fa-arrow-left"></i>
-    <% end %>
+        class: "btn btn-save" %>
 
     <% if activity.persisted? %>
       <%= link_to child_activity_path(child, activity),
@@ -49,5 +45,8 @@
 
 
   </div>
+   <%= link_to child_activities_path(child), class: " btn back-link"  do %>
+      <i class="fa-solid fa-arrow-left"></i>
+    <% end %>
 
 <% end %>

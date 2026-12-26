@@ -1,0 +1,72 @@
+
+.form-component {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+
+  .form-group,
+  .input {
+    margin-bottom: 0;
+  }
+
+  label,
+  .form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: $color-navy;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .form-control,
+  .form-select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 0.8rem 1rem;
+    border: 1px solid $color-border;
+    border-radius: $radius-input;
+    background: $color-white;
+    color: $color-text;
+    font-size: 0.95rem;
+    box-shadow: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &::placeholder {
+      color: $color-text-muted;
+    }
+
+    &:focus {
+      border-color: $color-primary;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba($color-primary, 0.12);
+    }
+  }
+
+  textarea.form-control {
+    min-height: 110px;
+    resize: vertical;
+  }
+
+  .btn-save,
+  .btn-secondary {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: $radius-button;
+    background: $color-navy;
+    color: $color-white;
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: $color-yellow;
+      color: $color-navy;
+      transform: translateY(-2px);
+    }
+  }
+
+  .invalid-feedback,
+  .error {
+    color: $color-danger;
+  }
+}

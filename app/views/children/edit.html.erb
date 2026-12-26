@@ -5,7 +5,7 @@
     <h1>Modifier les informations</h1>
     <p class="form-subtitle">Mets à jour le profil de ton enfant.</p>
 
-    <%= form_with model: @child do |f| %>
+    <%= form_with model: @child, html: { class: "form-component" } do |f| %>
 
       <% if @child.errors.any? %>
         <div class="form-errors">
@@ -54,9 +54,8 @@
 
   </div>
 
-  <div class="form-back-links">
-    <%= link_to "← Retour au profil", child_path(@child) %>
-    <%= link_to "Retour à mes enfants", children_path %>
+  <div class="back-link">
+    <%= link_to "← Retour à mon enfant", child_path(@child) %>
   </div>
 
 </div>

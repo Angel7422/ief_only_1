@@ -16,93 +16,61 @@
     color: $color-navy;
   }
 
-  .form-subtitle {
-    color: $color-text-secondary;
-    margin-bottom: 2rem;
-  }
+//   .form-subtitle {
+//     color: $color-text-secondary;
+//     margin-bottom: 2rem;
+//   }
 
-  .form-group {
-    margin-bottom: 1.2rem;
+//   .form-group {
+//     margin-bottom: 1.2rem;
 
-    label {
-      display: block;
-      margin-bottom: 0.4rem;
-      font-weight: 600;
-      color: $color-text;
-    }
+//     label {
+//       display: block;
+//       margin-bottom: 0.4rem;
+//       font-weight: 600;
+//       color: $color-text;
+//     }
 
-    .form-control {
-      border-radius: $radius-input;
-      border: 1px solid $color-border;
-      padding: 0.7rem;
-      color: $color-text;
-      background: $color-white;
+//     .form-control {
+//       border-radius: $radius-input;
+//       border: 1px solid $color-border;
+//       padding: 0.7rem;
+//       color: $color-text;
+//       background: $color-white;
 
-      &::placeholder {
-        color: $color-text-muted;
-      }
+//       &::placeholder {
+//         color: $color-text-muted;
+//       }
 
-      &:focus {
-        border-color: $color-primary;
-        box-shadow: 0 0 0 0.15rem rgba($color-navy, 0.15);
-      }
-    }
-  }
+//       &:focus {
+//         border-color: $color-primary;
+//         box-shadow: 0 0 0 0.15rem rgba($color-navy, 0.15);
+//       }
+//     }
+//   }
 
-  .btn-save {
-    width: 100%;
-    padding: 0.8rem;
-    border: none;
-    border-radius: $radius-button;
-    background: $color-primary;
-    color: $color-white;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
+//   .form-errors {
+//     padding: 1rem;
+//     margin-bottom: 1.5rem;
+//     background: $color-pink-light;
+//     border: 1px solid $color-pink;
+//     border-radius: $radius-button;
+//     color: $color-danger;
 
-    &:hover {
-      background: $color-text-secondary;
-    }
-  }
+//     ul {
+//       margin: 0.5rem 0 0;
+//     }
+//   }
 
-  .form-errors {
-    padding: 1rem;
-    margin-bottom: 1.5rem;
-    background: $color-pink-light;
-    border: 1px solid $color-pink;
-    border-radius: $radius-button;
-    color: $color-danger;
+//   .child-form-footer {
+//     margin-top: 1.5rem;
+//     padding-top: 1rem;
+//     border-top: 1px solid $color-border;
+//     text-align: center;
+//     color: $color-text-secondary;
+//   }
+// }
 
-    ul {
-      margin: 0.5rem 0 0;
-    }
-  }
-
-  .child-form-footer {
-    margin-top: 1.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid $color-border;
-    text-align: center;
-    color: $color-text-secondary;
-  }
-}
-
-.form-back-links {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1.5rem;
-
-  a {
-    color: $color-primary;
-    text-decoration: none;
-    transition: color 0.2s ease;
-
-    &:hover {
-      color: $color-text-secondary;
-      text-decoration: underline;
-    }
-  }
 }
 
 @media (max-width: 576px) {

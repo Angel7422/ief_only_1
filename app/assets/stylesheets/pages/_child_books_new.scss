@@ -46,38 +46,6 @@
   gap: 1.3rem;
 }
 
-.child-book-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-
-  label {
-    font-weight: 700;
-    color: $color-navy;
-  }
-
-  .form-control,
-  .form-select {
-    border: 1px solid $color-border;
-    border-radius: $radius-input;
-    padding: 0.8rem;
-    color: $color-text;
-    background: $color-white;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-
-    &::placeholder {
-      color: $color-text-muted;
-    }
-  }
-
-  .form-control:focus,
-  .form-select:focus {
-    border-color: $color-navy;
-    box-shadow: 0 0 0 0.2rem rgba($color-navy, 0.12);
-    outline: none;
-  }
-}
-
 .child-book-full-width {
   grid-column: 1 / -1;
 }

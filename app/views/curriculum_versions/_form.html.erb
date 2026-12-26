@@ -1,7 +1,7 @@
 
 <%= simple_form_for curriculum_version, 
         data: { turbo_frame: "top" }, 
-        html: { data: { turbo_frame: "_top" } }  do |f| %>
+        html: { data: { turbo_frame: "_top form-component" } }  do |f| %>
 
     <%= f.error_notification %>
     <% if curriculum_version.errors[:base].any? %>
