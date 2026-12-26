@@ -10,69 +10,68 @@ class ChildrenController < ApplicationController
 
 
 def create
-  # Préparer le nouvel enfant avec les informations du formulaire
   @child = current_user.children.new(child_params)
-
-  # Récupérer automatiquement l'année scolaire en cours
   @school_year = SchoolYear.current
+  @grade_level = GradeLevel.find_by(id: params[:grade_level_id])
 
-  # Vérifier qu'une année scolaire existe
   unless @school_year
     @child.errors.add(:base, "Aucune année scolaire en cours n'a été trouvée.")
     return render :new, status: :unprocessable_entity
   end
 
-  # Enregistrer l'enfant et son rattachement dans une seule transaction
+  unless @grade_level
+    @child.errors.add(:base, "Veuillez choisir un niveau scolaire.")
+    return render :new, status: :unprocessable_entity
+  end
+
   begin
     ActiveRecord::Base.transaction do
-
-      # Enregistrer l'enfant
       @child.save!
 
-      # Créer son rattachement à l'année scolaire et au niveau choisi
       ChildSchoolYear.create!(
         child: @child,
         school_year: @school_year,
-        grade_level_id: params[:grade_level_id]
+        grade_level: @grade_level
       )
 
+      @grade_level.learning_objectives.find_each do |objective|
+        @child.learning_progresses.create!(
+          learning_objective: objective,
+          school_year: @school_year,
+          status: "not_started"
+        )
+      end
     end
 
-    # Rediriger vers l'espace de l'enfant après réussite
     redirect_to child_path(@child), notice: "Enfant créé avec succès !"
 
   rescue ActiveRecord::RecordInvalid => e
-
-    # Afficher les erreurs si l'enfant ou son rattachement est invalide
     @child.errors.add(:base, e.message)
     render :new, status: :unprocessable_entity
   end
 end
 
-
-# def create
-#   @child = current_user.children.new(child_params)
-  
-#   if @child.save
-#     ChildSchoolYear.create!(
-#       child: @child,
-#       school_year_id: params[:school_year_id],
-#       grade_level_id: params[:grade_level_id]
-#     )
-
-#     redirect_to child_path(@child), notice: "Enfant créé avec succès !"
-#   else
-#     render :new, status: :unprocessable_entity
-#   end
-# end
-
-
-
   def edit
   end
 
 def show
-  @subjects = Subject.order(:position)
+  @child_school_year = @child.child_school_years
+    .includes(:grade_level)
+    .joins(:school_year)
+    .order("school_years.start_date DESC")
+    .first
+
+  @grade_level = @child_school_year&.grade_level
+
+  @subjects = if @grade_level
+    Subject
+      .joins(domains: { learning_objectives: :grade_levels })
+      .where(grade_levels: { id: @grade_level.id })
+      .distinct
+      .order(:position)
+  else
+    Subject.none
+  end
 
   @learning_progresses = @child.learning_progresses
     .includes(:school_year, learning_objective: { domain: :subject })

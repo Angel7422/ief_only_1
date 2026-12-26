@@ -16,11 +16,12 @@
 @import "components/forms";
 @import "components/modal";
 @import "components/back_link";
+@import "components/carousel";
 
 @import "pages/dashboard";
-@import "pages/index_children";
-@import "pages/show_children";
-@import "pages/edit_children";
+@import "pages/children_index";
+@import "pages/children_show";
+@import "pages/children_edit";
 @import "pages/child_subjects_show";
 @import "pages/child_books_index";
 @import "pages/child_books_new";

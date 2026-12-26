@@ -1,6 +1,6 @@
 
 <div class="container subjects-page">
-  <h1>Les matières</h1>
+  <h1>Le programme académique</h1>
 
   <p class="subjects-intro">
     Retrouvez les matières du référentiel pédagogique
@@ -8,12 +8,12 @@
   </p>
 
   <% if @subjects.any? %>
-    <div class="subjects-carousel">
+    <div class="carousel subjects-carousel">
       <% @subjects.each_with_index do |subject, index| %>
         <%= link_to subject_path(subject),
-            class: "subject-slide subject-slide-#{index % 4}" do %>
+            class: "carousel-card subject-slide" do %>
 
-          <span class="subject-number">
+          <span class="carousel-card-number">
             <%= (index + 1).to_s.rjust(2, "0") %>
           </span>
 
@@ -25,7 +25,7 @@
             <% end %>
           </div>
 
-          <div class="subject-slide-footer">
+          <div class="carousel-card-footer">
             <span><%= subject.domains.size %> domaines</span>
             <i class="fa-solid fa-arrow-right"></i>
           </div>

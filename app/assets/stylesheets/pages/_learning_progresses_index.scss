@@ -1,11 +1,31 @@
-.learning-progress-index-actions {
+.learning-progress-index-header {
   display: flex;
-  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
-  gap: 0.75rem;
+  gap: 2rem;
+  margin-bottom: 2rem;
+
+  > div:first-child {
+    flex: 1;
+  }
 }
 
-// Cartes des matières
+.learning-progress-index-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+  flex-shrink: 0;
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-width: 210px;
+  }
+}
+
 .learning-progress-subject-card {
   margin: 1.5rem 0 1.8rem;
   overflow: hidden;
@@ -13,21 +33,10 @@
   color: $color-text;
   box-shadow: $shadow-card;
 
-  &.subject-card-0 {
-    background-color: $color-yellow;
-  }
-
-  &.subject-card-1 {
-    background-color: $color-pink;
-  }
-
-  &.subject-card-2 {
-    background-color: $color-blue-light;
-  }
-
-  &.subject-card-3 {
-    background-color: $color-beige;
-  }
+  &.subject-card-0 { background-color: $color-yellow; }
+  &.subject-card-1 { background-color: $color-pink; }
+  &.subject-card-2 { background-color: $color-blue-light; }
+  &.subject-card-3 { background-color: $color-beige; }
 }
 
 .learning-progress-subject-header {
@@ -66,7 +75,6 @@
   padding: 1.4rem;
 }
 
-// Domaines et listes d'objectifs
 .learning-progress-domain-group + .learning-progress-domain-group {
   margin-top: 1.5rem;
 }
@@ -86,7 +94,6 @@
   gap: 0.65rem;
 }
 
-// Objectifs individuels
 .learning-progress-subject-item {
   display: flex;
   align-items: center;
@@ -97,12 +104,9 @@
   background-color: $color-white;
   color: $color-text;
   text-decoration: none;
-  transition: transform 0.2s ease,
-              box-shadow 0.2s ease,
-              background-color 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
-    background-color: $color-white;
     color: $color-text;
     transform: translateX(3px);
     box-shadow: $shadow-card;
@@ -110,11 +114,11 @@
 }
 
 .learning-progress-item-content {
-  min-width: 0;
   display: flex;
   flex: 1;
   flex-direction: column;
   align-items: flex-start;
+  min-width: 0;
   gap: 0.5rem;
 
   h4 {
@@ -132,7 +136,6 @@
   font-size: 0.8rem;
 }
 
-// Statuts de progression
 .learning-progress-item-status {
   flex-shrink: 0;
   padding: 0.4rem 0.7rem;
@@ -162,15 +165,26 @@
   color: $color-navy;
 }
 
-// Flèche de navigation
 .learning-progress-item-arrow {
   flex-shrink: 0;
   font-size: 0.8rem;
   opacity: 0.6;
 }
 
-// Adaptation mobile
 @media (max-width: 600px) {
+  .learning-progress-index-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .learning-progress-index-actions {
+    width: 100%;
+
+    .btn {
+      width: 100%;
+    }
+  }
+
   .learning-progress-subject-item {
     align-items: flex-start;
     flex-wrap: wrap;
@@ -182,10 +196,5 @@
 
   .learning-progress-item-arrow {
     display: none;
-  }
-
-  .learning-progress-index-actions {
-    flex-direction: column;
-    align-items: stretch;
   }
 }

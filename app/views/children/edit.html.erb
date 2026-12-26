@@ -43,11 +43,13 @@
     <% end %>
 
     <div class="child-form-footer">
-      <%= button_to "Supprimer cet enfant",
-                    child_path(@child),
-                    method: :delete,
-                    class: "btn-delete",
-                    data: { turbo_confirm: "Es-tu sûr de vouloir supprimer cet enfant ?" } %>
+      <%= button_to child_path(@child),
+          method: :delete,
+          class: "delete-icon",
+          data: { turbo_confirm: "Es-tu sûr de vouloir supprimer cet enfant ?" } do %>
+        <i class="fa-solid fa-trash"></i>
+  
+      <% end %>
     </div>
 
   </div>

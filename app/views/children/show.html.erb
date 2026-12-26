@@ -1,81 +1,90 @@
 <div class="child-show">
 
   <%# PROFIL DE L'ENFANT %>
+
   <section class="child-profile-card">
 
     <div class="child-profile-avatar" aria-hidden="true">
       <i class="fa-solid fa-sailboat"></i>
     </div>
 
-    <%= link_to edit_child_path(@child),
-        class: "child-edit-button",
-        title: "Modifier le profil" do %>
-      <i class="fa-solid fa-pen-to-square"></i>
-    <% end %>
+    <div class="child-profile-layout">
 
+      <div class="child-profile-main">
 
-    <div class="child-profile-intro">
-      <span class="child-section-eyebrow">MON ESPACE PERSONNEL</span>
-      <h1><%= @child.full_name %></h1>
-      <p>Voici le parcours et les apprentissages de ton enfant.</p>
-    </div>
+        <%= link_to edit_child_path(@child),
+            class: "child-edit-button",
+            title: "Modifier le profil" do %>
+          <i class="fa-solid fa-pen-to-square"></i>
+        <% end %>
 
-    <div class="child-profile-info">
-      <div class="profile-info-item">
-        <div class="profile-info-icon">
-          <i class="fa-solid fa-cake-candles"></i>
+        <div class="child-profile-intro">
+          <span class="child-section-eyebrow">MON ESPACE PERSONNEL</span>
+          <h1><%= @child.full_name %></h1>
+          <p>Voici le parcours et les apprentissages de ton enfant.</p>
         </div>
-        <div class="profile-info-content">
-          <span class="info-label">Date de naissance</span>
-          <strong>
-            <%= @child.birth_date&.strftime("%d/%m/%Y") || "Non renseignée" %>
-          </strong>
+
+        <div class="child-profile-info">
+
+          <div class="profile-info-item">
+            <div class="profile-info-icon">
+              <i class="fa-solid fa-cake-candles"></i>
+            </div>
+            <div class="profile-info-content">
+              <span class="info-label">Date de naissance</span>
+              <strong>
+                <%= @child.birth_date&.strftime("%d/%m/%Y") || "Non renseignée" %>
+              </strong>
+            </div>
+          </div>
+
+          <div class="profile-info-item">
+            <div class="profile-info-icon">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div class="profile-info-content">
+              <span class="info-label">Cycle scolaire</span>
+              <strong><%= @child.cycle.presence || "Non renseigné" %></strong>
+            </div>
+          </div>
+
         </div>
       </div>
 
-      <div class="profile-info-item">
-        <div class="profile-info-icon">
-          <i class="fa-solid fa-graduation-cap"></i>
-        </div>
-        <div class="profile-info-content">
-          <span class="info-label">Cycle scolaire</span>
-          <strong><%= @child.cycle.presence || "Non renseigné" %></strong>
-        </div>
+      <div class="child-profile-actions">
+
+        <span class="profile-actions-title">MON ESPACE DE TRAVAIL</span>
+
+        <%= link_to child_activities_path(@child), class: "profile-action-link" do %>
+          <i class="fa-solid fa-puzzle-piece action-icon"></i>
+          <span>Mes activités</span>
+          <i class="fa-solid fa-chevron-right action-arrow"></i>
+        <% end %>
+
+        <%= link_to child_child_books_path(@child), class: "profile-action-link" do %>
+          <i class="fa-solid fa-book-open action-icon"></i>
+          <span>Ma bibliothèque</span>
+          <i class="fa-solid fa-chevron-right action-arrow"></i>
+        <% end %>
+
+        <%= link_to child_reports_path(@child), class: "profile-action-link" do %>
+          <i class="fa-solid fa-file-lines action-icon"></i>
+          <span>Dossiers pédagogiques</span>
+          <i class="fa-solid fa-chevron-right action-arrow"></i>
+        <% end %>
+
+        <%= link_to child_learning_progresses_path(@child), class: "profile-action-link" do %>
+          <i class="fa-solid fa-chart-line action-icon"></i>
+          <span>Mes suivis pédagogiques</span>
+          <i class="fa-solid fa-chevron-right action-arrow"></i>
+        <% end %>
+
       </div>
-    </div>
 
-    <div class="child-profile-actions">
-
-      <%= link_to child_activities_path(@child),
-          class: "btn-primary" do %>
-        <i class="fa-solid fa-puzzle-piece"></i>
-        Mes activités
-        <i class="fa-solid fa-arrow-right"></i>
-      <% end %>
-
-      <%= link_to child_child_books_path(@child),
-          class: "btn-primary" do %>
-        <i class="fa-solid fa-book-open"></i>
-        Ma bibliothèque
-        <i class="fa-solid fa-arrow-right"></i>
-      <% end %>
-
-      <%= link_to child_reports_path(@child),
-          class: "btn-primary" do %>
-        <i class="fa-solid fa-file-lines"></i>
-        Dossiers pédagogiques
-        <i class="fa-solid fa-arrow-right"></i>
-      <% end %>
-
-      <%= link_to new_child_learning_progress_path(@child),
-          class: "btn-primary" do %>
-        <i class="fa-solid fa-plus"></i>
-        
-        <i class="fa-solid fa-arrow-right"></i>
-      <% end %>
     </div>
 
   </section>
+
 
 
   <%# MATIÈRES %>

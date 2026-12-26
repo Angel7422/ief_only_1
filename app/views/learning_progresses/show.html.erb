@@ -4,7 +4,7 @@
   <div class="learning-progress-show-header">
     <%= link_to "← Retour aux suivis",
         child_learning_progresses_path(@child),
-        class: "learning-progress-back-link" %>
+        class: "back-link" %>
 
     <h1>Suivi pédagogique</h1>
     <p>Consulte les apprentissages et leur progression.</p>
@@ -82,4 +82,8 @@
     </div>
 
   </div>
+
+  <%= link_to "← Retour aux suivis",
+        child_learning_progresses_path(@child),
+        class: "back-link" %>
 </div>

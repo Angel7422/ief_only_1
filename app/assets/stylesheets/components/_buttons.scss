@@ -69,17 +69,17 @@ $button-danger: $color-danger;
 
 .btn-primary {
   display: inline-flex;
-    align-items: center;
-    gap: 0.8rem;
-    padding: 0.85rem 1.3rem;
-    border-radius: $radius-pill;
-    background-color: $color-primary;
-    color: $color-white;
-    font-size: 0.9rem;
-    font-weight: 700;
-    text-decoration: none;
-    transition: background-color 0.15s ease,
-                color 0.15s ease;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.85rem 1.3rem;
+  border-radius: $radius-pill;
+  background-color: $color-primary;
+  color: $color-white;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease,
+              color 0.15s ease;
 
     i {
       transition: transform 0.15s ease;
@@ -120,6 +120,7 @@ $button-danger: $color-danger;
 .btn-save {
   width: 100%;
   padding: 0.8rem;
+  margin-top: 16px;
 
   border: none;
   border-radius: $radius-button;

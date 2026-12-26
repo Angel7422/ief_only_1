@@ -1,0 +1,71 @@
+
+.carousel {
+  --carousel-gap: 1.25rem;
+  --carousel-padding: 1.5rem;
+  --carousel-card-width: 280px;
+
+  display: flex;
+  gap: var(--carousel-gap);
+  overflow-x: auto;
+  padding: .75rem .2rem 1.5rem;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: $color-primary $color-beige-light;
+
+  .carousel-card {
+    display: flex;
+    flex: 0 0 var(--carousel-card-width);
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 260px;
+    padding: var(--carousel-padding);
+    border-radius: $radius-card;
+    color: $color-text;
+    scroll-snap-align: start;
+    transition: transform .25s ease, box-shadow .25s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: $shadow-card-hover;
+    }
+
+    h2,
+    h3 {
+      margin: 0 0 .75rem;
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    p {
+      margin: 0;
+      color: $color-text-secondary;
+      font-size: .9rem;
+      line-height: 1.6;
+    }
+  }
+
+  .carousel-card-number {
+    font-size: .85rem;
+    font-weight: 800;
+    opacity: .65;
+  }
+
+  .carousel-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(27, 47, 80, .15);
+    font-size: .85rem;
+    font-weight: 700;
+  }
+
+  .carousel-card:nth-child(4n + 1) { background: $color-yellow; }
+  .carousel-card:nth-child(4n + 2) { background: $color-pink; }
+  .carousel-card:nth-child(4n + 3) { background: $color-blue-light; }
+  .carousel-card:nth-child(4n + 4) { background: $color-beige; }
+}

@@ -3,7 +3,7 @@
   <div class="content-container">
 
     <%= link_to root_path, class: "navbar-brand" do %>
-      <span class="brand-icon">✿</span>
+      <span class="brand-icon"><i class="fa-solid fa-feather-pointed"></i></span>
       <span class="brand-name">Instruction En Famille</span>
     <% end %>
 
@@ -43,13 +43,13 @@
               class: "nav-link #{'active' if controller_name == 'school_years'}",
               aria: { current: controller_name == 'school_years' ? "page" : nil } %>
         </li>
-
+        -->
         <li class="nav-item">
-          <%= link_to "Matières", subjects_path,
+          <%= link_to "Programme Académique", subjects_path,
               class: "nav-link #{'active' if controller_name == 'subjects'}",
               aria: { current: controller_name == 'subjects' ? "page" : nil } %>
         </li>
-
+        <!--
         <li class="nav-item">
           <%= link_to "Cycles", cycles_path,
               class: "nav-link #{'active' if controller_name == 'cycles'}",
